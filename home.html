@@ -1,174 +1,406 @@
 <style>
-  /* ===== HERO ===== */
-  .hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    padding-top: 64px;
+  /* ===== HOME OVERVIEW ===== */
+  .home-overview {
+    padding: 96px 0 80px;
+    background: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    color: #1a1d2e;
   }
 
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(175deg, #1a1a3e 0%, #2e2060 18%, #6b3fa0 38%, #c86e6e 58%, #f0a96b 72%, #f7c97e 82%, #fde9b5 100%);
-    z-index: 0;
+  /* ── Eyebrow / heading ── */
+  .home-overview .home-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #5b6bab;
+    margin-bottom: 12px;
   }
 
-  .hero-vignette {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 70% 80% at 0% 100%, rgba(5, 5, 20, 0.72) 0%, transparent 70%);
-    z-index: 1;
-  }
-
-  .hero-grain {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 180px 180px;
-  }
-
-  .hero-road {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 22%;
-    background: linear-gradient(180deg, transparent 0%, rgba(8, 8, 18, 0.65) 60%, rgba(8, 8, 18, 0.92) 100%);
-    z-index: 3;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 10;
-    flex: 1;
-    display: flex;
-    align-items: flex-end;
-    padding: 0 2.5rem 6rem;
-    max-width: 580px;
-    animation: homeHeroFadeUp 0.85s 0.2s ease both;
-  }
-
-  .hero-headline {
+  .home-overview h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-size: clamp(1.9rem, 3.8vw, 2.8rem);
     font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    margin-bottom: 1.1rem;
+    color: #1a1d2e;
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+
+  .home-overview .home-intro {
+    font-size: 1rem;
+    color: #6b7280;
+    line-height: 1.8;
+    margin-bottom: 0;
+  }
+
+  /* ── Divider accent ── */
+  .home-divider {
+    width: 56px;
+    height: 3px;
+    background: linear-gradient(90deg, #2243e8, #5b6bab);
+    border-radius: 2px;
+    margin: 28px 0;
+  }
+
+  /* ── Mission / Vision / Goals cards ── */
+  .mvg-card {
+    background: #f8f9ff;
+    border: 1px solid #e8ebf5;
+    border-radius: 20px;
+    padding: 32px 28px;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.26s ease, box-shadow 0.26s ease;
+  }
+
+  .mvg-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #2243e8, #5b6bab);
+    border-radius: 20px 20px 0 0;
+  }
+
+  .mvg-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 36px rgba(91, 107, 171, 0.14);
+  }
+
+  .mvg-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #2243e8 0%, #5b6bab 100%);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+  }
+
+  .mvg-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #2243e8;
+    margin-bottom: 8px;
+  }
+
+  .mvg-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1a1d2e;
+    margin-bottom: 12px;
+  }
+
+  .mvg-text {
+    font-size: 0.875rem;
+    color: #6b7280;
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  /* ── Stats row ── */
+  .home-stats {
+    background: linear-gradient(135deg, #1a1d2e 0%, #2e3562 100%);
+    border-radius: 24px;
+    padding: 44px 40px;
+    margin: 56px 0;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 12px 0;
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-number span {
+    color: #7dd3fc;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    align-self: stretch;
+    margin: 4px 0;
+  }
+
+  /* ── Quick Nav Links ── */
+  .home-nav-section {
+    margin-top: 64px;
+  }
+
+  .home-nav-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1d2e;
+    margin-bottom: 6px;
+  }
+
+  .home-nav-section .nav-sub {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 32px;
+  }
+
+  .quick-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .quick-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #f8f9ff;
+    border: 1px solid #e8ebf5;
+    border-radius: 14px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: #1a1d2e;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.22s ease;
+    cursor: pointer;
+  }
+
+  .quick-nav-link:hover {
+    background: #2243e8;
+    border-color: #2243e8;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(34, 67, 232, 0.25);
+  }
+
+  .quick-nav-link .nav-link-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #eef1fb, #d0d8f0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2243e8;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: background 0.22s, color 0.22s;
+  }
+
+  .quick-nav-link:hover .nav-link-icon {
+    background: rgba(255, 255, 255, 0.2);
     color: #fff;
   }
 
-  .hero-sub {
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.72);
-    line-height: 1.65;
-    max-width: 400px;
-    margin-bottom: 2rem;
-    font-weight: 300;
+  .quick-nav-link .nav-link-arrow {
+    margin-left: auto;
+    font-size: 0.8rem;
+    opacity: 0.4;
+    transition: opacity 0.22s, transform 0.22s;
   }
 
-  .btn-choose {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.8rem 1.8rem;
-    border-radius: 999px;
-    background: #fff;
-    color: #0d0d1a;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.92rem;
-    font-weight: 600;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: transform 0.22s, box-shadow 0.22s;
-    box-shadow: 0 4px 28px rgba(0, 0, 0, 0.25);
+  .quick-nav-link:hover .nav-link-arrow {
+    opacity: 1;
+    transform: translateX(3px);
   }
 
-  .btn-choose:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 36px rgba(0, 0, 0, 0.35);
-    color: #0d0d1a;
+  /* ── Animations ── */
+  @keyframes homeOverviewFadeUp {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
 
-  .hero-car {
-    position: absolute;
-    right: -3%;
-    bottom: 6%;
-    width: 62%;
-    max-width: 820px;
-    z-index: 8;
-    animation: homeCarSlide 1s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
+  .ho-animate {
+    animation: homeOverviewFadeUp 0.6s ease both;
   }
 
-  .hero-car-glow {
-    position: absolute;
-    bottom: 4%;
-    right: 5%;
-    width: 50%;
-    height: 120px;
-    background: radial-gradient(ellipse, rgba(240, 150, 80, 0.22) 0%, transparent 70%);
-    z-index: 7;
-    filter: blur(20px);
-  }
-
-  @keyframes homeHeroFadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(28px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes homeCarSlide {
-    from {
-      opacity: 0;
-      transform: translateX(80px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  @media (max-width: 991px) {
-    .hero-car {
-      width: 80%;
-      right: -8%;
-      bottom: 4%;
-    }
-
-    .hero-content {
-      max-width: 100%;
-      padding-bottom: 58%;
-    }
-
-    .hero-headline {
-      font-size: 2rem;
-    }
-  }
-
-  @media (max-width: 575px) {
-    .hero-content {
-      padding: 0 1.2rem 52%;
-    }
-
-    .hero-car {
-      width: 100%;
-      right: -5%;
-    }
-  }
+  .ho-d1 { animation-delay: 0.05s; }
+  .ho-d2 { animation-delay: 0.15s; }
+  .ho-d3 { animation-delay: 0.25s; }
+  .ho-d4 { animation-delay: 0.35s; }
 </style>
 
-<!-- ===== HOME / HERO ===== -->
+<!-- ===== HOME OVERVIEW ===== -->
+<section class="home-overview" id="home-section">
+  <div class="container">
+
+    <!-- Intro Row -->
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 ho-animate ho-d1">
+        <p class="home-eyebrow">Welcome to RentCar</p>
+        <h2>Your Trusted Car Rental Partner in the Philippines</h2>
+        <div class="home-divider"></div>
+        <p class="home-intro">
+          RentCar is a family-owned car rental business based in Valenzuela, Metro Manila. We provide
+          reliable, affordable, and comfortable vehicles to individuals, families, and businesses across
+          the country. From our humble beginnings in 2010, we have grown into a trusted name for
+          quality transport — built on integrity, service, and community.
+        </p>
+      </div>
+
+      <div class="col-lg-6 ho-animate ho-d2">
+        <div class="row g-3">
+
+          <!-- Mission -->
+          <div class="col-12">
+            <div class="mvg-card">
+              <div class="mvg-icon"><i class="bi bi-bullseye"></i></div>
+              <p class="mvg-label">Mission</p>
+              <p class="mvg-title">What We Do Every Day</p>
+              <p class="mvg-text">
+                To provide safe, reliable, and affordable car rental services that empower every Filipino
+                family and business to travel with confidence — backed by professional service and a
+                well-maintained fleet.
+              </p>
+            </div>
+          </div>
+
+          <!-- Vision -->
+          <div class="col-sm-6">
+            <div class="mvg-card">
+              <div class="mvg-icon"><i class="bi bi-eye-fill"></i></div>
+              <p class="mvg-label">Vision</p>
+              <p class="mvg-title">Where We're Headed</p>
+              <p class="mvg-text">
+                To become the most trusted and customer-focused car rental company in Metro Manila and
+                beyond — continuing a legacy of service excellence for generations to come.
+              </p>
+            </div>
+          </div>
+
+          <!-- Goals -->
+          <div class="col-sm-6">
+            <div class="mvg-card">
+              <div class="mvg-icon"><i class="bi bi-trophy-fill"></i></div>
+              <p class="mvg-label">Goals & Objectives</p>
+              <p class="mvg-title">Our Commitments</p>
+              <p class="mvg-text">
+                Expand our fleet, improve booking technology, maintain a 5-star customer experience,
+                and keep rates accessible without compromising quality or safety.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="home-stats ho-animate ho-d3">
+      <div class="row align-items-center text-center gy-4">
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <p class="stat-number">15<span>+</span></p>
+            <p class="stat-label">Years in Service</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <p class="stat-number">250<span>+</span></p>
+            <p class="stat-label">Fleet Vehicles</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <p class="stat-number">12<span>k+</span></p>
+            <p class="stat-label">Happy Customers</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <p class="stat-number">#<span>1</span></p>
+            <p class="stat-label">Rated in Philippines</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Navigation -->
+    <div class="home-nav-section ho-animate ho-d4">
+      <h3>Explore RentCar</h3>
+      <p class="nav-sub">Jump to any section of the site below.</p>
+      <div class="quick-nav-grid">
+
+        <a href="#deal-section" class="quick-nav-link">
+          <div class="nav-link-icon"><i class="bi bi-car-front-fill"></i></div>
+          Our Deals
+          <i class="bi bi-arrow-right nav-link-arrow"></i>
+        </a>
+
+        <a href="#premium-section" class="quick-nav-link">
+          <div class="nav-link-icon"><i class="bi bi-stars"></i></div>
+          Services
+          <i class="bi bi-arrow-right nav-link-arrow"></i>
+        </a>
+
+        <a href="#process-section" class="quick-nav-link">
+          <div class="nav-link-icon"><i class="bi bi-list-ol"></i></div>
+          How It Works
+          <i class="bi bi-arrow-right nav-link-arrow"></i>
+        </a>
+
+        <a href="#chooseus-section" class="quick-nav-link">
+          <div class="nav-link-icon"><i class="bi bi-patch-check-fill"></i></div>
+          Why Choose Us
+          <i class="bi bi-arrow-right nav-link-arrow"></i>
+        </a>
+
+        <a href="#testimonial-section" class="quick-nav-link">
+          <div class="nav-link-icon"><i class="bi bi-chat-quote-fill"></i></div>
+          Testimonials
+          <i class="bi bi-arrow-right nav-link-arrow"></i>
+        </a>
+
+        <a href="#history-section" class="quick-nav-link">
+          <div class="nav-link-icon"><i class="bi bi-clock-history"></i></div>
+          Our History
+          <i class="bi bi-arrow-right nav-link-arrow"></i>
+        </a>
+
+        <a href="#personnel-section" class="quick-nav-link">
+          <div class="nav-link-icon"><i class="bi bi-people-fill"></i></div>
+          Our Team
+          <i class="bi bi-arrow-right nav-link-arrow"></i>
+        </a>
+
+        <a href="#faqs-section" class="quick-nav-link">
+          <div class="nav-link-icon"><i class="bi bi-question-circle-fill"></i></div>
+          FAQs
+          <i class="bi bi-arrow-right nav-link-arrow"></i>
+        </a>
+
+        <a href="#contact-section" class="quick-nav-link">
+          <div class="nav-link-icon"><i class="bi bi-envelope-fill"></i></div>
+          Contact Us
+          <i class="bi bi-arrow-right nav-link-arrow"></i>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
