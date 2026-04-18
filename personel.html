@@ -1,0 +1,262 @@
+<style>
+  /* ===== PERSONNEL ===== */
+  .personnel-section {
+    padding: 90px 0;
+    background: #f8f9ff;
+    font-family: 'DM Sans', sans-serif;
+    color: #1a1d2e;
+  }
+
+  .personnel-section .personnel-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #5b6bab;
+    margin-bottom: 12px;
+  }
+
+  .personnel-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    color: #1a1d2e;
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+
+  .personnel-section .personnel-lead {
+    font-size: 1rem;
+    color: #6b7280;
+    line-height: 1.75;
+    max-width: 520px;
+    margin-bottom: 56px;
+  }
+
+  /* ── Person Card ── */
+  .person-card {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(91, 107, 171, 0.09);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .person-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(91, 107, 171, 0.18);
+  }
+
+  /* Photo area */
+  .person-photo-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 4.5;
+    overflow: hidden;
+    background: linear-gradient(135deg, #dde3f7 0%, #c7d0f0 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .person-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .person-card:hover .person-photo-wrap img {
+    transform: scale(1.04);
+  }
+
+  /* Placeholder shown when no real photo */
+  .person-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #5b6bab;
+  }
+
+  .person-photo-placeholder i {
+    font-size: 5rem;
+    opacity: 0.45;
+  }
+
+  .person-photo-placeholder span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #5b6bab;
+    opacity: 0.55;
+  }
+
+  /* Role accent bar */
+  .person-role-bar {
+    height: 3px;
+    background: linear-gradient(90deg, #2243e8, #5b6bab);
+    border-radius: 0;
+  }
+
+  /* Info area */
+  .person-info {
+    padding: 24px 26px 28px;
+  }
+
+  .person-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1a1d2e;
+    margin-bottom: 4px;
+  }
+
+  .person-role {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #2243e8;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .person-role i {
+    font-size: 0.8rem;
+  }
+
+  .person-description {
+    font-size: 0.875rem;
+    color: #6b7280;
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  /* Contact chips */
+  .person-contact-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #eef1fb;
+    color: #5b6bab;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 50px;
+    margin-top: 16px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .person-contact-chip:hover {
+    background: #2243e8;
+    color: #fff;
+  }
+
+  /* ── Animations ── */
+  @keyframes personnelFadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .personnel-animate {
+    animation: personnelFadeUp 0.6s ease both;
+  }
+
+  .personnel-animate-d1 { animation-delay: 0.05s; }
+  .personnel-animate-d2 { animation-delay: 0.18s; }
+</style>
+
+<!-- ===== PERSONNEL / OUR TEAM ===== -->
+<section class="personnel-section" id="personnel-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="row">
+      <div class="col-12 text-center">
+        <p class="personnel-eyebrow">Our Team</p>
+        <h2>Meet the People Behind RentCar</h2>
+        <p class="personnel-lead mx-auto">
+          A dedicated team committed to giving you the best car rental experience — from the top
+          of the business down to every customer interaction.
+        </p>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="row g-4 justify-content-center">
+
+      <!-- Maureen R. Caguiat — Owner -->
+      <div class="col-12 col-sm-8 col-md-5 col-lg-4 personnel-animate personnel-animate-d1">
+        <div class="person-card">
+          <div class="person-photo-wrap">
+            <!--
+              TO REPLACE: swap the placeholder below with a real <img> tag, e.g.:
+              <img src="images/maureen.jpg" alt="Maureen R. Caguiat" />
+            -->
+            <div class="person-photo-placeholder">
+              <i class="bi bi-person-fill"></i>
+              <span>Photo coming soon</span>
+            </div>
+          </div>
+          <div class="person-role-bar"></div>
+          <div class="person-info">
+            <p class="person-name">Maureen R. Caguiat</p>
+            <p class="person-role">
+              <i class="bi bi-patch-check-fill"></i>
+              Owner
+            </p>
+            <p class="person-description">
+              Maureen leads RentCar with passion and purpose. As the business owner, she drives the
+              company's vision forward — ensuring every customer receives premium service, and that the
+              family legacy built over generations continues to thrive.
+            </p>
+            <a href="tel:+639179607070" class="person-contact-chip">
+              <i class="bi bi-telephone-fill"></i> +63 917 960 7070
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vladimir C. Legaspi — Customer Service Representative -->
+      <div class="col-12 col-sm-8 col-md-5 col-lg-4 personnel-animate personnel-animate-d2">
+        <div class="person-card">
+          <div class="person-photo-wrap">
+            <!--
+              TO REPLACE: swap the placeholder below with a real <img> tag, e.g.:
+              <img src="images/vladimir.jpg" alt="Vladimir C. Legaspi" />
+            -->
+            <div class="person-photo-placeholder">
+              <i class="bi bi-person-fill"></i>
+              <span>Photo coming soon</span>
+            </div>
+          </div>
+          <div class="person-role-bar"></div>
+          <div class="person-info">
+            <p class="person-name">Vladimir C. Legaspi</p>
+            <p class="person-role">
+              <i class="bi bi-headset"></i>
+              Customer Service Representative
+            </p>
+            <p class="person-description">
+              Vladimir is the friendly face of RentCar's customer experience. He handles inquiries,
+              reservations, and concerns with professionalism and care — always going the extra mile to
+              make sure every client leaves satisfied.
+            </p>
+            <a href="tel:+639457363603" class="person-contact-chip">
+              <i class="bi bi-telephone-fill"></i> +63 945 736 3603
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
