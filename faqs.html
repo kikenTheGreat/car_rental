@@ -1,0 +1,431 @@
+<style>
+  /* ===== FAQS ===== */
+  .faqs-section {
+    padding: 90px 0;
+    background: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    color: #1a1d2e;
+  }
+
+  .faqs-section .faqs-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #5b6bab;
+    margin-bottom: 12px;
+  }
+
+  .faqs-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    color: #1a1d2e;
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+
+  .faqs-section .faqs-lead {
+    font-size: 1rem;
+    color: #6b7280;
+    line-height: 1.75;
+    max-width: 560px;
+    margin-bottom: 0;
+  }
+
+  /* ── Policy badge ── */
+  .faqs-policy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #eef1fb 0%, #dde3f7 100%);
+    border: 1px solid #c7d0f0;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #5b6bab;
+    margin-bottom: 48px;
+  }
+
+  .faqs-policy-badge i {
+    font-size: 1rem;
+  }
+
+  /* ── Accordion ── */
+  .faqs-accordion .accordion-item {
+    border: 1px solid #e8ebf5;
+    border-radius: 16px !important;
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(91, 107, 171, 0.06);
+    transition: box-shadow 0.25s ease;
+  }
+
+  .faqs-accordion .accordion-item:hover {
+    box-shadow: 0 6px 24px rgba(91, 107, 171, 0.13);
+  }
+
+  .faqs-accordion .accordion-button {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: #1a1d2e;
+    background: #ffffff;
+    padding: 22px 24px;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+    gap: 12px;
+  }
+
+  .faqs-accordion .accordion-button:not(.collapsed) {
+    color: #2243e8;
+    background: #f4f6ff;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+  }
+
+  .faqs-accordion .accordion-button::after {
+    filter: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%235b6bab' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+  }
+
+  .faqs-accordion .accordion-button:not(.collapsed)::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%232243e8' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+  }
+
+  .faqs-accordion .accordion-button .faq-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e8ebf8, #d0d8f0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5b6bab;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    transition: background 0.25s;
+  }
+
+  .faqs-accordion .accordion-button:not(.collapsed) .faq-icon {
+    background: linear-gradient(135deg, #5b6bab, #2243e8);
+    color: #fff;
+  }
+
+  .faqs-accordion .accordion-body {
+    font-size: 0.9rem;
+    color: #6b7280;
+    line-height: 1.8;
+    padding: 4px 24px 24px 70px;
+    background: #f4f6ff;
+  }
+
+  .faqs-accordion .accordion-body ul {
+    margin: 10px 0 0 0;
+    padding-left: 20px;
+  }
+
+  .faqs-accordion .accordion-body ul li {
+    margin-bottom: 6px;
+  }
+
+  .faqs-accordion .accordion-body strong {
+    color: #374151;
+  }
+
+  /* ── Side info card ── */
+  .faqs-info-card {
+    background: linear-gradient(135deg, #1a1d2e 0%, #2e3562 100%);
+    border-radius: 24px;
+    padding: 36px 32px;
+    color: #fff;
+    height: 100%;
+    position: sticky;
+    top: 24px;
+  }
+
+  .faqs-info-card .info-card-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+  }
+
+  .faqs-info-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+
+  .faqs-info-card p {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  .faqs-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px 0;
+  }
+
+  .faqs-checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .faqs-checklist li i {
+    color: #7dd3fc;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .faqs-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #2243e8;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .faqs-contact-btn:hover {
+    background: #1835d0;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  /* ── Animations ── */
+  @keyframes faqsFadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .faqs-animate {
+    animation: faqsFadeUp 0.6s ease both;
+  }
+
+  .faqs-animate-delay-1 { animation-delay: 0.1s; }
+  .faqs-animate-delay-2 { animation-delay: 0.2s; }
+</style>
+
+<!-- ===== FAQS ===== -->
+<section class="faqs-section" id="faqs-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="row mb-5">
+      <div class="col-lg-7 faqs-animate">
+        <p class="faqs-eyebrow">Need Help?</p>
+        <h2>Frequently Asked Questions</h2>
+        <p class="faqs-lead">
+          Everything you need to know about renting a car with us — from documents and deposits to age
+          requirements and insurance coverage.
+        </p>
+      </div>
+    </div>
+
+    <!-- Body: Accordion + Side Card -->
+    <div class="row g-5 align-items-start">
+
+      <!-- Accordion Column -->
+      <div class="col-lg-8 faqs-animate faqs-animate-delay-1">
+
+        <div class="faqs-policy-badge mb-4">
+          <i class="bi bi-shield-check-fill"></i>
+          Car Rental Policies at a Glance
+        </div>
+
+        <div class="accordion faqs-accordion" id="faqAccordion">
+
+          <!-- Q1 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button"
+                data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+                <span class="faq-icon"><i class="bi bi-card-text"></i></span>
+                What documents do I need to rent a car?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                A valid <strong>driver's license</strong> is required for all rentals. If your license uses a
+                non-Roman alphabet (e.g., Arabic, Chinese, Cyrillic), you must also present an
+                <strong>International Driving Permit (IDP)</strong> alongside your original license.
+                <ul>
+                  <li>Original driver's license (not expired)</li>
+                  <li>International Driving Permit (for foreign licenses with non-Roman script)</li>
+                  <li>Valid government-issued ID (passport, national ID)</li>
+                  <li>Proof of reservation or booking confirmation</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">
+                <span class="faq-icon"><i class="bi bi-credit-card-2-front"></i></span>
+                Is a credit card required for the security deposit?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes. A <strong>major credit card</strong> (Visa, Mastercard, or AmEx) is required to place a
+                security hold at the time of pick-up. The hold amount varies by vehicle class and rental
+                duration.
+                <ul>
+                  <li>The hold is released upon the vehicle's safe return with no damage</li>
+                  <li>Debit cards may be accepted in select cases — ask our staff</li>
+                  <li>Cash deposits are not accepted as a substitute for a credit card hold</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">
+                <span class="faq-icon"><i class="bi bi-person-badge"></i></span>
+                What is the minimum age to rent a car?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                The minimum rental age is typically <strong>21 years old</strong>, with full standard pricing
+                available from age <strong>25</strong>. Drivers aged 21–24 may be subject to a
+                <strong>young driver surcharge</strong>.
+                <ul>
+                  <li>Ages 21–24: eligible to rent with an additional young driver fee</li>
+                  <li>Ages 25+: standard rates apply, no surcharge</li>
+                  <li>Drivers under 21 are not permitted to rent a vehicle</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false">
+                <span class="faq-icon"><i class="bi bi-umbrella"></i></span>
+                What insurance coverage is included?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                All rentals include <strong>basic third-party liability coverage</strong> as required by law.
+                Optional Collision Damage Waiver (CDW) and comprehensive coverage can be added for extra
+                peace of mind.
+                <ul>
+                  <li>Basic liability: included in all rentals</li>
+                  <li>CDW / Loss Damage Waiver (LDW): optional add-on</li>
+                  <li>Personal accident insurance: optional add-on</li>
+                  <li>Coverage does not apply if traffic laws are violated</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false">
+                <span class="faq-icon"><i class="bi bi-fuel-pump"></i></span>
+                What is the fuel policy?
+              </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Vehicles are provided with a <strong>full tank</strong> and must be returned with a full tank.
+                If the vehicle is returned with less fuel, a refueling fee will be charged at a rate higher
+                than the pump price.
+                <ul>
+                  <li>Full-to-full policy applies to all rentals</li>
+                  <li>Receipts for fuel are not required, but recommended</li>
+                  <li>Pre-purchase fuel option available upon request</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false">
+                <span class="faq-icon"><i class="bi bi-clock-history"></i></span>
+                What happens if I return the car late?
+              </button>
+            </h2>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                A <strong>grace period of 1 hour</strong> is provided. Returns beyond the grace period are
+                charged an additional day rate. Please call us in advance if you anticipate being late.
+                <ul>
+                  <li>0–1 hour late: grace period, no charge</li>
+                  <li>1–3 hours late: half-day surcharge</li>
+                  <li>Over 3 hours late: full extra day charged</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /accordion -->
+      </div>
+
+      <!-- Side Info Card -->
+      <div class="col-lg-4 faqs-animate faqs-animate-delay-2">
+        <div class="faqs-info-card">
+          <div class="info-card-icon">
+            <i class="bi bi-clipboard2-check"></i>
+          </div>
+          <h4>Rental Quick Checklist</h4>
+          <p>Make sure you have everything ready before picking up your vehicle.</p>
+          <ul class="faqs-checklist">
+            <li><i class="bi bi-check-circle-fill"></i> Valid driver's license</li>
+            <li><i class="bi bi-check-circle-fill"></i> International Driving Permit (if applicable)</li>
+            <li><i class="bi bi-check-circle-fill"></i> Major credit card (for deposit hold)</li>
+            <li><i class="bi bi-check-circle-fill"></i> Must be at least 21 years old</li>
+            <li><i class="bi bi-check-circle-fill"></i> Booking confirmation / reference number</li>
+            <li><i class="bi bi-check-circle-fill"></i> Additional ID (passport or government ID)</li>
+          </ul>
+          <a href="#contact-section" class="faqs-contact-btn">
+            <i class="bi bi-chat-dots-fill"></i> Ask Us Anything
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
