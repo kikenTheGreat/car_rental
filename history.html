@@ -104,9 +104,16 @@
   }
 
   .history-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    width: auto;
+    height: auto;
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 
   .history-badge {
@@ -205,7 +212,7 @@
             <p class="timeline-title">Her Children Carry the Torch</p>
             <p class="timeline-desc">
               As Lola Caring gracefully stepped back, her children — Mang Rodi, Ate Nelia, and Kuya Ben — took
-              over the operations. Under their leadership, the fleet expanded to 50+ vehicles, new branches
+              over the operations. Under their leadership, the fleet expanded to 5+ vehicles, new branches
               opened across Luzon, and the business adopted modern booking systems to serve more customers.
             </p>
           </div>
@@ -216,7 +223,7 @@
             <p class="timeline-title">The Grandchildren Modernize RentCar</p>
             <p class="timeline-desc">
               The grandchildren brought fresh energy and tech-savviness to the family business. They launched
-              the online booking platform, introduced the mobile app, expanded the fleet to 250+ vehicles, and
+              the online booking platform, introduced the mobile app, expanded the fleet to 8+ vehicles, and
               established over 40 locations nationwide — all while preserving the family's core values of
               integrity, service, and community.
             </p>
@@ -224,43 +231,22 @@
 
           <div class="timeline-item">
             <div class="timeline-dot"></div>
-            <p class="timeline-year">2024 — Recognition</p>
-            <p class="timeline-title">#1 Rated Rental Service — Philippines Awards</p>
+            <p class="timeline-year">2024</p>
+            <p class="timeline-title">20+ Monthly Bookings</p>
             <p class="timeline-desc">
-              RentCar was awarded the #1 Rated Car Rental Service in the Philippines, a testament to the
-              family's dedication, the hardworking team, and most importantly — the loyalty of over 12,000
-              happy customers across the country.
+              Consistently achieving over 20 bookings every month, reflecting strong customer trust and steady demand
+              for RentCar services.
             </p>
           </div>
         </div>
 
         <!-- Incident card -->
-        <div class="incident-card">
-          <h4><i class="bi bi-exclamation-triangle-fill"></i> A Defining Moment — March 20</h4>
-          <p>
-            On March 20, a critical incident tested the family's resolve: one of the company's motorcycles
-            was reported stolen during an overnight rental. Rather than deflecting blame, the family made an
-            immediate decision — they personally compensated the affected renter, filed a police report,
-            and launched an internal audit of all fleet tracking systems. Within 72 hours, the motorcycle
-            was recovered through coordinated efforts with local authorities. This incident led to the
-            implementation of GPS tracking across the entire fleet and stricter vehicle handover protocols
-            — turning a crisis into a system-wide improvement that has protected both customers and assets
-            ever since.
-          </p>
-        </div>
+
       </div>
 
       <div class="col-lg-6">
         <div class="history-img-wrap">
-          <img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=800&q=80"
-            alt="RentCar Family History" />
-          <div class="history-badge">
-            <div class="badge-icon"><i class="bi bi-clock-history"></i></div>
-            <div class="badge-text">
-              <strong>15 Years of Service</strong>
-              <span>Est. 2010 — Philippines</span>
-            </div>
-          </div>
+          <img src="logo.png" alt="RentCar Family History" />
         </div>
       </div>
     </div>
