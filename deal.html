@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Explore Our Deals</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f0f2f5;
+      --card-bg: #ffffff;
+      --accent: #5b6bab;
+      --accent-hover: #3d4f8a;
+      --text-primary: #1a1d2e;
+      --text-muted: #6b7280;
+      --shadow: 0 4px 24px rgba(0,0,0,0.07);
+      --shadow-hover: 0 12px 40px rgba(91,107,171,0.18);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 60px 0 80px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 48px;
+    }
+
+    .car-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px 20px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border: 1.5px solid transparent;
+    }
+
+    .car-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(91,107,171,0.15);
+    }
+
+    .car-img-wrap {
+      width: 100%;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f5f7ff 0%, #eef0f8 100%);
+    }
+
+    .car-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+      padding: 8px;
+    }
+
+    .car-card:hover .car-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .car-name {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .car-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .car-price span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .btn-rent {
+      display: block;
+      width: 100%;
+      padding: 11px 0;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s;
+      text-align: center;
+      text-decoration: none;
+      margin-top: auto;
+    }
+
+    .btn-rent:hover {
+      background: var(--accent-hover);
+      transform: scale(1.02);
+      box-shadow: 0 4px 16px rgba(91,107,171,0.35);
+      color: #fff;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      background: rgba(91,107,171,0.1);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Staggered card entrance animation */
+    .car-card-wrap {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.5s ease forwards;
+    }
+    .car-card-wrap:nth-child(1) { animation-delay: 0.05s; }
+    .car-card-wrap:nth-child(2) { animation-delay: 0.12s; }
+    .car-card-wrap:nth-child(3) { animation-delay: 0.19s; }
+    .car-card-wrap:nth-child(4) { animation-delay: 0.26s; }
+    .car-card-wrap:nth-child(5) { animation-delay: 0.33s; }
+    .car-card-wrap:nth-child(6) { animation-delay: 0.40s; }
+    .car-card-wrap:nth-child(7) { animation-delay: 0.47s; }
+    .car-card-wrap:nth-child(8) { animation-delay: 0.54s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .divider-dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin: 0 10px;
+      vertical-align: middle;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="text-center">
+      <h1 class="section-title">Explore Our Deals</h1>
+      <p class="section-sub">Choose your ride <span class="divider-dot"></span> Flexible daily rates <span class="divider-dot"></span> Instant booking</p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
+        <div class="car-card">
+          <div class="car-img-wrap">
+            <img src="https://www.hyundaiusa.com/content/dam/hyundaiusa/us/models/2024/sonata/features/exterior/2024-hyundai-sonata-exterior-hero-image.png" alt="Hyundai Sonata" onerror="this.src='https://via.placeholder.com/300x160?text=Hyundai+Sonata'"/>
+          </div>
+          <span class="badge-tag">Sedan</span>
+          <div class="car-name">Hyundai Sonata</div>
+          <div class="car-price">$60 <span>/ Day</span></div>
+          <a href="#" class="btn-rent">Rent Now</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
+        <div class="car-card">
+          <div class="car-img-wrap">
+            <img src="https://www.toyota.com/configurator/api/lexicon/models/crown/grades/1859/images/exterior/front_34/WHITE_PEARL_CS_3/800/image.png" alt="Toyota Crown 2023" onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Crown+2023'"/>
+          </div>
+          <span class="badge-tag">Sedan</span>
+          <div class="car-name">Toyota Crown 2023</div>
+          <div class="car-price">$70 <span>/ Day</span></div>
+          <a href="#" class="btn-rent">Rent Now</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
+        <div class="car-card">
+          <div class="car-img-wrap">
+            <img src="https://www.toyota.com/configurator/api/lexicon/models/priusprime/grades/1894/images/exterior/front_34/SUPERSONIC_RED/800/image.png" alt="Prius Prime SE" onerror="this.src='https://via.placeholder.com/300x160?text=Prius+Prime+SE'"/>
+          </div>
+          <span class="badge-tag">Hybrid</span>
+          <div class="car-name">Prius Prime SE</div>
+          <div class="car-price">$50 <span>/ Day</span></div>
+          <a href="#" class="btn-rent">Rent Now</a>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
+        <div class="car-card">
+          <div class="car-img-wrap">
+            <img src="https://www.subaru.com/content/dam/subaru/vehicles/2024/legacy/exterior/2024-subaru-legacy-exterior-01.png" alt="Subaru Legacy" onerror="this.src='https://via.placeholder.com/300x160?text=Subaru+Legacy'"/>
+          </div>
+          <span class="badge-tag">AWD</span>
+          <div class="car-name">Subaru Legacy</div>
+          <div class="car-price">$75 <span>/ Day</span></div>
+          <a href="#" class="btn-rent">Rent Now</a>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
+        <div class="car-card">
+          <div class="car-img-wrap">
+            <img src="https://www.genesis.com/content/dam/genesis-p2/en/vehicles/2023/g80/exterior/g80-exterior-01.png" alt="Genesis G80" onerror="this.src='https://via.placeholder.com/300x160?text=Genesis+G80'"/>
+          </div>
+          <span class="badge-tag">Luxury</span>
+          <div class="car-name">Genesis G80</div>
+          <div class="car-price">$80 <span>/ Day</span></div>
+          <a href="#" class="btn-rent">Rent Now</a>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
+        <div class="car-card">
+          <div class="car-img-wrap">
+            <img src="https://www.nissanusa.com/content/dam/Nissan/us/vehicles/rogue/2024/gallery/exterior/2024-nissan-rogue-hero-pearl-white.png" alt="Nissan Rogue" onerror="this.src='https://via.placeholder.com/300x160?text=Nissan+Rogue'"/>
+          </div>
+          <span class="badge-tag">SUV</span>
+          <div class="car-name">Nissan Rogue</div>
+          <div class="car-price">$90 <span>/ Day</span></div>
+          <a href="#" class="btn-rent">Rent Now</a>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
+        <div class="car-card">
+          <div class="car-img-wrap">
+            <img src="https://www.volvocars.com/images/v/-/media/market-assets/intl/applications/dotcom/pdf/cars/xc60/2024/overview/volvo-xc60-overview-hero.png" alt="Volvo XC60" onerror="this.src='https://via.placeholder.com/300x160?text=Volvo+XC60'"/>
+          </div>
+          <span class="badge-tag">SUV</span>
+          <div class="car-name">Volvo XC60</div>
+          <div class="car-price">$82 <span>/ Day</span></div>
+          <a href="#" class="btn-rent">Rent Now</a>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
+        <div class="car-card">
+          <div class="car-img-wrap">
+            <img src="https://www.toyota.com/configurator/api/lexicon/models/corolla/grades/1832/images/exterior/front_34/CLASSIC_SILVER_METALLIC/800/image.png" alt="Corolla Civic Hybrid" onerror="this.src='https://via.placeholder.com/300x160?text=Corolla+Civic+Hybrid'"/>
+          </div>
+          <span class="badge-tag">Hybrid</span>
+          <div class="car-name">Corolla Civic Hybrid</div>
+          <div class="car-price">$55 <span>/ Day</span></div>
+          <a href="#" class="btn-rent">Rent Now</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
