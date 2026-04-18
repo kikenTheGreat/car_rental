@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    /* ── History Section · Navy Theme ─────────────── */
+    .history-section {
+      background: #0d1b3e;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle background texture */
+    .history-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 10% 30%, rgba(59,91,252,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 90% 70%, rgba(59,91,252,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ── ROW 1 · Intro ─────────────────────────────── */
+    .hist-intro {
+      padding: 90px 0 70px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hist-logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 20px 40px 20px 0;
+    }
+
+    .hist-logo-box {
+      width: 220px;
+      height: 220px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hist-logo-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(59,91,252,0.15) 0%, transparent 60%);
+    }
+
+    .hist-logo-box i {
+      font-size: 5.5rem;
+      color: #ffffff;
+      opacity: 0.85;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hist-intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(59,91,252,0.15);
+      border: 1px solid rgba(59,91,252,0.35);
+      color: #7b9cff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+
+    .hist-intro-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .hist-intro-para {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .hist-intro-para strong { color: rgba(255,255,255,0.85); }
+    .hist-intro-para:last-child { margin-bottom: 0; }
+
+    /* ── ROW 2 · Three Cards ───────────────────────── */
+    .hist-cards-wrap {
+      position: relative;
+      z-index: 1;
+      padding: 0 0 80px;
+    }
+
+    .hist-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 16px;
+      padding: 36px 28px 34px;
+      text-align: left;
+      height: 100%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .hist-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hist-card-icon-wrap {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .hist-card-icon-wrap i {
+      font-size: 1.4rem;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .hist-card-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .hist-card-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.75;
+    }
+
+    /* ── ROW 3 · Two Color Panels ──────────────────── */
+    .hist-panels {
+      display: flex;
+      min-height: 280px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hist-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 65px 60px;
+    }
+
+    /* Left panel — medium navy */
+    .hist-panel-left {
+      background: #162550;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    /* Right panel — slightly deeper navy */
+    .hist-panel-right {
+      background: #0a1628;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      border-left: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hist-panel-icon {
+      font-size: 2rem;
+      margin-bottom: 18px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .hist-panel-left  .hist-panel-icon { color: #7b9cff; }
+    .hist-panel-right .hist-panel-icon { color: #4ade80; }
+
+    .hist-panel-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .hist-panel-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.5);
+      max-width: 380px;
+    }
+
+    .hist-resolved {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(74,222,128,0.12);
+      border: 1px solid rgba(74,222,128,0.3);
+      color: #4ade80;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-top: 16px;
+    }
+
+    /* ── Responsive ────────────────────────────────── */
+    @media (max-width: 991px) {
+      .hist-intro     { padding: 70px 0 50px; }
+      .hist-logo-wrap { padding: 0 0 30px 0; }
+      .hist-panel     { padding: 50px 30px; }
+    }
+
+    @media (max-width: 767px) {
+      .hist-panels      { flex-direction: column; }
+      .hist-panel       { padding: 50px 24px; }
+      .hist-panel-right { border-left: none; border-top: 1px solid rgba(255,255,255,0.07); }
+    }
+  </style>
+</head>
+<body>
+
+<section class="history-section" id="history">
+
+  <!-- ══ ROW 1 · Intro ══════════════════════════════════════ -->
+  <div class="hist-intro">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+
+        <!-- Left: Visual -->
+        <div class="col-lg-4 col-md-5">
+          <div class="hist-logo-wrap">
+            <div class="hist-logo-box">
+              <i class="bi bi-car-front-fill"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Text -->
+        <div class="col-lg-8 col-md-7">
+          <div class="hist-intro-badge">
+            <i class="bi bi-clock-history"></i> Our Story
+          </div>
+          <h2 class="hist-intro-title">History of the Business</h2>
+          <p class="hist-intro-para">
+            Our car rental business was founded in <strong>2010</strong> under the leadership of our grandmother,
+            who identified a genuine need for reliable and affordable transportation in the community.
+            With determination and a spirit of service, she built the company from the ground up —
+            solving a real problem and creating a trusted brand that families could depend on.
+          </p>
+          <p class="hist-intro-para">
+            Her children carried the torch, growing the fleet and expanding services while staying true
+            to the values she instilled. Today, we — her grandchildren — proudly continue that legacy,
+            blending tradition with modern solutions to serve our community for generations to come.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ROW 2 · Three Cards ════════════════════════════════ -->
+  <div class="hist-cards-wrap">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-md-4">
+          <div class="hist-card">
+            <div class="hist-card-icon-wrap">
+              <i class="bi bi-person-heart"></i>
+            </div>
+            <div class="hist-card-title">Founded · 2010</div>
+            <p class="hist-card-text">
+              Our grandmother established the business in 2010, driven by a vision to provide
+              dependable car rental services to the community.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-4">
+          <div class="hist-card">
+            <div class="hist-card-icon-wrap">
+              <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="hist-card-title">2nd Generation</div>
+            <p class="hist-card-text">
+              Her children inherited the business and kept it thriving — expanding the fleet,
+              improving services, and honouring the legacy she built.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-4">
+          <div class="hist-card">
+            <div class="hist-card-icon-wrap">
+              <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+            <div class="hist-card-title">3rd Generation · Present</div>
+            <p class="hist-card-text">
+              Now led by the grandchildren, the business continues to grow — combining decades of
+              trust with a modern approach to car rental services.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ROW 3 · Two Color Panels ══════════════════════════ -->
+  <div class="hist-panels">
+
+    <!-- Left Panel: Incident -->
+    <div class="hist-panel hist-panel-left">
+      <i class="bi bi-shield-exclamation hist-panel-icon"></i>
+      <h3 class="hist-panel-title">March 20 — The Incident</h3>
+      <p class="hist-panel-text">
+        On March 20, our Toyota Hi-Ace was involved in a motorcycle theft incident.
+        Our team responded immediately, carrying out all necessary repairs to restore
+        full operations as quickly as possible.
+      </p>
+    </div>
+
+    <!-- Right Panel: Resolution -->
+    <div class="hist-panel hist-panel-right">
+      <i class="bi bi-check-circle-fill hist-panel-icon"></i>
+      <h3 class="hist-panel-title">Swiftly Resolved</h3>
+      <p class="hist-panel-text">
+        Thanks to our team's quick and decisive action, the situation was fully resolved
+        without significant disruption — reinforcing our commitment to resilience and
+        dependable service for every customer.
+      </p>
+      <span class="hist-resolved">
+        <i class="bi bi-check2-circle"></i> Resolved Quickly
+      </span>
+    </div>
+
+  </div>
+
+</section>
+
+</body>
+</html>
