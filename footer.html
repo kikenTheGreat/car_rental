@@ -1,214 +1,180 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>RentCar Footer</title>
+<style>
+  /* ===== FOOTER ===== */
+  .site-footer {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #fff;
+    border-top: 1px solid #e5e7eb;
+    padding: 56px 0 0 0;
+    color: #111827;
+  }
 
-  <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  .site-footer .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700&display=swap" rel="stylesheet"/>
+  .site-footer .footer-brand-icon {
+    width: 28px;
+    height: 28px;
+    background: #2243e8;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
 
-  <style>
-    :root {
-      --primary: #2243e8;
-      --text-dark: #111827;
-      --text-muted: #6b7280;
-      --border: #e5e7eb;
-      --bg: #ffffff;
-    }
+  .site-footer .footer-brand-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: white;
+  }
 
-    footer {
-      font-family: 'DM Sans', sans-serif;
-      background-color: var(--bg);
-      border-top: 1px solid var(--border);
-      padding: 56px 0 0 0;
-      color: var(--text-dark);
-    }
+  .site-footer .brand-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.3px;
+  }
 
-    /* Brand */
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+  .site-footer .footer-tagline {
+    font-size: 0.875rem;
+    color: #6b7280;
+    line-height: 1.6;
+    max-width: 220px;
+    margin-bottom: 28px;
+  }
 
-    .brand-icon {
-      width: 28px;
-      height: 28px;
-      background: var(--primary);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+  .subscribe-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #e5e7eb;
+    border-radius: 50px;
+    overflow: hidden;
+    background: #f9fafb;
+    padding: 4px 4px 4px 16px;
+    max-width: 300px;
+  }
 
-    .brand-icon svg {
-      width: 16px;
-      height: 16px;
-      fill: white;
-    }
+  .subscribe-wrapper input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 0.85rem;
+    color: #111827;
+    flex: 1;
+  }
 
-    .brand-name {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      letter-spacing: -0.3px;
-    }
+  .subscribe-wrapper input::placeholder {
+    color: #6b7280;
+  }
 
-    .footer-tagline {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      max-width: 220px;
-      margin-bottom: 28px;
-    }
+  .btn-subscribe {
+    background: #2243e8;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+  }
 
-    /* Subscribe */
-    .subscribe-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      border: 1px solid var(--border);
-      border-radius: 50px;
-      overflow: hidden;
-      background: #f9fafb;
-      padding: 4px 4px 4px 16px;
-      max-width: 300px;
-    }
+  .btn-subscribe:hover {
+    background: #1835d0;
+  }
 
-    .subscribe-wrapper input {
-      background: transparent;
-      border: none;
-      outline: none;
-      font-size: 0.85rem;
-      color: var(--text-dark);
-      flex: 1;
-      font-family: 'DM Sans', sans-serif;
-    }
+  .footer-col-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #111827;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
 
-    .subscribe-wrapper input::placeholder {
-      color: var(--text-muted);
-    }
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
 
-    .btn-subscribe {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 50px;
-      padding: 8px 18px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      font-family: 'DM Sans', sans-serif;
-      cursor: pointer;
-      transition: background 0.2s ease;
-      white-space: nowrap;
-    }
+  .footer-links li {
+    margin-bottom: 12px;
+  }
 
-    .btn-subscribe:hover {
-      background: #1835d0;
-    }
+  .footer-links a {
+    font-size: 0.875rem;
+    color: #6b7280;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
 
-    /* Nav Columns */
-    .footer-col-title {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-dark);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
+  .footer-links a:hover {
+    color: #2243e8;
+  }
 
-    .footer-links {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
+  .footer-bottom {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 48px;
+    padding: 18px 0;
+  }
 
-    .footer-links li {
-      margin-bottom: 12px;
-    }
+  .footer-bottom p {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin: 0;
+  }
+</style>
 
-    .footer-links a {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--primary);
-    }
-
-    /* Bottom bar */
-    .footer-bottom {
-      border-top: 1px solid var(--border);
-      margin-top: 48px;
-      padding: 18px 0;
-    }
-
-    .footer-bottom p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin: 0;
-    }
-  </style>
-</head>
-<body>
-
-<footer>
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer" id="footer-section">
   <div class="container">
     <div class="row">
-
-      <!-- Brand + Subscribe -->
       <div class="col-12 col-md-4 mb-5 mb-md-0">
         <div class="footer-brand">
-          <div class="brand-icon">
-            <!-- Simple car/diamond icon -->
+          <div class="footer-brand-icon">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
             </svg>
           </div>
           <span class="brand-name">RentCar</span>
         </div>
-        <p class="footer-tagline">RentCar is the go-to rental solution for my family an vacations.</p>
+        <p class="footer-tagline">RentCar is the go-to rental solution for families, businesses, and
+          vacationers.</p>
         <div class="subscribe-wrapper">
           <input type="email" placeholder="Email Address" />
           <button class="btn-subscribe">Subscribe</button>
         </div>
       </div>
 
-      <!-- Showroom -->
       <div class="col-6 col-md-2 offset-md-1 mb-4 mb-md-0">
         <p class="footer-col-title">Showroom</p>
         <ul class="footer-links">
           <li><a href="#">Rent Car</a></li>
-          <li><a href="#">New Cars for sale</a></li>
-          <li><a href="#">User cars for sale</a></li>
+          <li><a href="#">New Cars for Sale</a></li>
+          <li><a href="#">Used Cars for Sale</a></li>
           <li><a href="#">Sale Your Car</a></li>
         </ul>
       </div>
 
-      <!-- About RentCar -->
       <div class="col-6 col-md-2 mb-4 mb-md-0">
         <p class="footer-col-title">About RentCar</p>
         <ul class="footer-links">
-          <li><a href="#">About US</a></li>
+          <li><a href="#">About Us</a></li>
           <li><a href="#">How It Works</a></li>
           <li><a href="#">Testimony</a></li>
-          <li><a href="#">Career</a></li>
+          <li><a href="#">Our Team</a></li>
           <li><a href="#">Services</a></li>
         </ul>
       </div>
 
-      <!-- Showroom (Support) -->
       <div class="col-6 col-md-2 mb-4 mb-md-0">
-        <p class="footer-col-title">Showroom</p>
+        <p class="footer-col-title">Help</p>
         <ul class="footer-links">
           <li><a href="#">FAQ</a></li>
           <li><a href="#">Contact Us</a></li>
@@ -217,17 +183,10 @@
           <li><a href="#">Terms &amp; Conditions</a></li>
         </ul>
       </div>
-
     </div>
 
-    <!-- Bottom Bar -->
     <div class="footer-bottom">
-      <p>Copyright 2025 All Rights Reserved</p>
+      <p>Copyright 2025 RentCar. All Rights Reserved.</p>
     </div>
   </div>
 </footer>
-
-<!-- Bootstrap 5 JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>

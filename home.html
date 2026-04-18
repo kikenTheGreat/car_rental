@@ -1,704 +1,197 @@
-<!DOCTYPE html>
-<html lang="en">
+<style>
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-top: 64px;
+  }
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RentCar – Home Section</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap"
-    rel="stylesheet" />
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(175deg, #1a1a3e 0%, #2e2060 18%, #6b3fa0 38%, #c86e6e 58%, #f0a96b 72%, #f7c97e 82%, #fde9b5 100%);
+    z-index: 0;
+  }
 
-  <style>
-    /* ══════════════════════════════════════════
-       All selectors scoped to .home-section
-       No body{} resets — safe for injection
-    ══════════════════════════════════════════ */
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 0% 100%, rgba(5, 5, 20, 0.72) 0%, transparent 70%);
+    z-index: 1;
+  }
 
-    .home-section {
-      font-family: 'DM Sans', 'Inter', sans-serif;
-      background: #f7f8fc;
-      color: #111827;
-      overflow: hidden;
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  .hero-road {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 22%;
+    background: linear-gradient(180deg, transparent 0%, rgba(8, 8, 18, 0.65) 60%, rgba(8, 8, 18, 0.92) 100%);
+    z-index: 3;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 2.5rem 6rem;
+    max-width: 580px;
+    animation: homeHeroFadeUp 0.85s 0.2s ease both;
+  }
+
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.1rem;
+    color: #fff;
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.65;
+    max-width: 400px;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .btn-choose {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #0d0d1a;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.22s, box-shadow 0.22s;
+    box-shadow: 0 4px 28px rgba(0, 0, 0, 0.25);
+  }
+
+  .btn-choose:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 36px rgba(0, 0, 0, 0.35);
+    color: #0d0d1a;
+  }
+
+  .hero-car {
+    position: absolute;
+    right: -3%;
+    bottom: 6%;
+    width: 62%;
+    max-width: 820px;
+    z-index: 8;
+    animation: homeCarSlide 1s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
+  }
+
+  .hero-car-glow {
+    position: absolute;
+    bottom: 4%;
+    right: 5%;
+    width: 50%;
+    height: 120px;
+    background: radial-gradient(ellipse, rgba(240, 150, 80, 0.22) 0%, transparent 70%);
+    z-index: 7;
+    filter: blur(20px);
+  }
+
+  @keyframes homeHeroFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes homeCarSlide {
+    from {
+      opacity: 0;
+      transform: translateX(80px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @media (max-width: 991px) {
+    .hero-car {
+      width: 80%;
+      right: -8%;
+      bottom: 4%;
     }
 
-    /* ── QUICK BOOKING BAR ── */
-    .home-section .booking-bar-wrapper {
-      background: linear-gradient(135deg, #1a1a3e 0%, #2e2060 45%, #4a2d8a 100%);
-      padding: 40px 0 56px;
-      position: relative;
-      z-index: 1;
+    .hero-content {
+      max-width: 100%;
+      padding-bottom: 58%;
     }
 
-    .home-section .booking-bar-wrapper::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 32px;
-      background: #f7f8fc;
-      border-radius: 32px 32px 0 0;
-    }
-
-    .home-section .booking-bar-label {
-      font-family: 'Sora', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
-      margin-bottom: 6px;
-    }
-
-    .home-section .booking-bar-title {
-      font-family: 'Sora', sans-serif;
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 28px;
-      letter-spacing: -0.03em;
-    }
-
-    .home-section .booking-card {
-      background: #fff;
-      border-radius: 20px;
-      padding: 28px 32px;
-      box-shadow: 0 16px 56px rgba(15, 10, 50, 0.28);
-      display: flex;
-      align-items: flex-end;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .home-section .booking-field {
-      flex: 1;
-      min-width: 160px;
-    }
-
-    .home-section .booking-field label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #6b7280;
-      margin-bottom: 8px;
-    }
-
-    .home-section .booking-field .field-inner {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border: 1.5px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 10px 14px;
-      transition: border-color 0.2s;
-      background: #fafafa;
-    }
-
-    .home-section .booking-field .field-inner:focus-within {
-      border-color: #5b5ef4;
-      background: #fff;
-    }
-
-    .home-section .booking-field .field-inner i {
-      color: #5b5ef4;
-      font-size: 1rem;
-      flex-shrink: 0;
-    }
-
-    .home-section .booking-field .field-inner input,
-    .home-section .booking-field .field-inner select {
-      border: none;
-      outline: none;
-      background: transparent;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.9rem;
-      color: #111827;
-      width: 100%;
-    }
-
-    .home-section .booking-field .field-inner select {
-      cursor: pointer;
-    }
-
-    .home-section .btn-book {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 28px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #5b5ef4 0%, #2243e8 100%);
-      color: #fff;
-      font-family: 'Sora', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 6px 24px rgba(91, 94, 244, 0.38);
-      flex-shrink: 0;
-    }
-
-    .home-section .btn-book:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 32px rgba(91, 94, 244, 0.5);
-    }
-
-    /* ── STATS ROW ── */
-    .home-section .stats-row {
-      padding: 52px 0 48px;
-    }
-
-    .home-section .stat-card {
-      text-align: center;
-      padding: 28px 20px;
-      border-radius: 18px;
-      background: #fff;
-      box-shadow: 0 2px 20px rgba(17, 24, 39, 0.06);
-      transition: transform 0.25s, box-shadow 0.25s;
-      height: 100%;
-    }
-
-    .home-section .stat-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 36px rgba(17, 24, 39, 0.1);
-    }
-
-    .home-section .stat-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #ede9fe 0%, #dbeafe 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 16px;
-      font-size: 1.4rem;
-      color: #5b5ef4;
-    }
-
-    .home-section .stat-value {
-      font-family: 'Sora', sans-serif;
+    .hero-headline {
       font-size: 2rem;
-      font-weight: 800;
-      color: #111827;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin-bottom: 6px;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .hero-content {
+      padding: 0 1.2rem 52%;
     }
 
-    .home-section .stat-value span {
-      color: #5b5ef4;
+    .hero-car {
+      width: 100%;
+      right: -5%;
     }
+  }
+</style>
 
-    .home-section .stat-label {
-      font-size: 0.82rem;
-      color: #6b7280;
-      font-weight: 400;
-    }
+<!-- ===== HOME / HERO ===== -->
+<section class="hero" id="home-section">
+  <div class="hero-bg"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-road"></div>
+  <div class="hero-car-glow"></div>
 
-    /* ── QUICK FEATURE STRIP ── */
-    .home-section .feature-strip {
-      background: linear-gradient(135deg, #1a1a3e 0%, #2e2060 50%, #6b3fa0 100%);
-      padding: 40px 0;
-      border-radius: 24px;
-      margin: 0 16px 56px;
-      position: relative;
-      overflow: hidden;
-    }
+  <img class="hero-car"
+    src="https://static1.topspeedimages.com/wordpress/wp-content/uploads/2024/04/2025-kia-k5-gt.jpg"
+    alt="Luxury Car"
+    onerror="this.src='https://www.pngarts.com/files/3/Car-PNG-Image-Background.png';" />
 
-    .home-section .feature-strip::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 180px;
-      opacity: 0.04;
-      pointer-events: none;
-    }
-
-    .home-section .feature-strip-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 10px 24px;
-      border-right: 1px solid rgba(255,255,255,0.12);
-    }
-
-    .home-section .feature-strip-item:last-child {
-      border-right: none;
-    }
-
-    .home-section .fstrip-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      color: #f0a96b;
-      flex-shrink: 0;
-      backdrop-filter: blur(6px);
-    }
-
-    .home-section .fstrip-title {
-      font-family: 'Sora', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 2px;
-    }
-
-    .home-section .fstrip-desc {
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.55);
-      margin: 0;
-    }
-
-    /* ── SECTION HEADER (shared with other sections) ── */
-    .home-section .section-eyebrow {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #5b5ef4;
-      margin-bottom: 8px;
-    }
-
-    .home-section .section-heading {
-      font-family: 'Sora', sans-serif;
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 700;
-      color: #111827;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    .home-section .section-sub {
-      font-size: 0.9rem;
-      color: #6b7280;
-      line-height: 1.7;
-      max-width: 480px;
-    }
-
-    /* ── POPULAR CATEGORY PILLS ── */
-    .home-section .categories-section {
-      padding: 0 0 60px;
-    }
-
-    .home-section .category-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: 50px;
-      background: #fff;
-      border: 1.5px solid #e5e7eb;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: #374151;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-decoration: none;
-    }
-
-    .home-section .category-pill:hover,
-    .home-section .category-pill.active {
-      background: linear-gradient(135deg, #5b5ef4, #2243e8);
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 4px 18px rgba(91,94,244,0.3);
-    }
-
-    .home-section .category-pill i {
-      font-size: 1rem;
-    }
-
-    /* ── PROMO BANNER ── */
-    .home-section .promo-banner {
-      background: linear-gradient(120deg,
-        #f0a96b 0%,
-        #f7c97e 40%,
-        #fde9b5 100%);
-      border-radius: 24px;
-      padding: 36px 40px;
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 60px;
-    }
-
-    .home-section .promo-banner::before {
-      content: '';
-      position: absolute;
-      top: -40px;
-      right: -40px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.18);
-    }
-
-    .home-section .promo-banner::after {
-      content: '';
-      position: absolute;
-      bottom: -60px;
-      right: 100px;
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.12);
-    }
-
-    .home-section .promo-tag {
-      display: inline-block;
-      background: #1a1a3e;
-      color: #f0a96b;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 50px;
-      margin-bottom: 14px;
-    }
-
-    .home-section .promo-title {
-      font-family: 'Sora', sans-serif;
-      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
-      font-weight: 800;
-      color: #1a1a3e;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
-
-    .home-section .promo-desc {
-      font-size: 0.88rem;
-      color: rgba(26,26,62,0.7);
-      margin-bottom: 22px;
-      max-width: 340px;
-    }
-
-    .home-section .btn-promo {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 26px;
-      border-radius: 50px;
-      background: #1a1a3e;
-      color: #fff;
-      font-family: 'Sora', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 6px 20px rgba(26,26,62,0.3);
-      position: relative;
-      z-index: 2;
-    }
-
-    .home-section .btn-promo:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(26,26,62,0.4);
-      color: #fff;
-    }
-
-    .home-section .promo-badge {
-      position: absolute;
-      right: 32px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 32px rgba(26,26,62,0.18);
-      z-index: 2;
-    }
-
-    .home-section .promo-badge-pct {
-      font-family: 'Sora', sans-serif;
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: #2243e8;
-      line-height: 1;
-    }
-
-    .home-section .promo-badge-label {
-      font-size: 0.62rem;
-      font-weight: 600;
-      color: #6b7280;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 767px) {
-      .home-section .booking-card {
-        padding: 20px;
-        gap: 12px;
-      }
-
-      .home-section .booking-field {
-        min-width: 100%;
-      }
-
-      .home-section .btn-book {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .home-section .feature-strip {
-        margin: 0 0 40px;
-        border-radius: 0;
-      }
-
-      .home-section .feature-strip-item {
-        border-right: none;
-        border-bottom: 1px solid rgba(255,255,255,0.12);
-        padding: 14px 20px;
-      }
-
-      .home-section .feature-strip-item:last-child {
-        border-bottom: none;
-      }
-
-      .home-section .promo-badge {
-        display: none;
-      }
-    }
-
-    /* ── ENTRANCE ANIMATIONS ── */
-    @keyframes homeFadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .home-section .anim-up {
-      animation: homeFadeUp 0.7s ease both;
-    }
-
-    .home-section .anim-up-d1 { animation-delay: 0.1s; }
-    .home-section .anim-up-d2 { animation-delay: 0.2s; }
-    .home-section .anim-up-d3 { animation-delay: 0.3s; }
-  </style>
-</head>
-
-<body>
-
-<section class="home-section">
-
-  <!-- ══════════ QUICK BOOKING BAR ══════════ -->
-  <div class="booking-bar-wrapper">
-    <div class="container">
-      <p class="booking-bar-label">Start Your Journey</p>
-      <h2 class="booking-bar-title">Find &amp; Book Your Perfect Car</h2>
-
-      <div class="booking-card anim-up">
-        <!-- Pick-Up Location -->
-        <div class="booking-field">
-          <label>Pick-Up Location</label>
-          <div class="field-inner">
-            <i class="bi bi-geo-alt-fill"></i>
-            <input type="text" placeholder="City, airport, address…" />
-          </div>
-        </div>
-
-        <!-- Pick-Up Date -->
-        <div class="booking-field">
-          <label>Pick-Up Date</label>
-          <div class="field-inner">
-            <i class="bi bi-calendar3"></i>
-            <input type="date" />
-          </div>
-        </div>
-
-        <!-- Return Date -->
-        <div class="booking-field">
-          <label>Return Date</label>
-          <div class="field-inner">
-            <i class="bi bi-calendar3-range"></i>
-            <input type="date" />
-          </div>
-        </div>
-
-        <!-- Car Type -->
-        <div class="booking-field">
-          <label>Car Type</label>
-          <div class="field-inner">
-            <i class="bi bi-car-front"></i>
-            <select>
-              <option value="">All Types</option>
-              <option>SUV</option>
-              <option>Sedan</option>
-              <option>Hatchback</option>
-              <option>Convertible</option>
-              <option>Luxury</option>
-            </select>
-          </div>
-        </div>
-
-        <button class="btn-book" id="home-search-btn">
-          <i class="bi bi-search"></i> Search Cars
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══════════ STATS ROW ══════════ -->
-  <div class="container">
-    <div class="stats-row">
-      <div class="row g-4">
-        <div class="col-6 col-md-3">
-          <div class="stat-card anim-up anim-up-d1">
-            <div class="stat-icon"><i class="bi bi-car-front-fill"></i></div>
-            <p class="stat-value">500<span>+</span></p>
-            <p class="stat-label">Premium Vehicles</p>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-card anim-up anim-up-d1">
-            <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
-            <p class="stat-value">12K<span>+</span></p>
-            <p class="stat-label">Happy Customers</p>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-card anim-up anim-up-d2">
-            <div class="stat-icon"><i class="bi bi-geo-alt-fill"></i></div>
-            <p class="stat-value">38<span>+</span></p>
-            <p class="stat-label">Pickup Locations</p>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-card anim-up anim-up-d2">
-            <div class="stat-icon"><i class="bi bi-star-fill"></i></div>
-            <p class="stat-value">4.9<span>★</span></p>
-            <p class="stat-label">Average Rating</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══════════ POPULAR CATEGORIES ══════════ -->
-    <div class="categories-section">
-      <p class="section-eyebrow">Browse by Type</p>
-      <h2 class="section-heading mb-3">Popular Categories</h2>
-      <p class="section-sub mb-4">
-        Whether you need a sleek sedan for business or a rugged SUV for adventure,
-        we have the right car for every journey.
+  <div class="hero-content">
+    <div>
+      <h1 class="hero-headline">
+        Unlock the freedom to<br>experience travel your way.
+      </h1>
+      <p class="hero-sub">
+        We usually have standardized processes and insurance options. While peer-to-peer rentals offer
+        unique vehicles and sometimes lower rates.
       </p>
-      <div class="d-flex flex-wrap gap-3">
-        <a href="#" class="category-pill active" id="cat-all">
-          <i class="bi bi-grid-fill"></i> All Cars
-        </a>
-        <a href="#" class="category-pill" id="cat-suv">
-          <i class="bi bi-truck"></i> SUV
-        </a>
-        <a href="#" class="category-pill" id="cat-sedan">
-          <i class="bi bi-car-front"></i> Sedan
-        </a>
-        <a href="#" class="category-pill" id="cat-hatchback">
-          <i class="bi bi-car-front-fill"></i> Hatchback
-        </a>
-        <a href="#" class="category-pill" id="cat-luxury">
-          <i class="bi bi-gem"></i> Luxury
-        </a>
-        <a href="#" class="category-pill" id="cat-electric">
-          <i class="bi bi-lightning-charge-fill"></i> Electric
-        </a>
-      </div>
+      <a href="#deal" class="btn-choose">Choose a Car</a>
     </div>
   </div>
-
-  <!-- ══════════ FEATURE STRIP ══════════ -->
-  <div class="feature-strip anim-up anim-up-d3">
-    <div class="container">
-      <div class="row g-0">
-        <div class="col-12 col-md-3">
-          <div class="feature-strip-item">
-            <div class="fstrip-icon"><i class="bi bi-shield-check"></i></div>
-            <div>
-              <p class="fstrip-title">Fully Insured</p>
-              <p class="fstrip-desc">All vehicles come with comprehensive insurance coverage.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-md-3">
-          <div class="feature-strip-item">
-            <div class="fstrip-icon"><i class="bi bi-clock-history"></i></div>
-            <div>
-              <p class="fstrip-title">24/7 Support</p>
-              <p class="fstrip-desc">Dedicated team available around the clock for assistance.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-md-3">
-          <div class="feature-strip-item">
-            <div class="fstrip-icon"><i class="bi bi-arrow-repeat"></i></div>
-            <div>
-              <p class="fstrip-title">Free Cancellation</p>
-              <p class="fstrip-desc">Change your plans without extra charges — no strings attached.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-md-3">
-          <div class="feature-strip-item">
-            <div class="fstrip-icon"><i class="bi bi-tag-fill"></i></div>
-            <div>
-              <p class="fstrip-title">Best Price Guarantee</p>
-              <p class="fstrip-desc">We match or beat any comparable rental price, always.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══════════ PROMO BANNER ══════════ -->
-  <div class="container">
-    <div class="promo-banner anim-up">
-      <span class="promo-tag">Limited Time Offer</span>
-      <h3 class="promo-title">Get 30% Off Your<br>First Booking!</h3>
-      <p class="promo-desc">
-        Use code <strong>RENTFIRST</strong> at checkout. Valid for new customers
-        on any vehicle category for a minimum 2-day rental.
-      </p>
-      <a href="#" class="btn-promo" id="home-promo-btn">
-        Claim Offer <i class="bi bi-arrow-right"></i>
-      </a>
-      <div class="promo-badge">
-        <span class="promo-badge-pct">30%</span>
-        <span class="promo-badge-label">OFF</span>
-      </div>
-    </div>
-  </div>
-
 </section>
-
-<script>
-  // Category pill active toggle
-  document.querySelectorAll('.home-section .category-pill').forEach(pill => {
-    pill.addEventListener('click', function(e) {
-      e.preventDefault();
-      document.querySelectorAll('.home-section .category-pill').forEach(p => p.classList.remove('active'));
-      this.classList.add('active');
-    });
-  });
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
