@@ -230,18 +230,36 @@
 
   /* ── Animations ── */
   @keyframes homeOverviewFadeUp {
-    from { opacity: 0; transform: translateY(26px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .ho-animate {
     animation: homeOverviewFadeUp 0.6s ease both;
   }
 
-  .ho-d1 { animation-delay: 0.05s; }
-  .ho-d2 { animation-delay: 0.15s; }
-  .ho-d3 { animation-delay: 0.25s; }
-  .ho-d4 { animation-delay: 0.35s; }
+  .ho-d1 {
+    animation-delay: 0.05s;
+  }
+
+  .ho-d2 {
+    animation-delay: 0.15s;
+  }
+
+  .ho-d3 {
+    animation-delay: 0.25s;
+  }
+
+  .ho-d4 {
+    animation-delay: 0.35s;
+  }
 </style>
 
 <!-- ===== HOME OVERVIEW ===== -->
@@ -339,68 +357,7 @@
       </div>
     </div>
 
-    <!-- Quick Navigation -->
-    <div class="home-nav-section ho-animate ho-d4">
-      <h3>Explore RentCar</h3>
-      <p class="nav-sub">Jump to any section of the site below.</p>
-      <div class="quick-nav-grid">
 
-        <a href="#deal-section" class="quick-nav-link">
-          <div class="nav-link-icon"><i class="bi bi-car-front-fill"></i></div>
-          Our Deals
-          <i class="bi bi-arrow-right nav-link-arrow"></i>
-        </a>
-
-        <a href="#premium-section" class="quick-nav-link">
-          <div class="nav-link-icon"><i class="bi bi-stars"></i></div>
-          Services
-          <i class="bi bi-arrow-right nav-link-arrow"></i>
-        </a>
-
-        <a href="#process-section" class="quick-nav-link">
-          <div class="nav-link-icon"><i class="bi bi-list-ol"></i></div>
-          How It Works
-          <i class="bi bi-arrow-right nav-link-arrow"></i>
-        </a>
-
-        <a href="#chooseus-section" class="quick-nav-link">
-          <div class="nav-link-icon"><i class="bi bi-patch-check-fill"></i></div>
-          Why Choose Us
-          <i class="bi bi-arrow-right nav-link-arrow"></i>
-        </a>
-
-        <a href="#testimonial-section" class="quick-nav-link">
-          <div class="nav-link-icon"><i class="bi bi-chat-quote-fill"></i></div>
-          Testimonials
-          <i class="bi bi-arrow-right nav-link-arrow"></i>
-        </a>
-
-        <a href="#history-section" class="quick-nav-link">
-          <div class="nav-link-icon"><i class="bi bi-clock-history"></i></div>
-          Our History
-          <i class="bi bi-arrow-right nav-link-arrow"></i>
-        </a>
-
-        <a href="#personnel-section" class="quick-nav-link">
-          <div class="nav-link-icon"><i class="bi bi-people-fill"></i></div>
-          Our Team
-          <i class="bi bi-arrow-right nav-link-arrow"></i>
-        </a>
-
-        <a href="#faqs-section" class="quick-nav-link">
-          <div class="nav-link-icon"><i class="bi bi-question-circle-fill"></i></div>
-          FAQs
-          <i class="bi bi-arrow-right nav-link-arrow"></i>
-        </a>
-
-        <a href="#contact-section" class="quick-nav-link">
-          <div class="nav-link-icon"><i class="bi bi-envelope-fill"></i></div>
-          Contact Us
-          <i class="bi bi-arrow-right nav-link-arrow"></i>
-        </a>
-
-      </div>
-    </div>
 
   </div>
 </section>
