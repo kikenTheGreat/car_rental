@@ -3,7 +3,7 @@
   .deal-section {
     background-color: #f0f2f5;
     color: #1a1d2e;
-    padding: 80px 0;
+    padding-top: 20px;
   }
 
   .deal-section .section-title {
@@ -53,12 +53,9 @@
     background: linear-gradient(135deg, #f5f7ff 0%, #eef0f8 100%);
   }
 
-  .car-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transition: transform 0.4s ease;
-    padding: 8px;
+  .car-img-wrap {
+    background: #f0f2f5;
+    /* matches section background for cleaner blend */
   }
 
   .car-card:hover .car-img-wrap img {
@@ -131,14 +128,41 @@
     animation: dealFadeUp 0.5s ease forwards;
   }
 
-  .car-card-wrap:nth-child(1) { animation-delay: 0.05s; }
-  .car-card-wrap:nth-child(2) { animation-delay: 0.12s; }
-  .car-card-wrap:nth-child(3) { animation-delay: 0.19s; }
-  .car-card-wrap:nth-child(4) { animation-delay: 0.26s; }
-  .car-card-wrap:nth-child(5) { animation-delay: 0.33s; }
-  .car-card-wrap:nth-child(6) { animation-delay: 0.40s; }
-  .car-card-wrap:nth-child(7) { animation-delay: 0.47s; }
-  .car-card-wrap:nth-child(8) { animation-delay: 0.54s; }
+  .car-card-wrap:nth-child(1) {
+    animation-delay: 0.05s;
+  }
+
+  .car-card-wrap:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .car-card-wrap:nth-child(3) {
+    animation-delay: 0.19s;
+  }
+
+  .car-card-wrap:nth-child(4) {
+    animation-delay: 0.26s;
+  }
+
+  .car-card-wrap:nth-child(5) {
+    animation-delay: 0.33s;
+  }
+
+  .car-card-wrap:nth-child(6) {
+    animation-delay: 0.40s;
+  }
+
+  .car-card-wrap:nth-child(7) {
+    animation-delay: 0.47s;
+  }
+
+  .car-card-wrap:nth-child(8) {
+    animation-delay: 0.54s;
+  }
+
+  .car-card-wrap:nth-child(9) {
+    animation-delay: 0.61s;
+  }
 
   .divider-dot {
     display: inline-block;
@@ -152,8 +176,15 @@
   }
 
   @keyframes dealFadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 </style>
 
@@ -170,112 +201,121 @@
       <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
         <div class="car-card">
           <div class="car-img-wrap">
-            <img src="https://www.hyundaiusa.com/content/dam/hyundaiusa/us/models/2024/sonata/features/exterior/2024-hyundai-sonata-exterior-hero-image.png"
-              alt="Hyundai Sonata"
-              onerror="this.src='https://via.placeholder.com/300x160?text=Hyundai+Sonata'" />
+            <img src="https://tse1.mm.bing.net/th/id/OIP.433Blgy8opG_yOQzG2ScAQHaFj?pid=Api&P=0&h=180" alt="Toyota Vios"
+              onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Vios'" />
           </div>
           <span class="badge-tag">Sedan</span>
-          <div class="car-name">Hyundai Sonata</div>
-          <div class="car-price">$60 <span>/ Day</span></div>
-          <a href="#" class="btn-rent">Rent Now</a>
+          <div class="car-name">Toyota Vios</div>
+          <div class="car-price">₱2,000 <span>/ 24hrs</span></div>
+          <button class="btn-rent" onclick="alert('Thank you for renting!')">Rent Now</button>
         </div>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
         <div class="car-card">
           <div class="car-img-wrap">
-            <img src="https://www.toyota.com/configurator/api/lexicon/models/crown/grades/1859/images/exterior/front_34/WHITE_PEARL_CS_3/800/image.png"
-              alt="Toyota Crown 2023"
-              onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Crown'" />
+            <img src="https://tse4.mm.bing.net/th/id/OIP.J4xNC0IVI_vLKBLjPHzbdgHaE7?pid=Api&P=0&h=180"
+              alt="Toyota Hi Ace" onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Hi+Ace'" />
           </div>
-          <span class="badge-tag">Sedan</span>
-          <div class="car-name">Toyota Crown 2023</div>
-          <div class="car-price">$70 <span>/ Day</span></div>
-          <a href="#" class="btn-rent">Rent Now</a>
+          <span class="badge-tag">Van</span>
+          <div class="car-name">Toyota Hi Ace</div>
+          <div class="car-price">₱4,500 <span>/ 24hrs</span></div>
+          <button class="btn-rent" onclick="alert('Thank you for renting!')">Rent Now</button>
         </div>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
         <div class="car-card">
           <div class="car-img-wrap">
-            <img src="https://www.toyota.com/configurator/api/lexicon/models/priusprime/grades/1894/images/exterior/front_34/SUPERSONIC_RED/800/image.png"
-              alt="Prius Prime SE"
-              onerror="this.src='https://via.placeholder.com/300x160?text=Prius+Prime'" />
-          </div>
-          <span class="badge-tag">Hybrid</span>
-          <div class="car-name">Prius Prime SE</div>
-          <div class="car-price">$50 <span>/ Day</span></div>
-          <a href="#" class="btn-rent">Rent Now</a>
-        </div>
-      </div>
-
-      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
-        <div class="car-card">
-          <div class="car-img-wrap">
-            <img src="https://www.subaru.com/content/dam/subaru/vehicles/2024/legacy/exterior/2024-subaru-legacy-exterior-01.png"
-              alt="Subaru Legacy"
-              onerror="this.src='https://via.placeholder.com/300x160?text=Subaru+Legacy'" />
-          </div>
-          <span class="badge-tag">AWD</span>
-          <div class="car-name">Subaru Legacy</div>
-          <div class="car-price">$75 <span>/ Day</span></div>
-          <a href="#" class="btn-rent">Rent Now</a>
-        </div>
-      </div>
-
-      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
-        <div class="car-card">
-          <div class="car-img-wrap">
-            <img src="https://www.genesis.com/content/dam/genesis-p2/en/vehicles/2023/g80/exterior/g80-exterior-01.png"
-              alt="Genesis G80"
-              onerror="this.src='https://via.placeholder.com/300x160?text=Genesis+G80'" />
-          </div>
-          <span class="badge-tag">Luxury</span>
-          <div class="car-name">Genesis G80</div>
-          <div class="car-price">$80 <span>/ Day</span></div>
-          <a href="#" class="btn-rent">Rent Now</a>
-        </div>
-      </div>
-
-      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
-        <div class="car-card">
-          <div class="car-img-wrap">
-            <img src="https://www.nissanusa.com/content/dam/Nissan/us/vehicles/rogue/2024/gallery/exterior/2024-nissan-rogue-hero-pearl-white.png"
-              alt="Nissan Rogue"
-              onerror="this.src='https://via.placeholder.com/300x160?text=Nissan+Rogue'" />
+            <img src="https://tse4.mm.bing.net/th/id/OIP.sOoFL52DqNyC32rPYE8IoAHaDu?pid=Api&P=0&h=180"
+              alt="Toyota Fortuner Black"
+              onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Fortuner+Black'" />
           </div>
           <span class="badge-tag">SUV</span>
-          <div class="car-name">Nissan Rogue</div>
-          <div class="car-price">$90 <span>/ Day</span></div>
-          <a href="#" class="btn-rent">Rent Now</a>
+          <div class="car-name">Toyota Fortuner Black</div>
+          <div class="car-price">₱4,500 <span>/ 24hrs</span></div>
+          <button class="btn-rent" onclick="alert('Thank you for renting!')">Rent Now</button>
         </div>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
         <div class="car-card">
           <div class="car-img-wrap">
-            <img src="https://www.volvocars.com/images/v/-/media/market-assets/intl/applications/dotcom/pdf/cars/xc60/2024/overview/volvo-xc60-overview-hero.png"
-              alt="Volvo XC60"
-              onerror="this.src='https://via.placeholder.com/300x160?text=Volvo+XC60'" />
+            <img src="https://tse1.mm.bing.net/th/id/OIP.0fxtw6GNBLF0WWuT9ZDzyQHaE8?pid=Api&P=0&h=180"
+              alt="Toyota Fortuner White"
+              onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Fortuner+White'" />
           </div>
           <span class="badge-tag">SUV</span>
-          <div class="car-name">Volvo XC60</div>
-          <div class="car-price">$82 <span>/ Day</span></div>
-          <a href="#" class="btn-rent">Rent Now</a>
+          <div class="car-name">Toyota Fortuner White</div>
+          <div class="car-price">₱4,500 <span>/ 24hrs</span></div>
+          <button class="btn-rent" onclick="alert('Thank you for renting!')">Rent Now</button>
         </div>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
         <div class="car-card">
           <div class="car-img-wrap">
-            <img src="https://www.toyota.com/configurator/api/lexicon/models/corolla/grades/1832/images/exterior/front_34/CLASSIC_SILVER_METALLIC/800/image.png"
-              alt="Corolla Hybrid"
-              onerror="this.src='https://via.placeholder.com/300x160?text=Corolla+Hybrid'" />
+            <img src="https://tse2.mm.bing.net/th/id/OIP.WkP2MInFIWw7p-5cLDN4cQHaE8?pid=Api&P=0&h=180"
+              alt="Toyota Hilux" onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Hilux'" />
           </div>
-          <span class="badge-tag">Hybrid</span>
-          <div class="car-name">Corolla Civic Hybrid</div>
-          <div class="car-price">$55 <span>/ Day</span></div>
-          <a href="#" class="btn-rent">Rent Now</a>
+          <span class="badge-tag">Pickup</span>
+          <div class="car-name">Toyota Hilux</div>
+          <div class="car-price">₱4,500 <span>/ 24hrs</span></div>
+          <button class="btn-rent" onclick="alert('Thank you for renting!')">Rent Now</button>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
+        <div class="car-card">
+          <div class="car-img-wrap">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.OOt8Z1g3QrdsnrXsas8p0gHaFj?pid=Api&P=0&h=180"
+              alt="Toyota Innova Matic"
+              onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Innova+Matic'" />
+          </div>
+          <span class="badge-tag">MPV</span>
+          <div class="car-name">Toyota Innova Matic</div>
+          <div class="car-price">₱3,500 <span>/ 24hrs</span></div>
+          <button class="btn-rent" onclick="alert('Thank you for renting!')">Rent Now</button>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
+        <div class="car-card">
+          <div class="car-img-wrap">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.i5UbHmy-BbpQE6j9PfvLzgHaFB?pid=Api&P=0&h=180"
+              alt="Toyota Innova Manual"
+              onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Innova+Manual'" />
+          </div>
+          <span class="badge-tag">MPV</span>
+          <div class="car-name">Toyota Innova Manual</div>
+          <div class="car-price">₱3,000 <span>/ 24hrs</span></div>
+          <button class="btn-rent" onclick="alert('Thank you for renting!')">Rent Now</button>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
+        <div class="car-card">
+          <div class="car-img-wrap">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.K2jX7qwybhjQWINlock9iQHaEK?pid=Api&P=0&h=180" alt="Isuzu Mux"
+              onerror="this.src='https://via.placeholder.com/300x160?text=Isuzu+Mux'" />
+          </div>
+          <span class="badge-tag">SUV</span>
+          <div class="car-name">Isuzu Mux</div>
+          <div class="car-price">₱3,000 <span>/ 24hrs</span></div>
+          <button class="btn-rent" onclick="alert('Thank you for renting!')">Rent Now</button>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3 car-card-wrap">
+        <div class="car-card">
+          <div class="car-img-wrap">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.0CHdJc3o_sUQrdLdGHdv0wHaE8?pid=Api&P=0&h=180"
+              alt="Isuzu Crosswind" onerror="this.src='https://via.placeholder.com/300x160?text=Isuzu+Crosswind'" />
+          </div>
+          <span class="badge-tag">MPV</span>
+          <div class="car-name">Isuzu Crosswind</div>
+          <div class="car-price">₱3,000 <span>/ 24hrs</span></div>
+          <button class="btn-rent" onclick="alert('Thank you for renting!')">Rent Now</button>
         </div>
       </div>
     </div>
