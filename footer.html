@@ -129,6 +129,22 @@
     color: #6b7280;
     margin: 0;
   }
+
+  .subscribe-wrapper.error {
+    border-color: #ef4444;
+  }
+
+  .error-msg {
+    display: none;
+    font-size: 0.76rem;
+    color: #ef4444;
+    margin-top: 8px;
+    padding-left: 6px;
+  }
+
+  .error-msg.visible {
+    display: block;
+  }
 </style>
 
 <!-- ===== FOOTER ===== -->
@@ -146,10 +162,11 @@
         </div>
         <p class="footer-tagline">RentCar is the go-to rental solution for families, businesses, and
           vacationers.</p>
-        <div class="subscribe-wrapper">
-          <input type="email" placeholder="Email Address" />
-          <button class="btn-subscribe">Subscribe</button>
+        <div class="subscribe-wrapper" id="subscribeWrapper">
+          <input type="email" id="emailInput" placeholder="Email Address" />
+          <button class="btn-subscribe" onclick="handleSubscribe()">Subscribe</button>
         </div>
+        <span class="error-msg" id="errorMsg"></span>
       </div>
 
       <div class="col-6 col-md-2 offset-md-1 mb-4 mb-md-0">
@@ -190,3 +207,43 @@
     </div>
   </div>
 </footer>
+
+<script>
+  function handleSubscribe() {
+    const input = document.getElementById('emailInput');
+    const wrapper = document.getElementById('subscribeWrapper');
+    const errorMsg = document.getElementById('errorMsg');
+    const email = input.value.trim();
+
+    // Reset state
+    wrapper.classList.remove('error');
+    errorMsg.classList.remove('visible');
+    errorMsg.textContent = '';
+
+    if (!email) {
+      wrapper.classList.add('error');
+      errorMsg.textContent = 'Please enter your email address.';
+      errorMsg.classList.add('visible');
+      return;
+    }
+
+    if (!email.endsWith('@gmail.com')) {
+      wrapper.classList.add('error');
+      errorMsg.textContent = 'Email address must end with @gmail.com.';
+      errorMsg.classList.add('visible');
+      return;
+    }
+
+    alert('Thank you for subscribing! You will be updated on the latest news.');
+    input.value = '';
+  }
+
+  document.getElementById('emailInput').addEventListener('input', function () {
+    document.getElementById('subscribeWrapper').classList.remove('error');
+    document.getElementById('errorMsg').classList.remove('visible');
+  });
+
+  document.getElementById('emailInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') handleSubscribe();
+  });
+</script>
