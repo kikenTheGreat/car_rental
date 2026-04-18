@@ -2,7 +2,7 @@
   /* ===== PERSONNEL ===== */
   .personnel-section {
     padding: 90px 0;
-    background: #f8f9ff;
+    background: #ffffff;
     font-family: 'DM Sans', sans-serif;
     color: #1a1d2e;
   }
@@ -162,16 +162,28 @@
 
   /* ── Animations ── */
   @keyframes personnelFadeUp {
-    from { opacity: 0; transform: translateY(28px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .personnel-animate {
     animation: personnelFadeUp 0.6s ease both;
   }
 
-  .personnel-animate-d1 { animation-delay: 0.05s; }
-  .personnel-animate-d2 { animation-delay: 0.18s; }
+  .personnel-animate-d1 {
+    animation-delay: 0.05s;
+  }
+
+  .personnel-animate-d2 {
+    animation-delay: 0.18s;
+  }
 </style>
 
 <!-- ===== PERSONNEL / OUR TEAM ===== -->
