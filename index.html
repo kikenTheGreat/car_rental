@@ -79,10 +79,101 @@
         #scrollToTopBtn:hover {
             background: #3d4f8a;
         }
+
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            background: #0d0d1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #fff;
+            font-family: inherit;
+        }
+
+        .splash-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.05); /* subtle zoom out effect when leaving */
+        }
+
+        .splash-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .splash-logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: splashPulse 2s infinite ease-in-out;
+        }
+
+        .splash-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .splash-brand {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .splash-loader {
+            width: 200px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .splash-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2243e8, #5b6bab, #7dd3fc);
+            border-radius: 4px;
+            animation: splashLoad 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes splashPulse {
+            0%, 100% { opacity: 0.8; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+
+        @keyframes splashLoad {
+            0% { width: 0%; }
+            50% { width: 60%; }
+            100% { width: 100%; }
+        }
     </style>
 </head>
 
 <body>
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo-wrap">
+                <img src="/assets/hero-logo.png" alt="RentCar Logo" class="splash-logo" onerror="this.style.display='none'">
+                <div class="splash-brand">RentCar</div>
+            </div>
+            <div class="splash-loader">
+                <div class="splash-progress"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- Sections -->
     <div id="hero"></div>
@@ -179,7 +270,15 @@
 
         // After all sections are loaded, initialize Mercedes-Benz style animations
         Promise.all(promises).then(() => {
-            initMercedesAnimations();
+            // Give the progress bar animation a tiny bit of time to complete visually
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                if (splash) {
+                    splash.classList.add('fade-out');
+                    setTimeout(() => splash.remove(), 800); // Remove from DOM after fade
+                }
+                initMercedesAnimations();
+            }, 800);
         });
 
         function initMercedesAnimations() {
