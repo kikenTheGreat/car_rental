@@ -167,18 +167,19 @@
       transform: scale(1.12);
     }
 
-    /* ─── PHOTO MODAL (SHOWCASE) ─── */
+    /* ─── PHOTO MODAL (SHOWCASE - DODGE Layout) ─── */
     .photo-modal {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #111; /* Dark background */
+      background: radial-gradient(circle at center, #2a2a2a 0%, #111 60%, #000 100%);
       color: #fff;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
       overflow: hidden;
+      font-family: 'DM Sans', sans-serif;
     }
 
     .photo-modal.active {
@@ -190,7 +191,7 @@
       top: 0;
       left: 0;
       right: 0;
-      padding: 13px 20px;
+      padding: 30px;
       display: flex;
       align-items: center;
       z-index: 10000;
@@ -199,41 +200,62 @@
     .close-modal {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: none;
-      border: none;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: transparent;
       color: #fff;
-      font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 1.2rem;
       cursor: pointer;
       text-decoration: none;
-      transition: color .2s;
+      transition: all .2s;
     }
 
     .close-modal:hover {
+      border-color: #ff003c;
       color: #ff003c;
+      background: rgba(255, 0, 60, 0.1);
     }
 
     .showcase-header {
-      margin-top: 60px;
+      margin-top: 50px;
       text-align: center;
       z-index: 2;
     }
 
     .showcase-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.8rem;
-      font-weight: 700;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 300;
       margin: 0;
-      line-height: 1;
+      line-height: 1.1;
+      letter-spacing: 2px;
+    }
+    .showcase-title span {
+      font-weight: 500;
+      text-transform: uppercase;
     }
 
     .showcase-year {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.8rem;
-      font-weight: 400;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 500;
       margin-top: 5px;
       margin-bottom: 0;
+    }
+
+    .showcase-desc-box {
+      position: absolute;
+      right: 6%;
+      top: 32%;
+      width: 320px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #ddd;
+      z-index: 10;
+      text-align: left;
     }
 
     /* V-shape background glow */
@@ -242,24 +264,32 @@
       top: 0; left: 0; right: 0; bottom: 0;
       pointer-events: none;
       z-index: 0;
+      overflow: hidden;
     }
     
     .glow-line {
       position: absolute;
-      top: -10%;
-      width: 4px;
-      height: 80%;
       background: #ff003c;
-      box-shadow: 0 0 20px #ff003c, 0 0 40px #ff003c;
+      box-shadow: 0 0 15px #ff003c, 0 0 30px #ff003c;
     }
     
-    .glow-line.left {
-      left: 20%;
-      transform: rotate(30deg);
+    .glow-line.t-left {
+      top: -10%; left: -10%; height: 50%; width: 4px;
+      transform: rotate(-45deg);
+      transform-origin: top left;
     }
-    .glow-line.right {
-      right: 20%;
-      transform: rotate(-30deg);
+    .glow-line.t-right {
+      top: -10%; right: -10%; height: 70%; width: 4px;
+      transform: rotate(45deg);
+      transform-origin: top right;
+    }
+    .glow-line.center-right {
+      top: -20%; right: 40%; height: 90%; width: 3px;
+      transform: rotate(45deg);
+    }
+    .glow-line.center-left {
+      top: -20%; left: 30%; height: 60%; width: 3px;
+      transform: rotate(-45deg);
     }
 
     /* Main Swiper */
@@ -271,160 +301,163 @@
       align-items: center;
       justify-content: center;
       z-index: 2;
-      margin-bottom: 80px;
     }
 
     .swiper {
       width: 100%;
+      height: 100%;
       padding-top: 20px;
-      padding-bottom: 20px;
     }
 
     .swiper-slide {
-      background-position: center;
-      background-size: cover;
-      width: 480px;
-      height: 320px;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-      border: 2px solid transparent;
-      transition: border-color .3s;
+      background: transparent;
+      width: 650px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      border: none;
     }
 
     .swiper-slide-active {
-      border-color: #ff003c;
-      box-shadow: 0 0 30px rgba(255, 0, 60, 0.4);
+      border: none;
+      box-shadow: none;
     }
 
     .swiper-slide img {
-      display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      max-height: 400px;
+      object-fit: contain;
+      filter: drop-shadow(0 30px 20px rgba(0,0,0,0.8));
     }
 
     /* Podium */
     .podium-wrap {
       position: absolute;
-      bottom: 20px;
+      bottom: -6%;
       left: 50%;
       transform: translateX(-50%);
-      width: 580px;
-      text-align: center;
-      z-index: 1;
-    }
-
-    .podium {
-      position: relative;
-      width: 100%;
-      height: 85px;
-      background: linear-gradient(180deg, #181818 0%, #000 100%);
-      border-radius: 50%;
-      border-top: 2px solid #ff003c;
-      border-bottom: 2px solid #333;
-      box-shadow: 0 20px 50px rgba(255, 0, 60, 0.2), inset 0 5px 20px rgba(255, 0, 60, 0.4);
-    }
-
-    .podium-ring {
-      position: absolute;
-      top: 50%;
-      left: -8%;
-      right: -8%;
-      height: 120px;
-      border: 4px solid #ff003c;
-      border-radius: 50%;
-      box-shadow: 0 0 25px #ff003c, inset 0 0 25px #ff003c;
-      transform: translateY(-50%) rotateX(72deg);
-      pointer-events: none;
+      width: 1200px;
+      height: 250px;
       z-index: -1;
     }
 
-    .podium-stats {
-      display: flex;
-      justify-content: space-around;
+    .podium-tier {
       position: absolute;
-      top: 30px;
-      left: 40px;
-      right: 40px;
-      color: #fff;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.9), inset 0 -5px 15px rgba(255, 255, 255, 0.05);
     }
 
-    .stat-item {
-      text-align: center;
+    .podium-tier-1 {
+      bottom: 0px;
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(180deg, #111 0%, #000 100%);
+      border-top: 3px solid #ff003c;
+      box-shadow: 0 0 30px rgba(255, 0, 60, 0.5), inset 0 0 20px rgba(255, 0, 60, 0.2);
+    }
+
+    .podium-tier-2 {
+      bottom: 30px;
+      width: 85%;
+      height: 150px;
+      background: linear-gradient(180deg, #1a1a1a 0%, #050505 100%);
+      border-top: 2px solid #ff003c;
+    }
+
+    .podium-tier-3 {
+      bottom: 60px;
+      width: 70%;
+      height: 120px;
+      background: linear-gradient(180deg, #222 0%, #0a0a0a 100%);
+    }
+
+    .podium-stats-overlay {
+      position: absolute;
+      bottom: 40px;
+      right: 18%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 60px;
+      text-align: left;
+      color: #fff;
+      z-index: 5;
     }
     
-    .stat-title {
-      font-size: 0.8rem;
+    .podium-stats-overlay .stat-title {
+      font-size: 1rem;
       font-weight: 700;
       margin-bottom: 2px;
     }
-    
-    .stat-val {
-      font-size: 0.7rem;
+    .podium-stats-overlay .stat-val {
+      font-size: 0.75rem;
       color: #aaa;
+      font-style: italic;
     }
 
-    /* Thumbs pagination */
-    .thumbs-container {
+    .podium-colors-overlay {
       position: absolute;
-      bottom: 20px;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 20px;
-      z-index: 10;
-    }
-
-    .thumb-btn {
+      bottom: 50px;
+      left: 18%;
       color: #fff;
-      font-size: 1.5rem;
-      cursor: pointer;
-      background: none;
-      border: none;
-      transition: color .2s;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
     
-    .thumb-btn:hover {
-      color: #ff003c;
+    .colors-title {
+      font-size: 1rem;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 12px;
     }
-
-    .thumb-images {
+    
+    .color-dots {
       display: flex;
-      gap: 10px;
+      gap: 12px;
     }
-
-    .thumb-images img {
-      width: 60px;
-      height: 40px;
-      object-fit: cover;
-      border-radius: 4px;
-      border: 2px solid transparent;
+    
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
       cursor: pointer;
-      opacity: 0.5;
-      transition: opacity .3s, border-color .3s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.8);
+      border: 2px solid transparent;
+      transition: transform .2s, border-color .2s;
+    }
+    .color-dot.active {
+      transform: scale(1.3);
+      border-color: #fff;
     }
 
-    .thumb-images img.active {
-      opacity: 1;
-      border-color: #ff003c;
+    @media (max-width: 1024px) {
+      .showcase-desc-box { display: none; }
+      .podium-stats-overlay { right: 5%; gap: 10px 30px; bottom: 20px; }
+      .podium-colors-overlay { left: 5%; bottom: 30px;}
     }
 
     @media (max-width: 768px) {
       .swiper-slide {
-        width: 300px;
-        height: 200px;
+        width: 350px;
       }
       .podium-wrap {
-        width: 320px;
-        bottom: 40px;
+        width: 800px;
+        bottom: 0;
       }
-      .glow-line.left { left: 10%; }
-      .glow-line.right { right: 10%; }
-      .showcase-title { font-size: 2rem; }
-      .showcase-year { font-size: 1.4rem; }
+      .showcase-title { font-size: 2.2rem; }
+      .showcase-year { font-size: 1.5rem; }
+      .podium-stats-overlay { display: none; }
+      .podium-colors-overlay {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 20px;
+        align-items: center;
+      }
     }
 
     /* ─── LAYOUT ─── */
@@ -1282,18 +1315,24 @@
     <!-- PHOTO MODAL (SHOWCASE) -->
     <div id="photo-modal" class="photo-modal">
       <div class="glow-bg">
-        <div class="glow-line left"></div>
-        <div class="glow-line right"></div>
+        <div class="glow-line t-left"></div>
+        <div class="glow-line t-right"></div>
+        <div class="glow-line center-left"></div>
+        <div class="glow-line center-right"></div>
       </div>
       <div class="modal-header">
         <button class="close-modal" id="close-modal">
-          <i class="bi bi-arrow-left"></i> Back
+          <i class="bi bi-chevron-left"></i>
         </button>
       </div>
 
       <div class="showcase-header">
-        <h2 class="showcase-title" id="showcase-title-text">Car Title</h2>
+        <h2 class="showcase-title" id="showcase-title-text">Title</h2>
         <h3 class="showcase-year" id="showcase-year-text">Year</h3>
+      </div>
+
+      <div class="showcase-desc-box" id="showcase-desc-box">
+        An automotive brand with a rich history dating back to the early 1900s. Known for producing powerful and muscular vehicles, this lineup has built a reputation for performance and reliability. Serving drivers seeking a blend of classic style and raw brawn.
       </div>
 
       <div class="swiper-container-wrapper">
@@ -1305,22 +1344,21 @@
 
         <!-- Glowing Podium underneath the swiper -->
         <div class="podium-wrap">
-          <div class="podium-ring"></div>
-          <div class="podium">
-            <div class="podium-stats" id="podium-stats">
+          <div class="podium-tier podium-tier-1"></div>
+          <div class="podium-tier podium-tier-2"></div>
+          <div class="podium-tier podium-tier-3"></div>
+          
+          <div class="podium-colors-overlay">
+            <div class="colors-title">Available in <span id="color-count">4</span> different colours</div>
+            <div class="color-dots" id="color-dots">
               <!-- filled by JS -->
             </div>
           </div>
+          
+          <div class="podium-stats-overlay" id="podium-stats">
+              <!-- filled by JS -->
+          </div>
         </div>
-      </div>
-
-      <!-- Thumbnail Nav -->
-      <div class="thumbs-container">
-        <button class="thumb-btn" id="thumb-prev"><i class="bi bi-chevron-left"></i></button>
-        <div class="thumb-images" id="thumb-images">
-          <!-- filled by JS -->
-        </div>
-        <button class="thumb-btn" id="thumb-next"><i class="bi bi-chevron-right"></i></button>
       </div>
     </div>
 
@@ -1752,27 +1790,16 @@
       document.getElementById('photo-modal').classList.add('active');
       if (!swiper) {
         swiper = new Swiper('.mySwiper', {
-          effect: 'coverflow',
+          effect: 'slide',
           grabCursor: true,
           centeredSlides: true,
           slidesPerView: 'auto',
           observer: true,
           observeParents: true,
-          coverflowEffect: {
-            rotate: 20, /* lowered rotation to look smooth */
-            stretch: 0,
-            depth: 300,
-            modifier: 1,
-            slideShadows: true,
-          },
-          navigation: {
-            nextEl: '#thumb-next',
-            prevEl: '#thumb-prev',
-          },
           initialSlide: index,
           on: {
             slideChange: function () {
-              document.querySelectorAll('#thumb-images img').forEach((el, i) => {
+              document.querySelectorAll('#color-dots .color-dot').forEach((el, i) => {
                 if (i === this.activeIndex) el.classList.add('active');
                 else el.classList.remove('active');
               });
@@ -1915,20 +1942,32 @@
       `).join('');
 
       // Showcase Texts and Podium Stats
-      document.getElementById('showcase-title-text').textContent = car.name;
+      const nameParts = car.name.split(' ');
+      if (nameParts.length > 1) {
+        const lastPart = nameParts.pop();
+        document.getElementById('showcase-title-text').innerHTML = `${nameParts.join(' ')} <span>${lastPart}</span>`;
+      } else {
+        document.getElementById('showcase-title-text').innerHTML = `<span>${car.name}</span>`;
+      }
       document.getElementById('showcase-year-text').textContent = car.year;
 
       document.getElementById('podium-stats').innerHTML = `
-        <div class="stat-item"><div class="stat-title">Seats</div><div class="stat-val">${car.seats}</div></div>
-        <div class="stat-item"><div class="stat-title">Fuel</div><div class="stat-val">${car.fuel}</div></div>
-        <div class="stat-item"><div class="stat-title">Economy</div><div class="stat-val">${car.consumption}</div></div>
-        <div class="stat-item"><div class="stat-title">Trans</div><div class="stat-val">${car.transmission}</div></div>
+        <div class="stat-col">
+          <div class="stat-title">Top speed</div><div class="stat-val">180 kms/hr</div>
+          <div class="stat-title mt">Handling</div><div class="stat-val">${car.fuel === 'Gasoline' ? 'Great' : 'Excellent'}</div>
+        </div>
+        <div class="stat-col">
+          <div class="stat-title">Braking</div><div class="stat-val">Medium</div>
+          <div class="stat-title mt">Acceleration</div><div class="stat-val">0-100km/h</div>
+        </div>
       `;
 
-      // Thumbnail images
-      const thumbContainer = document.getElementById('thumb-images');
-      thumbContainer.innerHTML = car.images.map((img, i) => `
-        <img src="${img}" class="${i === 0 ? 'active' : ''}" onclick="if(swiper) swiper.slideTo(${i})" alt="thumb ${i}" />
+      // Color dots linked to Swiper slides
+      const hardcodedColors = ['#9e0000', '#eb5b00', '#f8fafc', '#eab308'];
+      const dotsContainer = document.getElementById('color-dots');
+      document.getElementById('color-count').textContent = car.images.length;
+      dotsContainer.innerHTML = car.images.map((img, i) => `
+        <div class="color-dot ${i === 0 ? 'active' : ''}" style="background: ${hardcodedColors[i % hardcodedColors.length]}" onclick="if(swiper) swiper.slideTo(${i})"></div>
       `).join('');
 
       // Title
