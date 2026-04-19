@@ -18,6 +18,35 @@
         html {
             scroll-behavior: smooth;
         }
+
+        /* Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: #ff003c; /* Matches Dodge/Mercedes showcase vibe */
+            width: 0%;
+            z-index: 10000;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Global Reveal Classes (Mercedes-Benz style easing) */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Parallax layer */
+        .parallax-bg, .hero-bg, .banner, .parallax-wrap {
+            will-change: transform;
+        }
     </style>
 </head>
 
@@ -62,21 +91,16 @@
             const parser = new DOMParser();
             const doc = parser.parseFromString(rawHTML, 'text/html');
 
-            // 1. Inject <style> tags into <head>
             doc.querySelectorAll('style').forEach(style => {
                 const newStyle = document.createElement('style');
                 newStyle.textContent = style.textContent;
                 document.head.appendChild(newStyle);
             });
 
-            // 2. Inject <link rel="stylesheet"> tags (skip Bootstrap/Fonts already loaded)
-            const alreadyLoaded = [...document.querySelectorAll('link[rel="stylesheet"]')]
-                .map(l => l.href);
-
+            const alreadyLoaded = [...document.querySelectorAll('link[rel="stylesheet"]')].map(l => l.href);
             doc.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
                 const href = link.getAttribute('href');
-                const isLoaded = alreadyLoaded.some(l => l.includes(href));
-                if (!isLoaded) {
+                if (!alreadyLoaded.some(l => l.includes(href))) {
                     const newLink = document.createElement('link');
                     newLink.rel = 'stylesheet';
                     newLink.href = href;
@@ -84,23 +108,17 @@
                 }
             });
 
-            // 3. Inject only the <body> content (not <head>, <html>, etc.)
             const body = doc.body;
             targetEl.innerHTML = body.innerHTML;
 
-            // 4. Re-execute <script> tags (innerHTML silently ignores them)
             body.querySelectorAll('script').forEach(oldScript => {
-                // Skip external scripts already loaded (e.g. Bootstrap JS)
                 if (oldScript.src) {
-                    const alreadyLoadedScripts = [...document.querySelectorAll('script[src]')]
-                        .map(s => s.src);
-                    const isLoaded = alreadyLoadedScripts.some(s => s.includes(oldScript.getAttribute('src')));
-                    if (isLoaded) return;
+                    const alreadyLoadedScripts = [...document.querySelectorAll('script[src]')].map(s => s.src);
+                    if (alreadyLoadedScripts.some(s => s.includes(oldScript.getAttribute('src')))) return;
                     const newScript = document.createElement('script');
                     newScript.src = oldScript.src;
                     document.body.appendChild(newScript);
                 } else {
-                    // Inline script — re-create so browser executes it
                     const newScript = document.createElement('script');
                     newScript.textContent = oldScript.textContent;
                     document.body.appendChild(newScript);
@@ -108,8 +126,8 @@
             });
         }
 
-        // Load all sections in order
-        sections.forEach(({ id, file }) => {
+        // Load all sections
+        const promises = sections.map(({ id, file }) =>
             fetch(file)
                 .then(res => {
                     if (!res.ok) throw new Error(`${file} not found`);
@@ -119,8 +137,90 @@
                     const target = document.getElementById(id);
                     injectHTML(target, html);
                 })
-                .catch(err => console.warn(`Skipped: ${err.message}`));
+                .catch(err => console.warn(`Skipped: ${err.message}`))
+        );
+
+        // After all sections are loaded, initialize Mercedes-Benz style animations
+        Promise.all(promises).then(() => {
+            initMercedesAnimations();
         });
+
+        function initMercedesAnimations() {
+            // 1. Scroll Progress Bar
+            const progressBar = document.createElement('div');
+            progressBar.id = 'scroll-progress';
+            document.body.appendChild(progressBar);
+
+            window.addEventListener('scroll', () => {
+                const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + '%';
+            });
+
+            // 2. Auto-assign animation classes to standard elements for demo purposes
+            // We select headings, paragraphs, cards, and specific wrappers so we don't override img placement transforms
+            document.querySelectorAll('h1, h2, h3, .section-title, .car-card, .history-card, p, .btn, .history-img-wrap, .banner-car-wrap, .car-img-wrapper').forEach((el, i) => {
+                // Don't animate nav or small icons
+                if (el.closest('nav') || el.closest('footer')) return;
+                
+                // Add fade-up
+                if(!el.classList.contains('reveal-up')) {
+                    el.classList.add('reveal-up');
+                    // Add stagger if they are siblings in a flex/grid container
+                    if (el.parentElement && el.parentElement.children.length > 1) {
+                        const index = Array.from(el.parentElement.children).indexOf(el);
+                        el.style.transitionDelay = `${(index % 5) * 0.15}s`;
+                    }
+                }
+            });
+
+            // (Removed buggy clip-path image reveal logic)
+
+            // 3. Intersection Observer (Fade + Slide Up, Clip Reveal)
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // If it's intersecting, OR it's already above the viewport (top < 0), reveal it!
+                    if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+                        entry.target.classList.add('is-visible');
+                        
+                        // 4. Count-up Numbers (if any element has large numbers)
+                        if (entry.target.classList.contains('count-up') && !entry.target.dataset.counted) {
+                            entry.target.dataset.counted = 'true';
+                            const targetVal = parseInt(entry.target.innerText.replace(/[^0-9]/g, '')) || 0;
+                            if(targetVal > 0) {
+                                let start = 0;
+                                const duration = 1500;
+                                const stepTime = Math.abs(Math.floor(duration / targetVal));
+                                const timer = setInterval(() => {
+                                    start += Math.ceil(targetVal / 30);
+                                    if (start >= targetVal) {
+                                        entry.target.innerText = targetVal + "+";
+                                        clearInterval(timer);
+                                    } else {
+                                        entry.target.innerText = start + "+";
+                                    }
+                                }, 50);
+                            }
+                        }
+                        
+                        observer.unobserve(entry.target); // Play once
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
+
+            document.querySelectorAll('.reveal-up, .count-up').forEach(el => observer.observe(el));
+
+            // 5. Parallax Hero (apply to hero image wrappers)
+            const parallaxWrappers = document.querySelectorAll('.hero-bg, .banner, .parallax-wrap');
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                parallaxWrappers.forEach(el => {
+                    const speed = 0.35;
+                    el.style.transform = `translateY(${scrolled * speed}px)`;
+                });
+            });
+        }
     </script>
 
 </body>
