@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Detail – RentCar</title>
+  <meta name="description"
+    content="View car details, photos, features, ratings, and book your rental trip instantly." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: white;
+      color: #1a1d2e;
+      font-size: 14px;
+    }
+
+    /* ─── NAVBAR ─── */
+    .detail-nav {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #5b6bab;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .back-btn:hover {
+      color: #3d4f8a;
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #1a1d2e;
+      text-decoration: none;
+      margin-left: auto;
+    }
+
+    /* ─── GALLERY ─── */
+    .page-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 210px 210px;
+      gap: 8px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .gal-main {
+      grid-row: 1 / 3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gal-thumb {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+      display: block;
+    }
+
+    .gal-main:hover img,
+    .gal-thumb:hover img {
+      transform: scale(1.04);
+    }
+
+    .gal-thumb.overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 22, 40, .42);
+      pointer-events: none;
+    }
+
+    .view-photos-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: .78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+      transition: background .2s;
+    }
+
+    .view-photos-btn:hover {
+      background: #f0f2f8;
+    }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+      color: #aaa;
+      font-size: .95rem;
+      transition: color .2s, transform .15s;
+    }
+
+    .wishlist-btn.active {
+      color: #e03e3e;
+    }
+
+    .wishlist-btn:hover {
+      transform: scale(1.12);
+    }
+
+    /* ─── LAYOUT ─── */
+    .content-cols {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ─── LEFT PANEL ─── */
+    .left-panel {
+      min-width: 0;
+    }
+
+    /* Car title */
+    .car-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .car-meta {
+      font-size: .82rem;
+      color: #6b7280;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .car-meta .dot {
+      color: #d1d5db;
+    }
+
+    .star-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: #1a1d2e;
+      font-weight: 600;
+    }
+
+    .star-row i {
+      color: #f59e0b;
+      font-size: .85rem;
+    }
+
+    .host-star-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(91, 107, 171, .1);
+      color: #5b6bab;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 20px;
+    }
+
+    /* Specs pills row */
+    .specs-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .spec-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 30px;
+      padding: 6px 14px;
+      font-size: .8rem;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .spec-chip i {
+      color: #5b6bab;
+      font-size: .95rem;
+    }
+
+    /* Hosted by */
+    .hosted-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      font-size: .85rem;
+    }
+
+    .hosted-row .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5b6bab, #3d4f8a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .car-class-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: .78rem;
+      font-weight: 600;
+      color: #374151;
+      margin-top: 8px;
+      margin-bottom: 2px;
+    }
+
+    /* Divider */
+    .sec-divider {
+      border: none;
+      border-top: 1.5px solid #e5e7eb;
+      margin: 22px 0;
+    }
+
+    /* Section headings */
+    .sec-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #1a1d2e;
+    }
+
+    .sec-subtitle {
+      font-size: .78rem;
+      font-weight: 700;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      margin-bottom: 10px;
+    }
+
+    /* Vehicle features two-column */
+    .features-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .feature-col {
+      padding-right: 16px;
+    }
+
+    .feat-item {
+      font-size: .83rem;
+      color: #374151;
+      padding: 5px 0;
+    }
+
+    .see-all-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: #1a1d2e;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 6px;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    /* Included in price */
+    .include-group {
+      margin-bottom: 16px;
+    }
+
+    .include-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .include-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      color: #5b6bab;
+      flex-shrink: 0;
+    }
+
+    .include-text strong {
+      font-size: .85rem;
+      font-weight: 700;
+      color: #1a1d2e;
+      display: block;
+    }
+
+    .include-text span {
+      font-size: .78rem;
+      color: #6b7280;
+    }
+
+    /* Extras */
+    .extras-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: .83rem;
+    }
+
+    .extras-item:last-child {
+      border-bottom: none;
+    }
+
+    .extras-price {
+      font-weight: 700;
+      color: #5b6bab;
+      white-space: nowrap;
+      margin-left: 12px;
+    }
+
+    .extras-add {
+      font-size: .75rem;
+      font-weight: 700;
+      color: #5b6bab;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      text-decoration: underline;
+    }
+
+    /* Ratings */
+    .rating-big {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .rating-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .rating-stars i {
+      color: #f59e0b;
+      font-size: 1rem;
+    }
+
+    .rating-count {
+      font-size: .8rem;
+      color: #6b7280;
+    }
+
+    .rating-bars {
+      margin-bottom: 16px;
+    }
+
+    .rating-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: .78rem;
+    }
+
+    .rating-bar-label {
+      width: 110px;
+      color: #374151;
+      flex-shrink: 0;
+    }
+
+    .rating-bar-track {
+      flex: 1;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .rating-bar-fill {
+      height: 100%;
+      background: #5b6bab;
+      border-radius: 3px;
+    }
+
+    .rating-bar-val {
+      width: 26px;
+      text-align: right;
+      color: #374151;
+      flex-shrink: 0;
+    }
+
+    /* Review card */
+    .review-card {
+      margin-bottom: 18px;
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .reviewer-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+      color: #5b6bab;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .reviewer-name {
+      font-size: .85rem;
+      font-weight: 700;
+    }
+
+    .reviewer-date {
+      font-size: .73rem;
+      color: #9ca3af;
+    }
+
+    .review-stars i {
+      color: #f59e0b;
+      font-size: .75rem;
+    }
+
+    .review-text {
+      font-size: .82rem;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    /* Rules of the road */
+    .rule-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: .83rem;
+      color: #374151;
+    }
+
+    .rule-item:last-child {
+      border-bottom: none;
+    }
+
+    .rule-item i {
+      font-size: 1rem;
+      color: #6b7280;
+      flex-shrink: 0;
+    }
+
+    /* Map */
+    .map-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      height: 250px;
+      background: #e5e7eb;
+      position: relative;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Full-width section (below two-col grid) */
+    .full-width-section {
+      padding: 0 0 16px;
+    }
+
+    /* Similar cars */
+    .similar-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .similar-scroll::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .similar-scroll::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+      border-radius: 2px;
+    }
+
+    .similar-card {
+      flex: 0 0 220px;
+      scroll-snap-align: start;
+      background: #fff;
+      border-radius: 12px;
+      border: 1.5px solid #e5e7eb;
+      overflow: hidden;
+      transition: box-shadow .2s;
+    }
+
+    .similar-card:hover {
+      box-shadow: 0 6px 20px rgba(91, 107, 171, .14);
+    }
+
+    .similar-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .similar-info {
+      padding: 10px 12px 12px;
+    }
+
+    .similar-name {
+      font-size: .82rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .similar-meta {
+      font-size: .72rem;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    .similar-price {
+      font-size: .82rem;
+      font-weight: 700;
+      color: #5b6bab;
+    }
+
+    /* Browse more banner */
+    .browse-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #fff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 24px;
+    }
+
+    .browse-banner img {
+      width: 80px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .browse-banner-text {
+      flex: 1;
+    }
+
+    .browse-banner-text strong {
+      font-size: .9rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .browse-banner-text span {
+      font-size: .78rem;
+      color: #6b7280;
+    }
+
+    .browse-link {
+      font-size: .8rem;
+      font-weight: 700;
+      color: #5b6bab;
+      text-decoration: underline;
+      white-space: nowrap;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* ─── RIGHT BOOKING CARD ─── */
+    .booking-card {
+      background: #fff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 22px 20px;
+      position: sticky;
+      top: 74px;
+      box-shadow: 0 4px 24px rgba(91, 107, 171, .09);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .price-strike {
+      font-size: .9rem;
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+
+    .price-total {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1a1d2e;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .price-note {
+      font-size: .72rem;
+      color: #9ca3af;
+      margin-bottom: 14px;
+    }
+
+    .trip-section-label {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: #1a1d2e;
+      margin-bottom: 10px;
+    }
+
+    .trip-block {
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .trip-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .trip-field {
+      padding: 10px 12px;
+      border-right: 1px solid #e5e7eb;
+    }
+
+    .trip-field:last-child {
+      border-right: none;
+    }
+
+    .trip-field label {
+      display: block;
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      color: #6b7280;
+      margin-bottom: 3px;
+    }
+
+    .trip-field input,
+    .trip-field select {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem;
+      font-weight: 600;
+      color: #1a1d2e;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .trip-location {
+      border-top: 1px solid #e5e7eb;
+      padding: 10px 12px;
+    }
+
+    .trip-location label {
+      display: block;
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      color: #6b7280;
+      margin-bottom: 3px;
+    }
+
+    .trip-location input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem;
+      color: #1a1d2e;
+      background: transparent;
+    }
+
+    /* Trip savings */
+    .savings-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f0f4ff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .savings-badge {
+      background: #5b6bab;
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .savings-text {
+      font-size: .78rem;
+      color: #374151;
+    }
+
+    .savings-text strong {
+      color: #5b6bab;
+    }
+
+    /* Continue button */
+    .btn-continue {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #5b6bab 0%, #3d4f8a 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: .92rem;
+      cursor: pointer;
+      text-align: center;
+      transition: opacity .2s, transform .15s, box-shadow .2s;
+      margin-bottom: 16px;
+    }
+
+    .btn-continue:hover {
+      opacity: .9;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 18px rgba(91, 107, 171, .35);
+    }
+
+    /* Info rows in card */
+    .card-info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .card-info-row:last-child {
+      border-bottom: none;
+    }
+
+    .card-info-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+      color: #5b6bab;
+      flex-shrink: 0;
+    }
+
+    .card-info-title {
+      font-size: .8rem;
+      font-weight: 700;
+      color: #1a1d2e;
+      margin-bottom: 2px;
+    }
+
+    .card-info-sub {
+      font-size: .73rem;
+      color: #6b7280;
+      line-height: 1.45;
+    }
+
+    .dist-big {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1a1d2e;
+      line-height: 1;
+    }
+
+    .dist-unit {
+      font-size: .75rem;
+      color: #6b7280;
+    }
+
+    /* Social share row */
+    .share-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .share-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid #e5e7eb;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .88rem;
+      cursor: pointer;
+      color: #374151;
+      transition: border-color .2s, color .2s;
+    }
+
+    .share-btn:hover {
+      border-color: #5b6bab;
+      color: #5b6bab;
+    }
+
+    .report-link {
+      font-size: .75rem;
+      color: #6b7280;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .contact-link {
+      font-size: .75rem;
+      color: #6b7280;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .content-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 200px 120px 120px;
+      }
+
+      .gal-main {
+        grid-row: 1 / 2;
+      }
+
+      .features-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .car-title {
+        font-size: 1.6rem;
+      }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fu {
+      animation: fadeUp .45s ease both;
+    }
+
+    .fu1 {
+      animation-delay: .05s;
+    }
+
+    .fu2 {
+      animation-delay: .12s;
+    }
+
+    .fu3 {
+      animation-delay: .2s;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="detail-nav">
+    <a href="javascript:history.back()" class="back-btn">
+      <i class="bi bi-arrow-left"></i> Back
+    </a>
+    <a href="index.html" class="nav-brand">RentCar</a>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- GALLERY -->
+    <div class="gallery-grid fu">
+      <div class="gal-main">
+        <img id="img-main" src="" alt="Car main photo" />
+      </div>
+      <div class="gal-thumb">
+        <button class="wishlist-btn" id="wishlist-btn" title="Save">
+          <i class="bi bi-heart"></i>
+        </button>
+        <img id="img-thumb1" src="" alt="Car side view" />
+      </div>
+      <div class="gal-thumb overlay">
+        <img id="img-thumb2" src="" alt="Car rear view" />
+        <button class="view-photos-btn" onclick="alert('Full gallery coming soon!')">
+          <i class="bi bi-images"></i> View all photos
+        </button>
+      </div>
+    </div>
+
+    <!-- TWO-COLUMN BODY -->
+    <div class="content-cols">
+
+      <!-- ════ LEFT PANEL ════ -->
+      <div class="left-panel fu fu1">
+
+        <!-- Title -->
+        <h1 class="car-title" id="car-title">Loading…</h1>
+        <div class="car-meta">
+          <span id="car-year-cat"></span>
+          <span class="dot">·</span>
+          <span class="star-row"><i class="bi bi-star-fill"></i>&nbsp;<span id="car-rating">5.0</span></span>
+          <span id="car-trips">(7 trips)</span>
+          <span class="dot">·</span>
+          <span class="host-star-badge"><i class="bi bi-person-check-fill"></i>&nbsp;All-Star Host</span>
+        </div>
+
+        <!-- Spec chips -->
+        <div class="specs-pills" id="specs-pills"></div>
+
+        <!-- Hosted by -->
+        <div class="hosted-row">
+          <div class="avatar"><i class="bi bi-person-fill"></i></div>
+          <div>
+            <div style="font-size:.82rem;font-weight:600;">Hosted by</div>
+            <div style="font-size:.82rem;color:#6b7280;">RentCar Team &nbsp;·&nbsp; All-Star Host</div>
+          </div>
+        </div>
+        <div style="margin-top:6px;">
+          <span class="car-class-tag" id="car-class-tag">
+            <i class="bi bi-tag"></i> <span id="car-class-label">Deluxe class</span>
+          </span>
+        </div>
+
+        <hr class="sec-divider" />
+
+        <!-- ── VEHICLE FEATURES ── -->
+        <div class="sec-title">Vehicle features</div>
+        <div class="features-cols">
+          <div class="feature-col">
+            <div class="sec-subtitle">Safety</div>
+            <div class="feat-item">Adaptive cruise control</div>
+            <div class="feat-item">All-wheel drive</div>
+            <div class="feat-item">Backup camera</div>
+            <div class="feat-item">Blind spot warning</div>
+          </div>
+          <div class="feature-col">
+            <div class="sec-subtitle">Device connectivity</div>
+            <div class="feat-item">Android Auto</div>
+            <div class="feat-item">Apple CarPlay</div>
+            <div class="feat-item">Bluetooth</div>
+            <div class="feat-item">USB charger</div>
+          </div>
+        </div>
+        <button class="see-all-link" onclick="alert('Full features list coming soon!')">
+          <i class="bi bi-chevron-down"></i> See all features
+        </button>
+
+        <hr class="sec-divider" />
+
+        <!-- ── INCLUDED IN THE PRICE ── -->
+        <div class="sec-title">Included in the price</div>
+
+        <div class="sec-subtitle" style="margin-top:2px;">Convenience</div>
+        <div class="include-group">
+          <div class="include-item">
+            <div class="include-icon"><i class="bi bi-speedometer"></i></div>
+            <div class="include-text">
+              <strong>Skip the mileage counter</strong>
+              <span>Use the app for pickup and return here options</span>
+            </div>
+          </div>
+          <div class="include-item">
+            <div class="include-icon"><i class="bi bi-person-plus-fill"></i></div>
+            <div class="include-text">
+              <strong>Add additional drivers for free</strong>
+              <span>All additional drivers must be approved by the host</span>
+            </div>
+          </div>
+          <div class="include-item">
+            <div class="include-icon"><i class="bi bi-clock-history"></i></div>
+            <div class="include-text">
+              <strong>30-minute return grace period</strong>
+              <span>No need to stress about your trip timeline as long as your return is less than 30 minutes
+                late</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-subtitle">Peace of mind</div>
+        <div class="include-group">
+          <div class="include-item">
+            <div class="include-icon"><i class="bi bi-droplet-half"></i></div>
+            <div class="include-text">
+              <strong>No car wash necessary, but keep the vehicle tidy</strong>
+            </div>
+          </div>
+          <div class="include-item">
+            <div class="include-icon"><i class="bi bi-shield-check"></i></div>
+            <div class="include-text">
+              <strong>Free access to 24/7 roadside assistance</strong>
+            </div>
+          </div>
+        </div>
+
+        <hr class="sec-divider" />
+
+        <!-- ── EXTRAS ── -->
+        <div class="sec-title">Extras</div>
+        <p style="font-size:.8rem;color:#6b7280;margin-bottom:12px;">Add optional Extras as you go at checkout.</p>
+        <div class="extras-item">
+          <div>
+            <div style="font-weight:600;font-size:.83rem;">Phone mount</div>
+            <div style="font-size:.75rem;color:#6b7280;">Stay safe and hands-free while driving</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="extras-price">₱150</span>
+            <button class="extras-add">Add</button>
+          </div>
+        </div>
+        <div class="extras-item">
+          <div>
+            <div style="font-weight:600;font-size:.83rem;">Child safety seat</div>
+            <div style="font-size:.75rem;color:#6b7280;">Secure seating for children under 12</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="extras-price">₱300</span>
+            <button class="extras-add">Add</button>
+          </div>
+        </div>
+        <div class="extras-item">
+          <div>
+            <div style="font-weight:600;font-size:.83rem;">Toll transponder</div>
+            <div style="font-size:.75rem;color:#6b7280;">Seamless toll payments on expressways</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="extras-price">₱100</span>
+            <button class="extras-add">Add</button>
+          </div>
+        </div>
+
+        <hr class="sec-divider" />
+
+        <!-- ── RATINGS & REVIEWS ── -->
+        <div class="sec-title">Ratings and reviews</div>
+        <div class="rating-big">
+          <div>
+            <div class="rating-number">5.0</div>
+            <div class="rating-stars">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <div class="rating-count">(7 ratings)</div>
+          </div>
+        </div>
+
+        <div class="rating-bars">
+          <div class="rating-bar-row">
+            <span class="rating-bar-label">Cleanliness</span>
+            <div class="rating-bar-track">
+              <div class="rating-bar-fill" style="width:100%"></div>
+            </div>
+            <span class="rating-bar-val">5/5</span>
+          </div>
+          <div class="rating-bar-row">
+            <span class="rating-bar-label">Maintenance</span>
+            <div class="rating-bar-track">
+              <div class="rating-bar-fill" style="width:100%"></div>
+            </div>
+            <span class="rating-bar-val">5/5</span>
+          </div>
+          <div class="rating-bar-row">
+            <span class="rating-bar-label">Communication</span>
+            <div class="rating-bar-track">
+              <div class="rating-bar-fill" style="width:100%"></div>
+            </div>
+            <span class="rating-bar-val">5/5</span>
+          </div>
+          <div class="rating-bar-row">
+            <span class="rating-bar-label">Convenience</span>
+            <div class="rating-bar-track">
+              <div class="rating-bar-fill" style="width:96%"></div>
+            </div>
+            <span class="rating-bar-val">4.8</span>
+          </div>
+          <div class="rating-bar-row">
+            <span class="rating-bar-label">Accuracy</span>
+            <div class="rating-bar-track">
+              <div class="rating-bar-fill" style="width:100%"></div>
+            </div>
+            <span class="rating-bar-val">5/5</span>
+          </div>
+        </div>
+
+        <!-- Review card -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="reviewer-avatar" style="background:#dde3f8;color:#5b6bab;font-weight:700;font-size:.85rem;">A
+            </div>
+            <div>
+              <div class="reviewer-name">Andrea S.</div>
+              <div class="reviewer-date">March 2025</div>
+            </div>
+            <div class="review-stars ms-auto">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+          </div>
+          <div class="review-text">
+            Best car rental experience! My family and friends use this car for our Batangas trip. Payment for the car
+            rental was fair price. The car is very comfortable, clean and well-maintained. Highly recommended!
+          </div>
+        </div>
+
+        <hr class="sec-divider" />
+
+        <!-- ── RULES OF THE ROAD ── -->
+        <div class="sec-title">Rules of the road</div>
+        <div class="rule-item"><i class="bi bi-x-circle"></i> No smoking allowed — Smoking in the vehicle incurs an up
+          to ₱5,000 fine.</div>
+        <div class="rule-item"><i class="bi bi-shield-x"></i> Keep the vehicle city — Driving outside metro/nearby
+          provinces requires prior approval.</div>
+        <div class="rule-item"><i class="bi bi-fuel-pump"></i> Return with fuel — Return the car with the same fuel
+          level as received.</div>
+        <div class="rule-item"><i class="bi bi-speedometer2"></i> No reckless driving — Observe speed limits and traffic
+          regulations at all times.</div>
+
+        <hr class="sec-divider" />
+
+
+
+        <hr class="sec-divider" />
+
+      </div><!-- /left-panel -->
+
+      <!-- ════ RIGHT BOOKING CARD ════ -->
+      <div class="fu fu2">
+        <div class="booking-card">
+
+          <!-- Price -->
+          <div class="price-row">
+            <span class="price-strike" id="price-old"></span>
+            <span class="price-total" id="price-new">₱0</span>
+          </div>
+          <div class="price-note">Before taxes &amp; fees</div>
+
+          <!-- Your Trip -->
+          <div class="trip-section-label">Your trip</div>
+          <div class="trip-block">
+            <div class="trip-row">
+              <div class="trip-field">
+                <label for="start-date">Start</label>
+                <input type="date" id="start-date" />
+              </div>
+              <div class="trip-field">
+                <label for="start-time">Time</label>
+                <select id="start-time">
+                  <option>08:00</option>
+                  <option>09:00</option>
+                  <option>10:00</option>
+                  <option>11:00</option>
+                  <option selected>12:00</option>
+                  <option>13:00</option>
+                  <option>14:00</option>
+                  <option>15:00</option>
+                  <option>16:00</option>
+                  <option>17:00</option>
+                  <option>18:00</option>
+                </select>
+              </div>
+            </div>
+            <div class="trip-row" style="border-top:1px solid #e5e7eb;">
+              <div class="trip-field">
+                <label for="end-date">End</label>
+                <input type="date" id="end-date" />
+              </div>
+              <div class="trip-field">
+                <label for="end-time">Time</label>
+                <select id="end-time">
+                  <option>08:00</option>
+                  <option>09:00</option>
+                  <option>10:00</option>
+                  <option>11:00</option>
+                  <option>12:00</option>
+                  <option>13:00</option>
+                  <option>14:00</option>
+                  <option>15:00</option>
+                  <option>16:00</option>
+                  <option selected>17:00</option>
+                  <option>18:00</option>
+                </select>
+              </div>
+            </div>
+            <div class="trip-location">
+              <label for="trip-location">Location</label>
+              <input type="text" id="trip-location" placeholder="e.g. Cebu City, PH" />
+            </div>
+          </div>
+
+          <!-- Trip Savings -->
+          <div class="savings-box">
+            <span class="savings-badge">5+ day</span>
+            <span class="savings-text">discount &nbsp;<strong>₱7%</strong></span>
+          </div>
+
+          <!-- Continue -->
+          <button class="btn-continue" id="btn-continue" onclick="confirmBooking()">
+            Continue
+          </button>
+
+          <!-- Cancellation Policy -->
+          <div class="card-info-row">
+            <div class="card-info-icon"><i class="bi bi-x-circle"></i></div>
+            <div>
+              <div class="card-info-title">Cancellation policy</div>
+              <div class="card-info-sub">
+                <strong style="color:#22c55e;">Free cancellation</strong><br>
+                Full refund within 24 hours of booking. More cancellation policy options available at checkout.
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Options -->
+          <div class="card-info-row">
+            <div class="card-info-icon"><i class="bi bi-credit-card"></i></div>
+            <div>
+              <div class="card-info-title">Payment options</div>
+              <div class="card-info-sub">
+                <strong>Flexible payment</strong><br>
+                ₱0 due now when you choose the flexible payment option at checkout.
+              </div>
+            </div>
+          </div>
+
+          <!-- Distance Included -->
+          <div class="card-info-row" style="border-bottom:none;">
+            <div class="card-info-icon"><i class="bi bi-signpost-split"></i></div>
+            <div style="flex:1;">
+              <div class="card-info-title">Distance included</div>
+              <div style="display:flex;align-items:baseline;gap:4px;margin:4px 0;">
+                <span class="dist-big" id="dist-km">600</span>
+                <span class="dist-unit">km</span>
+              </div>
+              <div class="card-info-sub">
+                ₱7.75/km for additional km driven <br>
+                <span>Max distance limit</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Share / Report -->
+          <div style="border-top:1px solid #f3f4f6;padding-top:12px;margin-top:4px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <span style="font-size:.75rem;font-weight:700;color:#1a1d2e;">Add to favorites</span>
+            </div>
+            <div class="share-row">
+              <button class="share-btn" title="Facebook"><i class="bi bi-facebook"></i></button>
+              <button class="share-btn" title="Twitter"><i class="bi bi-twitter-x"></i></button>
+              <button class="share-btn" title="Copy link"><i class="bi bi-link-45deg"></i></button>
+              <button class="share-btn" title="Share"><i class="bi bi-share"></i></button>
+            </div>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:4px;">
+              <button class="report-link">Report this listing</button>
+              <button class="contact-link">Contact host directly</button>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- /right col -->
+
+    </div><!-- /content-cols -->
+
+    <!-- ── SIMILAR CARS (full-width) ── -->
+
+    <div class="full-width-section">
+      <hr class="sec-divider" style="margin-bottom:28px;" />
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+        <div class="sec-title" style="margin-bottom:0;">Location</div>
+      </div>
+      <div class="map-wrap">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=123.6,10.1,124.2,10.55&layer=mapnik"
+          allowfullscreen loading="lazy" title="Pickup location map">
+        </iframe>
+      </div>
+    </div>
+
+
+
+
+    <div class="full-width-section">
+      <hr class="sec-divider" style="margin-bottom:28px;" />
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+        <div class="sec-title" style="margin-bottom:0;">Similar cars for your dates</div>
+        <button class="see-all-link" style="font-size:.78rem;" onclick="window.location='index.html#deal'">
+          See all <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+      <div class="similar-scroll" id="similar-scroll">
+        <!-- filled by JS -->
+      </div>
+
+      <!-- ── BROWSE MORE BANNER ── -->
+      <div class="browse-banner" id="browse-banner" style="margin-top:24px;">
+        <img id="browse-img" src="" alt="Browse more" />
+        <div class="browse-banner-text">
+          <strong id="browse-title">Browse more vehicles</strong>
+          <span id="browse-sub">Find the perfect ride from our full fleet at RentCar.</span>
+        </div>
+        <button class="browse-link" onclick="window.location='index.html#deal'">See more →</button>
+      </div>
+    </div><!-- /full-width-section -->
+
+  </div><!-- /page-wrap -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    /* ===== CAR DATABASE ===== */
+    const carDB = {
+      'toyota-vios': {
+        name: 'Toyota Vios', category: 'Sedan', classLabel: 'Economy class',
+        year: '2022', price: 2000, oldPrice: 2400,
+        seats: 5, fuel: 'Gasoline', consumption: '12 L/100km', transmission: 'Automatic',
+        distKm: 500,
+        images: [
+          'https://tse1.mm.bing.net/th/id/OIP.433Blgy8opG_yOQzG2ScAQHaFj?pid=Api&P=0&h=400',
+          'https://tse4.mm.bing.net/th/id/OIP.jLVjGHkwY-V5qyiTXAqA2AHaFj?pid=Api&P=0&h=300',
+          'https://tse2.mm.bing.net/th/id/OIP.VJVoRPJtNJPb3bQ7LhBxhgHaE8?pid=Api&P=0&h=300',
+        ]
+      },
+      'toyota-hi-ace': {
+        name: 'Toyota Hi Ace', category: 'Van', classLabel: 'Commercial class',
+        year: '2023', price: 4500, oldPrice: 5200,
+        seats: 12, fuel: 'Diesel', consumption: '10 L/100km', transmission: 'Manual',
+        distKm: 700,
+        images: [
+          'https://tse4.mm.bing.net/th/id/OIP.J4xNC0IVI_vLKBLjPHzbdgHaE7?pid=Api&P=0&h=400',
+          'https://tse1.mm.bing.net/th/id/OIP.6k-klVo_IaWBJlwLhAGkbwHaFj?pid=Api&P=0&h=300',
+          'https://tse2.mm.bing.net/th/id/OIP.tHQxlB0n4t2JfSV3PjVx1QHaE8?pid=Api&P=0&h=300',
+        ]
+      },
+      'toyota-fortuner-black': {
+        name: 'Toyota Fortuner Black', category: 'SUV', classLabel: 'Deluxe class',
+        year: '2023', price: 4500, oldPrice: 5000,
+        seats: 7, fuel: 'Diesel', consumption: '11 L/100km', transmission: 'Automatic',
+        distKm: 600,
+        images: [
+          'https://tse4.mm.bing.net/th/id/OIP.sOoFL52DqNyC32rPYE8IoAHaDu?pid=Api&P=0&h=400',
+          'https://tse1.mm.bing.net/th/id/OIP.8jq5D8-ALhKi2fJw4kY5LgHaFj?pid=Api&P=0&h=300',
+          'https://tse2.mm.bing.net/th/id/OIP._hkH6F6e5Gn8k5bH6rOKZwHaE8?pid=Api&P=0&h=300',
+        ]
+      },
+      'toyota-fortuner-white': {
+        name: 'Toyota Fortuner White', category: 'SUV', classLabel: 'Deluxe class',
+        year: '2023', price: 4500, oldPrice: 5000,
+        seats: 7, fuel: 'Diesel', consumption: '11 L/100km', transmission: 'Automatic',
+        distKm: 600,
+        images: [
+          'https://tse1.mm.bing.net/th/id/OIP.0fxtw6GNBLF0WWuT9ZDzyQHaE8?pid=Api&P=0&h=400',
+          'https://tse3.mm.bing.net/th/id/OIP.LNJc8JxKlDAVxAGt8JHm4QHaFj?pid=Api&P=0&h=300',
+          'https://tse2.mm.bing.net/th/id/OIP.6oX7PdoVzYoTK2F4kF_kqQHaE8?pid=Api&P=0&h=300',
+        ]
+      },
+      'toyota-hilux': {
+        name: 'Toyota Hilux', category: 'Pickup', classLabel: 'Utility class',
+        year: '2023', price: 4500, oldPrice: 5000,
+        seats: 5, fuel: 'Diesel', consumption: '10 L/100km', transmission: 'Manual',
+        distKm: 650,
+        images: [
+          'https://tse2.mm.bing.net/th/id/OIP.WkP2MInFIWw7p-5cLDN4cQHaE8?pid=Api&P=0&h=400',
+          'https://tse1.mm.bing.net/th/id/OIP.dKY3lrp55hmEb4V0SRMEoAHaFj?pid=Api&P=0&h=300',
+          'https://tse4.mm.bing.net/th/id/OIP.9Ys4mWDiCVlbSM9o8k_aVQHaE8?pid=Api&P=0&h=300',
+        ]
+      },
+      'toyota-innova-matic': {
+        name: 'Toyota Innova Matic', category: 'MPV', classLabel: 'Family class',
+        year: '2022', price: 3500, oldPrice: 4000,
+        seats: 8, fuel: 'Diesel', consumption: '10 L/100km', transmission: 'Automatic',
+        distKm: 550,
+        images: [
+          'https://tse1.mm.bing.net/th/id/OIP.OOt8Z1g3QrdsnrXsas8p0gHaFj?pid=Api&P=0&h=400',
+          'https://tse2.mm.bing.net/th/id/OIP.N3gg5kLBoC5s2Dk5WlF37AHaFj?pid=Api&P=0&h=300',
+          'https://tse4.mm.bing.net/th/id/OIP.UH_v9rHmR9S3PJXpYVBaxgHaE8?pid=Api&P=0&h=300',
+        ]
+      },
+      'toyota-innova-manual': {
+        name: 'Toyota Innova Manual', category: 'MPV', classLabel: 'Family class',
+        year: '2021', price: 3000, oldPrice: 3500,
+        seats: 8, fuel: 'Diesel', consumption: '9 L/100km', transmission: 'Manual',
+        distKm: 550,
+        images: [
+          'https://tse2.mm.bing.net/th/id/OIP.i5UbHmy-BbpQE6j9PfvLzgHaFB?pid=Api&P=0&h=400',
+          'https://tse1.mm.bing.net/th/id/OIP.YiJ_t-3W0uSDcawuHi82fwHaFj?pid=Api&P=0&h=300',
+          'https://tse3.mm.bing.net/th/id/OIP.h4Pq3FZVeqxCxYKhWOTbvwHaE8?pid=Api&P=0&h=300',
+        ]
+      },
+      'isuzu-mux': {
+        name: 'Isuzu Mux', category: 'SUV', classLabel: 'Deluxe class',
+        year: '2023', price: 3000, oldPrice: 3600,
+        seats: 7, fuel: 'Diesel', consumption: '10 L/100km', transmission: 'Automatic',
+        distKm: 600,
+        images: [
+          'https://tse2.mm.bing.net/th/id/OIP.K2jX7qwybhjQWINlock9iQHaEK?pid=Api&P=0&h=400',
+          'https://tse1.mm.bing.net/th/id/OIP.Ot7nYI5JRmk3yZDfIBBr1AHaFj?pid=Api&P=0&h=300',
+          'https://tse4.mm.bing.net/th/id/OIP.0LK0jGMjJyLWvHqCIVEUZwHaE8?pid=Api&P=0&h=300',
+        ]
+      },
+      'isuzu-crosswind': {
+        name: 'Isuzu Crosswind', category: 'MPV', classLabel: 'Family class',
+        year: '2020', price: 3000, oldPrice: 3400,
+        seats: 9, fuel: 'Diesel', consumption: '9 L/100km', transmission: 'Manual',
+        distKm: 500,
+        images: [
+          'https://tse1.mm.bing.net/th/id/OIP.0CHdJc3o_sUQrdLdGHdv0wHaE8?pid=Api&P=0&h=400',
+          'https://tse2.mm.bing.net/th/id/OIP.GKRe8ZBqrHgHijbRmU-JNwHaFj?pid=Api&P=0&h=300',
+          'https://tse3.mm.bing.net/th/id/OIP.oKcFa-Oo_aL22PFQ-RmjNAHaE8?pid=Api&P=0&h=300',
+        ]
+      },
+    };
+
+    /* ===== INIT ===== */
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const key = params.get('car') || 'toyota-vios';
+      const car = carDB[key] || carDB['toyota-vios'];
+
+      document.title = car.name + ' – RentCar';
+
+      // Gallery
+      document.getElementById('img-main').src = car.images[0];
+      document.getElementById('img-main').alt = car.name;
+      document.getElementById('img-thumb1').src = car.images[1];
+      document.getElementById('img-thumb2').src = car.images[2];
+
+      // Title
+      document.getElementById('car-title').textContent = car.name;
+      document.getElementById('car-year-cat').textContent = car.year + ' · ' + car.category;
+
+      // Class tag
+      document.getElementById('car-class-label').textContent = car.classLabel;
+
+      // Spec chips
+      const chips = [
+        { icon: 'bi-people-fill', label: car.seats + ' seats' },
+        { icon: 'bi-fuel-pump-fill', label: car.fuel },
+        { icon: 'bi-speedometer2', label: car.consumption },
+        { icon: 'bi-arrow-repeat', label: car.transmission },
+      ];
+      document.getElementById('specs-pills').innerHTML =
+        chips.map(c => `<span class="spec-chip"><i class="bi ${c.icon}"></i>${c.label}</span>`).join('');
+
+      // Prices
+      document.getElementById('price-old').textContent = '₱' + car.oldPrice.toLocaleString();
+      document.getElementById('price-new').textContent = '₱' + car.price.toLocaleString() + ' total';
+
+      // Distance
+      document.getElementById('dist-km').textContent = car.distKm;
+
+      // Default dates
+      const today = new Date();
+      const d1 = new Date(today); d1.setDate(today.getDate() + 1);
+      const d2 = new Date(today); d2.setDate(today.getDate() + 2);
+      document.getElementById('start-date').value = d1.toISOString().split('T')[0];
+      document.getElementById('end-date').value = d2.toISOString().split('T')[0];
+
+      // Similar cars
+      const keys = Object.keys(carDB).filter(k => k !== key).slice(0, 5);
+      const scroll = document.getElementById('similar-scroll');
+      scroll.innerHTML = keys.map(k => {
+        const c = carDB[k];
+        return `
+        <div class="similar-card" onclick="window.location='car-detail.html?car=${k}'" style="cursor:pointer;">
+          <img src="${c.images[0]}" alt="${c.name}" onerror="this.src='https://via.placeholder.com/190x110?text=${encodeURIComponent(c.name)}'" />
+          <div class="similar-info">
+            <div class="similar-name">${c.name}</div>
+            <div class="similar-meta">${c.year} · ${c.category}</div>
+            <div class="similar-price">₱${c.price.toLocaleString()} <span style="font-size:.7rem;font-weight:400;color:#9ca3af;">/ day</span></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      // Browse banner
+      const otherKey = keys[0];
+      const other = carDB[otherKey];
+      document.getElementById('browse-img').src = other.images[0];
+      document.getElementById('browse-title').textContent = 'Browse more ' + car.category + ' vehicles';
+      document.getElementById('browse-sub').textContent = 'Find the perfect ride from our full fleet at RentCar.';
+    })();
+
+    /* ===== WISHLIST ===== */
+    document.getElementById('wishlist-btn').addEventListener('click', function () {
+      this.classList.toggle('active');
+      const i = this.querySelector('i');
+      i.classList.toggle('bi-heart');
+      i.classList.toggle('bi-heart-fill');
+    });
+
+    /* ===== CONFIRM BOOKING ===== */
+    function confirmBooking() {
+      const start = document.getElementById('start-date').value;
+      const end = document.getElementById('end-date').value;
+      const startT = document.getElementById('start-time').value;
+      const endT = document.getElementById('end-time').value;
+      const location = document.getElementById('trip-location').value.trim();
+
+      if (!start || !end) { alert('Please select start and end dates.'); return; }
+      if (!location) { alert('Please enter a pick-up location.'); return; }
+      if (new Date(end) <= new Date(start)) { alert('End date must be after start date.'); return; }
+
+      const params = new URLSearchParams(window.location.search);
+      const key = params.get('car') || 'toyota-vios';
+      const car = carDB[key] || carDB['toyota-vios'];
+      const days = Math.ceil((new Date(end) - new Date(start)) / 86400000);
+      const total = car.price * days;
+
+      alert(`✅ Booking Confirmed!\n\n🚗 ${car.name}\n📅 ${start} ${startT} → ${end} ${endT}\n📍 ${location}\n⏱ ${days} day${days > 1 ? 's' : ''}\n💰 ₱${total.toLocaleString()} total\n\nWe'll reach out shortly!`);
+    }
+  </script>
+
+</body>
+
+</html>
