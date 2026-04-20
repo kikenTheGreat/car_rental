@@ -38,8 +38,12 @@
     background: #ffffff;
     border-radius: 20px;
     overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
     box-shadow: 0 4px 24px rgba(91, 107, 171, 0.09);
-    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .person-card:hover {
@@ -50,9 +54,9 @@
   /* Photo area */
   .person-photo-wrap {
     width: 100%;
-    aspect-ratio: 4 / 4.5;
+    aspect-ratio: 4 / 4.8;
     overflow: hidden;
-    background: linear-gradient(135deg, #dde3f7 0%, #c7d0f0 100%);
+    background: #f0f2f9;
     position: relative;
     display: flex;
     align-items: center;
@@ -63,17 +67,31 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: top center;
     display: block;
-    transition: transform 0.4s ease;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 2;
   }
 
   .person-card:hover .person-photo-wrap img {
-    transform: scale(1.04);
+    transform: scale(1.08);
+  }
+
+  /* Vlad — tall portrait (1536×2730): face is near the top portion */
+  .person-img-vlad {
+    object-position: center 15%;
+  }
+
+  /* Mau — wider/landscape (2136×1984): face needs to pull up more */
+  .person-img-mau {
+    object-position: center 25%;
   }
 
   /* Placeholder shown when no real photo */
   .person-photo-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     display: flex;
@@ -82,6 +100,7 @@
     justify-content: center;
     gap: 12px;
     color: #5b6bab;
+    z-index: 1;
   }
 
   .person-photo-placeholder i {
@@ -108,6 +127,10 @@
   /* Info area */
   .person-info {
     padding: 24px 26px 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
   }
 
   .person-name {
@@ -125,7 +148,9 @@
     margin-bottom: 16px;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
+    min-height: 40px;
   }
 
   .person-role i {
@@ -143,16 +168,18 @@
   .person-contact-chip {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     background: #eef1fb;
     color: #5b6bab;
     font-size: 0.78rem;
-    font-weight: 500;
-    padding: 5px 12px;
+    font-weight: 600;
+    padding: 8px 16px;
     border-radius: 50px;
-    margin-top: 16px;
+    margin-top: auto;
     text-decoration: none;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+    align-self: center;
   }
 
   .person-contact-chip:hover {
@@ -209,10 +236,7 @@
       <div class="col-12 col-sm-8 col-md-5 col-lg-4 personnel-animate personnel-animate-d1">
         <div class="person-card">
           <div class="person-photo-wrap">
-            <!--
-              TO REPLACE: swap the placeholder below with a real <img> tag, e.g.:
-              <img src="images/maureen.jpg" alt="Maureen R. Caguiat" />
-            -->
+            <img src="assets/mau.webp" alt="Maureen R. Caguiat" class="person-img-mau" />
             <div class="person-photo-placeholder">
               <i class="bi bi-person-fill"></i>
               <span>Photo coming soon</span>
@@ -241,10 +265,7 @@
       <div class="col-12 col-sm-8 col-md-5 col-lg-4 personnel-animate personnel-animate-d2">
         <div class="person-card">
           <div class="person-photo-wrap">
-            <!--
-              TO REPLACE: swap the placeholder below with a real <img> tag, e.g.:
-              <img src="images/vladimir.jpg" alt="Vladimir C. Legaspi" />
-            -->
+            <img src="assets/vlad.jpg" alt="Vladimir C. Legaspi" class="person-img-vlad" />
             <div class="person-photo-placeholder">
               <i class="bi bi-person-fill"></i>
               <span>Photo coming soon</span>
