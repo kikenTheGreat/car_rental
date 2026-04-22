@@ -157,6 +157,117 @@
             50% { width: 60%; }
             100% { width: 100%; }
         }
+
+        /* Navbar Styles */
+        .navbar-custom {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10000;
+            padding: 1.35rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        .navbar-custom.is-ready {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .navbar-custom.scrolled {
+            padding: 0.8rem 2.5rem;
+            background: rgba(13, 13, 26, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-custom .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #fff;
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.01em;
+        }
+
+        .navbar-custom .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .navbar-custom .brand-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .navbar-custom .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-custom .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.92rem;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            transition: color 0.2s;
+        }
+
+        .navbar-custom .nav-links a:hover,
+        .navbar-custom .nav-links a.active {
+            color: #ff003c !important;
+            font-weight: 600;
+        }
+
+        .navbar-custom .btn-app {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.52rem 1.22rem;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.25s, border-color 0.25s;
+            white-space: nowrap;
+        }
+
+        .navbar-custom .btn-app:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.65);
+            color: #fff;
+        }
+
+        @media (max-width: 991px) {
+            .navbar-custom .nav-links {
+                display: none;
+            }
+        }
     </style>
 </head>
 
@@ -174,6 +285,30 @@
             </div>
         </div>
     </div>
+
+    <!-- Navigation -->
+    <nav class="navbar-custom">
+        <a href="#" class="brand">
+            <span class="brand-icon">
+                <img src="/assets/hero-logo.png" alt="RentCar logo">
+            </span>
+            RentCar
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#home">About</a></li>
+            <li><a href="#service">Services</a></li>
+            <li><a href="#personel">Personel</a></li>
+            <li><a href="#testimonial">Testimonial</a></li>
+            <li><a href="#faqs">Faqs</a></li>
+            <li><a href="#contact">Contact us</a></li>
+        </ul>
+
+        <a href="#deal" class="btn-app">
+            Explore Cars
+        </a>
+    </nav>
 
     <!-- Sections -->
     <div id="hero"></div>
@@ -275,11 +410,54 @@
                 const splash = document.getElementById('splash-screen');
                 if (splash) {
                     splash.classList.add('fade-out');
-                    setTimeout(() => splash.remove(), 800); // Remove from DOM after fade
+                    setTimeout(() => {
+                        splash.remove();
+                        document.querySelector('.navbar-custom')?.classList.add('is-ready');
+                    }, 800); // Remove from DOM after fade
                 }
                 initMercedesAnimations();
+                initScrollSpy();
             }, 800);
         });
+
+        function initScrollSpy() {
+            const sections = document.querySelectorAll('div[id]');
+            const navLinks = document.querySelectorAll('.navbar-custom .nav-links a');
+
+            function updateActive() {
+                let current = '';
+                const scrollPos = window.scrollY || document.documentElement.scrollTop;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    if (scrollPos >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                if (current) {
+                    const activeLink = document.querySelector(`.navbar-custom .nav-links a[href="#${current}"]`);
+                    if (activeLink) {
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        activeLink.classList.add('active');
+                    }
+                }
+            }
+
+            window.addEventListener('scroll', updateActive);
+            
+            // Initial call to set active on load
+            updateActive();
+
+            // Immediate feedback on click
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        }
 
         function initMercedesAnimations() {
             // 1. Scroll Progress Bar
@@ -292,6 +470,16 @@
                 const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
                 const scrolled = (winScroll / height) * 100;
                 progressBar.style.width = scrolled + '%';
+
+                // Navbar Background Change
+                const nav = document.querySelector('.navbar-custom');
+                if (nav) {
+                    if (winScroll > 50) {
+                        nav.classList.add('scrolled');
+                    } else {
+                        nav.classList.remove('scrolled');
+                    }
+                }
 
                 // Toggle Scroll to Top Button
                 const scrollToTopBtn = document.getElementById('scrollToTopBtn');
