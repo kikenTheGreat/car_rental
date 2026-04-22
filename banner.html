@@ -1,97 +1,45 @@
 <style>
-  /* ===== BANNER ===== */
+  /* ===== BANNER CUSTOM OVERRIDES ===== */
   .car-hero-section {
     background: linear-gradient(135deg, #0a0f2c 0%, #0d1b4b 40%, #1a2a6c 70%, #0a0f2c 100%);
-    min-height: 260px;
     position: relative;
     overflow: hidden;
-    padding: 50px 0;
   }
 
   .car-hero-section .hero-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #fff;
-    line-height: 1.2;
-    margin-bottom: 14px;
     font-family: 'Cormorant Garamond', serif;
   }
 
   .car-hero-section .hero-subtitle {
-    font-size: 0.875rem;
     color: #c5cde8;
-    line-height: 1.6;
     max-width: 340px;
-    margin-bottom: 28px;
-  }
-
-  .car-hero-section .btn-contact {
-    background-color: #2563eb;
-    color: #fff;
-    border: none;
-    border-radius: 50px;
-    padding: 10px 26px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: background-color 0.25s ease, transform 0.2s ease;
-    text-decoration: none;
-    display: inline-block;
-  }
-
-  .car-hero-section .btn-contact:hover {
-    background-color: #1d4ed8;
-    color: #fff;
-    transform: translateY(-2px);
-  }
-
-  .car-hero-section .banner-car-wrap {
-    height: 160px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: visible;
   }
 
   .car-hero-section .banner-car-wrap img {
-    max-width: 100%;
-    height: auto;
     filter: drop-shadow(0 8px 32px rgba(0, 80, 255, 0.35));
   }
 
   @media (max-width: 767.98px) {
-    .car-hero-section {
-      text-align: center;
-      padding: 40px 0 20px;
-    }
-
     .car-hero-section .hero-subtitle {
       margin-left: auto;
       margin-right: auto;
-    }
-
-    .car-hero-section .banner-car-wrap {
-      margin-top: 30px;
-    }
-
-    .car-hero-section .hero-title {
-      font-size: 1.6rem;
     }
   }
 </style>
 
 <!-- ===== BANNER ===== -->
-<section class="car-hero-section" id="banner-section">
-  <div class="container">
-    <div class="row align-items-center">
+<section class="car-hero-section py-5" id="banner-section">
+  <div class="container py-lg-4">
+    <div class="row align-items-center text-center text-md-start gy-4">
       <div class="col-md-6 col-lg-5">
-        <h2 class="hero-title">Ready To Hit The Road? Book Your Car Today!</h2>
-        <p class="hero-subtitle">Our friendly customer services team is here to help. Contact us anytime for
+        <h2 class="hero-title text-white fw-bold display-6 mb-3">Ready To Hit The Road? Book Your Car Today!</h2>
+        <p class="hero-subtitle mb-4 mx-auto mx-md-0 opacity-75 small">Our friendly customer services team is here to help. Contact us anytime for
           support and inquiries.</p>
-        <a href="#footer" class="btn-contact">Contact Us</a>
+        <a href="#footer" class="btn btn-primary rounded-pill px-4 py-2 fw-medium shadow-sm">Contact Us</a>
       </div>
       <div class="col-md-6 col-lg-7">
-        <div class="banner-car-wrap">
-          <img src="/assets/vios.webp" alt="Blue BMW M2 Sports Car" />
+        <div class="banner-car-wrap d-flex align-items-center justify-content-center">
+          <img src="/assets/vios.webp" alt="Blue BMW M2 Sports Car" class="img-fluid" />
         </div>
       </div>
     </div>

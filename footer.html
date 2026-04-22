@@ -1,60 +1,17 @@
 <style>
-  /* ===== FOOTER ===== */
+  /* ===== FOOTER CUSTOM OVERRIDES ===== */
   .site-footer {
     font-family: 'DM Sans', sans-serif;
-    background-color: #f1f3f6;
-    border-top: 1px solid #e5e7eb;
-    padding: 56px 0 0 0;
-    color: #111827;
-  }
-
-  .site-footer .footer-brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
   }
 
   .site-footer .footer-brand-icon {
     width: 28px;
     height: 28px;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .site-footer .footer-brand-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .site-footer .brand-name {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #111827;
-    letter-spacing: -0.3px;
-  }
-
-  .site-footer .footer-tagline {
-    font-size: 0.875rem;
-    color: #6b7280;
-    line-height: 1.6;
-    max-width: 220px;
-    margin-bottom: 28px;
   }
 
   .subscribe-wrapper {
-    display: flex;
-    align-items: center;
-    border: 1px solid #e5e7eb;
-    border-radius: 50px;
-    overflow: hidden;
-    background: #f9fafb;
-    padding: 4px 4px 4px 16px;
     max-width: 300px;
+    background: #f9fafb;
   }
 
   .subscribe-wrapper input {
@@ -62,83 +19,25 @@
     border: none;
     outline: none;
     font-size: 0.85rem;
-    color: #111827;
-    flex: 1;
-  }
-
-  .subscribe-wrapper input::placeholder {
-    color: #6b7280;
-  }
-
-  .btn-subscribe {
-    background: #2243e8;
-    color: #fff;
-    border: none;
-    border-radius: 50px;
-    padding: 8px 18px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s ease;
-    white-space: nowrap;
-  }
-
-  .btn-subscribe:hover {
-    background: #1835d0;
-  }
-
-  .footer-col-title {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: #111827;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-
-  .footer-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .footer-links li {
-    margin-bottom: 12px;
   }
 
   .footer-links a {
-    font-size: 0.875rem;
-    color: #6b7280;
-    text-decoration: none;
     transition: color 0.2s ease;
+    text-decoration: none;
   }
 
   .footer-links a:hover {
-    color: #2243e8;
-  }
-
-  .footer-bottom {
-    border-top: 1px solid #e5e7eb;
-    margin-top: 48px;
-    padding: 18px 0;
-  }
-
-  .footer-bottom p {
-    font-size: 0.8rem;
-    color: #6b7280;
-    margin: 0;
+    color: #2243e8 !important;
   }
 
   .subscribe-wrapper.error {
-    border-color: #ef4444;
+    border-color: #ef4444 !important;
   }
 
   .error-msg {
     display: none;
     font-size: 0.76rem;
     color: #ef4444;
-    margin-top: 8px;
-    padding-left: 6px;
   }
 
   .error-msg.visible {
@@ -147,60 +46,60 @@
 </style>
 
 <!-- ===== FOOTER ===== -->
-<footer class="site-footer" id="footer-section">
+<footer class="site-footer bg-light border-top pt-5" id="footer-section">
   <div class="container">
-    <div class="row">
-      <div class="col-12 col-md-4 mb-5 mb-md-0">
-        <div class="footer-brand">
-          <div class="footer-brand-icon">
-            <img src="assets/logo.webp" alt="RentCar Logo">
+    <div class="row gy-4">
+      <div class="col-12 col-md-4">
+        <div class="footer-brand d-flex align-items-center gap-2 mb-3">
+          <div class="footer-brand-icon rounded-2 overflow-hidden d-flex align-items-center justify-content-center flex-shrink-0">
+            <img src="assets/logo.webp" alt="RentCar Logo" class="img-fluid w-100 h-100 object-fit-cover">
           </div>
-          <span class="brand-name">RentCar</span>
+          <span class="h5 fw-bold text-dark mb-0">RentCar</span>
         </div>
-        <p class="footer-tagline">RentCar is the go-to rental solution for families, businesses, and
+        <p class="text-secondary small lh-lg mb-4" style="max-width: 250px;">RentCar is the go-to rental solution for families, businesses, and
           vacationers.</p>
-        <div class="subscribe-wrapper" id="subscribeWrapper">
-          <input type="email" id="emailInput" placeholder="Email Address" />
-          <button class="btn-subscribe" onclick="handleSubscribe()">Subscribe</button>
+        <div class="subscribe-wrapper input-group rounded-pill overflow-hidden border p-1" id="subscribeWrapper">
+          <input type="email" id="emailInput" class="form-control border-0 bg-transparent ps-3" placeholder="Email Address" />
+          <button class="btn btn-primary rounded-pill px-3 py-1 fw-medium small" onclick="handleSubscribe()">Subscribe</button>
         </div>
-        <span class="error-msg" id="errorMsg"></span>
+        <span class="error-msg mt-2 ps-2" id="errorMsg"></span>
       </div>
 
-      <div class="col-6 col-md-2 offset-md-1 mb-4 mb-md-0">
-        <p class="footer-col-title">Showroom</p>
-        <ul class="footer-links">
-          <li><a href="#deal">Rent Car</a></li>
-          <li><a href="#deal">New Cars for Sale</a></li>
-          <li><a href="#deal">Used Cars for Sale</a></li>
-          <li><a href="#contact">Sell Your Car</a></li>
+      <div class="col-6 col-md-2 offset-md-1">
+        <p class="h6 text-uppercase fw-bold text-dark small mb-4 ls-1">Showroom</p>
+        <ul class="footer-links list-unstyled small">
+          <li class="mb-2"><a href="#deal" class="text-secondary">Rent Car</a></li>
+          <li class="mb-2"><a href="#deal" class="text-secondary">New Cars</a></li>
+          <li class="mb-2"><a href="#deal" class="text-secondary">Used Cars</a></li>
+          <li class="mb-2"><a href="#contact" class="text-secondary">Sell Your Car</a></li>
         </ul>
       </div>
 
-      <div class="col-6 col-md-2 mb-4 mb-md-0">
-        <p class="footer-col-title">About RentCar</p>
-        <ul class="footer-links">
-          <li><a href="#home-overview">About Us</a></li>
-          <li><a href="#process">How It Works</a></li>
-          <li><a href="#testimonial">Testimony</a></li>
-          <li><a href="#personel">Our Team</a></li>
-          <li><a href="#service">Services</a></li>
+      <div class="col-6 col-md-2">
+        <p class="h6 text-uppercase fw-bold text-dark small mb-4 ls-1">Company</p>
+        <ul class="footer-links list-unstyled small">
+          <li class="mb-2"><a href="#home-overview" class="text-secondary">About Us</a></li>
+          <li class="mb-2"><a href="#process" class="text-secondary">How It Works</a></li>
+          <li class="mb-2"><a href="#testimonial" class="text-secondary">Testimony</a></li>
+          <li class="mb-2"><a href="#personel" class="text-secondary">Our Team</a></li>
+          <li class="mb-2"><a href="#service" class="text-secondary">Services</a></li>
         </ul>
       </div>
 
-      <div class="col-6 col-md-2 mb-4 mb-md-0">
-        <p class="footer-col-title">Help</p>
-        <ul class="footer-links">
-          <li><a href="#faqs">FAQ</a></li>
-          <li><a href="#contact">Contact Us</a></li>
-          <li><a href="#contact">Office Location</a></li>
-          <li><a href="#">Privacy &amp; Policy</a></li>
-          <li><a href="#">Terms &amp; Conditions</a></li>
+      <div class="col-6 col-md-2">
+        <p class="h6 text-uppercase fw-bold text-dark small mb-4 ls-1">Help</p>
+        <ul class="footer-links list-unstyled small">
+          <li class="mb-2"><a href="#faqs" class="text-secondary">FAQ</a></li>
+          <li class="mb-2"><a href="#contact" class="text-secondary">Contact Us</a></li>
+          <li class="mb-2"><a href="#contact" class="text-secondary">Location</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Privacy Policy</a></li>
+          <li class="mb-2"><a href="#" class="text-secondary">Terms &amp; Conditions</a></li>
         </ul>
       </div>
     </div>
 
-    <div class="footer-bottom">
-      <p>Copyright 2025 RentCar. All Rights Reserved.</p>
+    <div class="footer-bottom border-top py-4 mt-5 text-center text-md-start">
+      <p class="text-secondary small mb-0">Copyright 2025 RentCar. All Rights Reserved.</p>
     </div>
   </div>
 </footer>

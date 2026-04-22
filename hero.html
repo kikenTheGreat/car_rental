@@ -9,15 +9,11 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500&display=swap"
     rel="stylesheet" />
-  <style>
+<style>
+    /* ── HERO CUSTOM OVERRIDES ── */
     .hero {
       position: relative;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
       font-family: 'Inter', sans-serif;
-      color: #ffffff;
       isolation: isolate;
     }
 
@@ -31,6 +27,7 @@
       z-index: 0;
     }
 
+    /* Keep unique gradients for the look */
     .hero .hero-overlay {
       position: absolute;
       inset: 0;
@@ -51,52 +48,18 @@
       z-index: 2;
     }
 
-
-    .hero .hero-content {
-      position: relative;
-      z-index: 10;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      padding: 0 2.5rem 5rem;
-      max-width: 600px;
-      animation: heroFadeUp 0.85s 0.2s ease both;
-    }
-
     .hero .hero-headline {
       font-family: 'Sora', sans-serif;
-      font-size: clamp(2rem, 4.5vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.13;
       letter-spacing: -0.03em;
-      margin-bottom: 1.1rem;
-      color: #fff;
       text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
     }
 
     .hero .hero-sub {
-      font-size: 0.93rem;
-      color: rgba(255, 255, 255, 0.78);
-      line-height: 1.65;
       max-width: 420px;
-      margin-bottom: 2rem;
-      font-weight: 300;
     }
 
     .hero .btn-choose {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.78rem 1.8rem;
-      border-radius: 999px;
-      background: #fff;
-      color: #0d0d1a;
       font-family: 'Sora', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
       transition: transform 0.22s, box-shadow 0.22s;
       box-shadow: 0 4px 28px rgba(0, 0, 0, 0.3);
     }
@@ -104,40 +67,9 @@
     .hero .btn-choose:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 36px rgba(0, 0, 0, 0.4);
-      color: #0d0d1a;
-    }
-
-    @keyframes heroFadeDown {
-      from {
-        opacity: 0;
-        transform: translateY(-18px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes heroFadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(28px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
     @media (max-width: 991px) {
-
-      .hero .hero-content {
-        max-width: 100%;
-        padding-bottom: 3rem;
-      }
-
       .hero .hero-overlay {
         background: linear-gradient(to right,
             rgba(10, 10, 28, 0.88) 0%,
@@ -147,12 +79,6 @@
     }
 
     @media (max-width: 575px) {
-
-      .hero .hero-content {
-        padding: 0 1.4rem 3rem;
-        align-items: flex-end;
-      }
-
       .hero .hero-overlay {
         background: rgba(10, 10, 28, 0.65);
       }
@@ -162,23 +88,23 @@
 
 <body>
 
-  <section class="hero">
+  <section class="hero vh-100 d-flex flex-column overflow-hidden text-white">
     <img class="hero-bg-img" src="/assets/hero-img.webp" alt="2025 Kia K5 GT" />
 
     <div class="hero-overlay"></div>
     <div class="hero-top-fade"></div>
 
 
-    <div class="hero-content">
+    <div class="hero-content container-fluid d-flex align-items-center flex-grow-1 px-4 px-lg-5 pb-5 position-relative z-10" style="max-width: 600px; animation: heroFadeUp 0.85s 0.2s ease both;">
       <div>
-        <h1 class="hero-headline">
+        <h1 class="hero-headline display-3 fw-bold mb-3 lh-1">
           Unlock the freedom to<br>experience travel your way.
         </h1>
-        <p class="hero-sub">
+        <p class="hero-sub lead text-white-50 mb-4 fw-light">
           We usually have standardized processes and insurance options. While peer-to-peer rentals offer unique vehicles
           and sometimes lower rates.
         </p>
-        <a href="#deal" class="btn-choose">
+        <a href="#deal" class="btn btn-light btn-choose rounded-pill px-4 py-2 fw-bold shadow-lg">
           Choose a Car
         </a>
       </div>

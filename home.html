@@ -1,278 +1,90 @@
 <style>
-  /* ===== HOME OVERVIEW ===== */
+  /* ===== HOME CUSTOM OVERRIDES ===== */
   .home-overview {
-    padding: 96px 0 80px;
-    background: #ffffff;
     font-family: 'DM Sans', sans-serif;
-    color: #1a1d2e;
-  }
-
-  /* ── Eyebrow / heading ── */
-  .home-overview .home-eyebrow {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #5b6bab;
-    margin-bottom: 12px;
   }
 
   .home-overview h2 {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(1.9rem, 3.8vw, 2.8rem);
-    font-weight: 700;
-    color: #1a1d2e;
-    line-height: 1.2;
-    margin-bottom: 18px;
   }
 
-  .home-overview .home-intro {
-    font-size: 1rem;
-    color: #6b7280;
-    line-height: 1.8;
-    margin-bottom: 0;
-  }
-
-  /* ── Divider accent ── */
+  /* ── Divider accent (Keep minimal custom) ── */
   .home-divider {
     width: 56px;
     height: 3px;
     background: linear-gradient(90deg, #2243e8, #5b6bab);
     border-radius: 2px;
-    margin: 28px 0;
   }
 
-  /* ── Mission / Vision / Goals cards ── */
+  /* ── MVG Card Custom Overrides ── */
   .mvg-card {
-    background: #f8f9ff;
-    border: 1px solid #e8ebf5;
-    border-radius: 20px;
-    padding: 32px 28px;
-    height: 100%;
-    position: relative;
-    overflow: hidden;
     transition: transform 0.26s ease, box-shadow 0.26s ease;
-  }
-
-  .mvg-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, #2243e8, #5b6bab);
-    border-radius: 20px 20px 0 0;
+    border: 1px solid #e8ebf5 !important;
   }
 
   .mvg-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 14px 36px rgba(91, 107, 171, 0.14);
+    box-shadow: 0 14px 36px rgba(91, 107, 171, 0.14) !important;
   }
 
   .mvg-icon {
     width: 48px;
     height: 48px;
     background: linear-gradient(135deg, #2243e8 0%, #5b6bab 100%);
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 1.3rem;
-    margin-bottom: 20px;
-  }
-
-  .mvg-label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #2243e8;
-    margin-bottom: 8px;
   }
 
   .mvg-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #1a1d2e;
-    margin-bottom: 12px;
-  }
-
-  .mvg-text {
-    font-size: 0.875rem;
-    color: #6b7280;
-    line-height: 1.75;
-    margin: 0;
   }
 
   /* ── Stats row ── */
   .home-stats {
     background: linear-gradient(135deg, #1a1d2e 0%, #2e3562 100%);
-    border-radius: 24px;
-    padding: 44px 40px;
-    margin: 56px 0;
-  }
-
-  .stat-item {
-    text-align: center;
-    padding: 12px 0;
   }
 
   .stat-number {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(2rem, 4vw, 2.8rem);
-    font-weight: 700;
-    color: #fff;
-    line-height: 1;
-    margin-bottom: 8px;
-  }
-
-  .stat-number span {
-    color: #7dd3fc;
-  }
-
-  .stat-label {
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.55);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  .stat-divider {
-    width: 1px;
-    background: rgba(255, 255, 255, 0.12);
-    align-self: stretch;
-    margin: 4px 0;
   }
 
   /* ── Quick Nav Links ── */
-  .home-nav-section {
-    margin-top: 64px;
-  }
-
-  .home-nav-section h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #1a1d2e;
-    margin-bottom: 6px;
-  }
-
-  .home-nav-section .nav-sub {
-    font-size: 0.875rem;
-    color: #6b7280;
-    margin-bottom: 32px;
-  }
-
-  .quick-nav-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px;
-  }
-
   .quick-nav-link {
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    transition: all 0.22s ease;
     background: #f8f9ff;
     border: 1px solid #e8ebf5;
-    border-radius: 14px;
-    padding: 18px 20px;
-    text-decoration: none;
-    color: #1a1d2e;
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: all 0.22s ease;
-    cursor: pointer;
   }
 
   .quick-nav-link:hover {
     background: #2243e8;
     border-color: #2243e8;
-    color: #fff;
+    color: #fff !important;
     transform: translateY(-3px);
     box-shadow: 0 8px 24px rgba(34, 67, 232, 0.25);
   }
 
   .quick-nav-link .nav-link-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
     background: linear-gradient(135deg, #eef1fb, #d0d8f0);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #2243e8;
-    font-size: 1rem;
-    flex-shrink: 0;
     transition: background 0.22s, color 0.22s;
   }
 
   .quick-nav-link:hover .nav-link-icon {
     background: rgba(255, 255, 255, 0.2);
-    color: #fff;
-  }
-
-  .quick-nav-link .nav-link-arrow {
-    margin-left: auto;
-    font-size: 0.8rem;
-    opacity: 0.4;
-    transition: opacity 0.22s, transform 0.22s;
-  }
-
-  .quick-nav-link:hover .nav-link-arrow {
-    opacity: 1;
-    transform: translateX(3px);
-  }
-
-  /* ── Animations ── */
-  @keyframes homeOverviewFadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(26px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .ho-animate {
-    animation: homeOverviewFadeUp 0.6s ease both;
-  }
-
-  .ho-d1 {
-    animation-delay: 0.05s;
-  }
-
-  .ho-d2 {
-    animation-delay: 0.15s;
-  }
-
-  .ho-d3 {
-    animation-delay: 0.25s;
-  }
-
-  .ho-d4 {
-    animation-delay: 0.35s;
+    color: #fff !important;
   }
 </style>
 
 <!-- ===== HOME OVERVIEW ===== -->
-<section class="home-overview" id="home-overview">
-  <div class="container">
+<section class="home-overview py-5" id="home-overview">
+  <div class="container py-lg-5">
 
     <!-- Intro Row -->
     <div class="row g-5 align-items-center">
-      <div class="col-lg-6 ho-animate ho-d1">
-        <p class="home-eyebrow">Welcome to RentCar</p>
-        <h2>Your Trusted Car Rental Partner in the Philippines</h2>
-        <div class="home-divider"></div>
-        <p class="home-intro">
+      <div class="col-lg-6 reveal-up">
+        <p class="small text-primary text-uppercase fw-bold mb-2 ls-2">Welcome to RentCar</p>
+        <h2 class="fw-bold text-dark mb-3">Your Trusted Car Rental Partner in the Philippines</h2>
+        <div class="home-divider mb-4"></div>
+        <p class="text-secondary lh-lg mb-0">
           RentCar is a family-owned car rental business based in Valenzuela, Metro Manila. We provide
           reliable, affordable, and comfortable vehicles to individuals, families, and businesses across
           the country. From our humble beginnings in 2010, we have grown into a trusted name for
@@ -280,16 +92,16 @@
         </p>
       </div>
 
-      <div class="col-lg-6 ho-animate ho-d2">
+      <div class="col-lg-6 reveal-up" style="transition-delay: 0.15s">
         <div class="row g-3">
 
           <!-- Mission -->
           <div class="col-12">
-            <div class="mvg-card">
-              <div class="mvg-icon"><i class="bi bi-bullseye"></i></div>
-              <p class="mvg-label">Mission</p>
-              <p class="mvg-title">What We Do Every Day</p>
-              <p class="mvg-text">
+            <div class="mvg-card card border-0 rounded-4 p-4 shadow-sm h-100 bg-light">
+              <div class="mvg-icon rounded-3 d-flex align-items-center justify-content-center text-white mb-3"><i class="bi bi-bullseye fs-4"></i></div>
+              <p class="small text-primary text-uppercase fw-bold mb-2 ls-1">Mission</p>
+              <p class="mvg-title h5 fw-bold text-dark mb-2">What We Do Every Day</p>
+              <p class="small text-secondary mb-0 lh-base">
                 To provide safe, reliable, and affordable car rental services that empower every Filipino
                 family and business to travel with confidence — backed by professional service and a
                 well-maintained fleet.
@@ -299,26 +111,25 @@
 
           <!-- Vision -->
           <div class="col-sm-6">
-            <div class="mvg-card">
-              <div class="mvg-icon"><i class="bi bi-eye-fill"></i></div>
-              <p class="mvg-label">Vision</p>
-              <p class="mvg-title">Where We're Headed</p>
-              <p class="mvg-text">
+            <div class="mvg-card card border-0 rounded-4 p-4 shadow-sm h-100 bg-light">
+              <div class="mvg-icon rounded-3 d-flex align-items-center justify-content-center text-white mb-3"><i class="bi bi-eye-fill fs-4"></i></div>
+              <p class="small text-primary text-uppercase fw-bold mb-2 ls-1">Vision</p>
+              <p class="mvg-title h5 fw-bold text-dark mb-2">Where We're Headed</p>
+              <p class="small text-secondary mb-0 lh-base">
                 To become the most trusted and customer-focused car rental company in Metro Manila and
-                beyond — continuing a legacy of service excellence for generations to come.
+                beyond.
               </p>
             </div>
           </div>
 
           <!-- Goals -->
           <div class="col-sm-6">
-            <div class="mvg-card">
-              <div class="mvg-icon"><i class="bi bi-trophy-fill"></i></div>
-              <p class="mvg-label">Goals & Objectives</p>
-              <p class="mvg-title">Our Commitments</p>
-              <p class="mvg-text">
-                Expand our fleet, improve booking technology, maintain a 5-star customer experience,
-                and keep rates accessible without compromising quality or safety.
+            <div class="mvg-card card border-0 rounded-4 p-4 shadow-sm h-100 bg-light">
+              <div class="mvg-icon rounded-3 d-flex align-items-center justify-content-center text-white mb-3"><i class="bi bi-trophy-fill fs-4"></i></div>
+              <p class="small text-primary text-uppercase fw-bold mb-2 ls-1">Goals</p>
+              <p class="mvg-title h5 fw-bold text-dark mb-2">Our Commitments</p>
+              <p class="small text-secondary mb-0 lh-base">
+                Expand our fleet, improve booking technology, and maintain a 5-star customer experience.
               </p>
             </div>
           </div>
@@ -328,36 +139,34 @@
     </div>
 
     <!-- Stats Bar -->
-    <div class="home-stats ho-animate ho-d3">
+    <div class="home-stats rounded-4 p-4 p-md-5 my-5 reveal-up" style="transition-delay: 0.3s">
       <div class="row align-items-center text-center gy-4">
         <div class="col-6 col-md-3">
-          <div class="stat-item">
-            <p class="stat-number">15<span>+</span></p>
-            <p class="stat-label">Years in Service</p>
+          <div class="stat-item px-2">
+            <p class="stat-number text-white fw-bold mb-1">15<span class="text-info">+</span></p>
+            <p class="small text-white-50 text-uppercase fw-medium ls-1">Years in Service</p>
           </div>
         </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-item">
-            <p class="stat-number">250<span>+</span></p>
-            <p class="stat-label">Fleet Vehicles</p>
+        <div class="col-6 col-md-3 border-start border-white-10">
+          <div class="stat-item px-2">
+            <p class="stat-number text-white fw-bold mb-1">250<span class="text-info">+</span></p>
+            <p class="small text-white-50 text-uppercase fw-medium ls-1">Fleet Vehicles</p>
           </div>
         </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-item">
-            <p class="stat-number">12<span>k+</span></p>
-            <p class="stat-label">Happy Customers</p>
+        <div class="col-6 col-md-3 border-start border-md-white-10">
+          <div class="stat-item px-2">
+            <p class="stat-number text-white fw-bold mb-1">12<span class="text-info">k+</span></p>
+            <p class="small text-white-50 text-uppercase fw-medium ls-1">Happy Customers</p>
           </div>
         </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-item">
-            <p class="stat-number">20<span>+</span></p>
-            <p class="stat-label">Monthly Bookings </p>
+        <div class="col-6 col-md-3 border-start border-white-10">
+          <div class="stat-item px-2">
+            <p class="stat-number text-white fw-bold mb-1">20<span class="text-info">+</span></p>
+            <p class="small text-white-50 text-uppercase fw-medium ls-1">Monthly Bookings </p>
           </div>
         </div>
       </div>
     </div>
-
-
 
   </div>
 </section>
