@@ -1,36 +1,34 @@
 <style>
-  /* ===== HISTORY ===== */
-  .history-section {
-    padding: 90px 0;
-    background: #f1f3f6;
-    color: #1a1d2e;
+  /* ── Brand tokens ── */
+  :root {
+    --c-brand: #5b6bab;
+    --c-dark: #1a1d2e;
+    --c-muted: #6b7280;
+    --c-bg: #f1f3f6;
   }
 
-  .history-section .history-eyebrow {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #5b6bab;
-    margin-bottom: 12px;
-  }
+  /* ── Unavoidable custom rules (no Bootstrap equivalent) ── */
 
-  .history-section h2 {
+  /* Serif font + fluid size for headings */
+  .font-serif {
     font-family: 'Cormorant Garamond', serif;
+  }
+
+  .fs-fluid-h2 {
     font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-    font-weight: 700;
-    color: #1a1d2e;
     line-height: 1.25;
-    margin-bottom: 20px;
   }
 
-  .history-section .history-lead {
-    font-size: 1rem;
-    color: #6b7280;
-    line-height: 1.75;
-    margin-bottom: 40px;
+  /* Letter-spacing (Bootstrap has none) */
+  .ls-wide {
+    letter-spacing: 2px;
   }
 
+  .ls-normal {
+    letter-spacing: 1.5px;
+  }
+
+  /* Timeline spine + responsive tweaks */
   .timeline {
     position: relative;
     padding-left: 32px;
@@ -43,19 +41,27 @@
     top: 0;
     bottom: 0;
     width: 2px;
-    background: linear-gradient(to bottom, #5b6bab, rgba(91, 107, 171, 0.1));
+    background: linear-gradient(to bottom, var(--c-brand), rgba(91, 107, 171, .1));
     border-radius: 2px;
   }
 
-  .timeline-item {
-    position: relative;
-    margin-bottom: 36px;
+  @media (max-width: 575px) {
+    .timeline {
+      padding-left: 25px;
+    }
+
+    .timeline::before {
+      left: 7px;
+    }
+
+    .timeline-dot {
+      left: -21px !important;
+      width: 14px !important;
+      height: 14px !important;
+    }
   }
 
-  .timeline-item:last-child {
-    margin-bottom: 0;
-  }
-
+  /* Timeline dot (absolute position + ring shadow) */
   .timeline-dot {
     position: absolute;
     left: -28px;
@@ -63,157 +69,82 @@
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: #5b6bab;
+    background: var(--c-brand);
     border: 3px solid #fff;
-    box-shadow: 0 0 0 2px #5b6bab;
+    box-shadow: 0 0 0 2px var(--c-brand);
     z-index: 1;
   }
 
-  .timeline-year {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #5b6bab;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 6px;
-  }
-
-  .timeline-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #1a1d2e;
-    margin-bottom: 6px;
-  }
-
-  .timeline-desc {
-    font-size: 0.875rem;
-    color: #6b7280;
-    line-height: 1.7;
-    margin: 0;
-  }
-
+  /* Image wrapper (clamp height + centered absolute img) */
   .history-img-wrap {
     border-radius: 20px;
     overflow: hidden;
+    position: relative;
     min-height: 300px;
     height: clamp(300px, 40vh, 420px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
     background: #e5e7eb;
   }
 
   .history-img-wrap img {
-    width: auto;
-    height: auto;
-    max-width: 90%;
-    max-height: 90%;
-    object-fit: contain;
-    display: block;
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    display: block;
   }
 
-  @media (max-width: 575px) {
-    .timeline {
-      padding-left: 25px;
-    }
-    .timeline-dot {
-      left: -21px;
-      width: 14px;
-      height: 14px;
-    }
-    .timeline::before {
-      left: 7px;
-    }
-  }
-
+  /* Overlay badge (backdrop-filter + rgba bg) */
   .history-badge {
     position: absolute;
     bottom: 24px;
     left: 24px;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, .92);
     backdrop-filter: blur(8px);
-    border-radius: 12px;
-    padding: 14px 18px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .1);
   }
 
-  .history-badge .badge-icon {
-    width: 40px;
-    height: 40px;
-    background: #5b6bab;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 1.1rem;
-  }
-
-  .history-badge .badge-text strong {
-    display: block;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #1a1d2e;
-  }
-
-  .history-badge .badge-text span {
-    font-size: 0.75rem;
-    color: #6b7280;
-  }
-
+  /* Incident card colours (outside Bootstrap palette) */
   .incident-card {
     background: #fff7ed;
-    border: 1px solid #f59e0b;
-    border-radius: 16px;
-    padding: 24px 22px;
-    margin-top: 32px;
+    border-color: #f59e0b !important;
   }
 
   .incident-card h4 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem;
-    font-weight: 700;
     color: #92400e;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
 
   .incident-card p {
-    font-size: 0.875rem;
     color: #78350f;
     line-height: 1.7;
-    margin: 0;
   }
 </style>
 
 <!-- ===== HISTORY OF THE BUSINESS ===== -->
-<section class="history-section" id="history-section">
+<section class="py-5" style="background:var(--c-bg);color:var(--c-dark);" id="history-section">
   <div class="container">
     <div class="row g-5 align-items-center">
       <div class="col-lg-6">
-        <p class="history-eyebrow">Our Story</p>
-        <h2>History of RentCar — A Family Legacy Since 2010</h2>
-        <p class="history-lead">
+
+        <p class="text-uppercase fw-semibold fs-xs ls-wide mb-2" style="color:var(--c-brand);font-size:0.75rem;">Our
+          Story</p>
+        <h2 class="font-serif fs-fluid-h2 fw-bold mb-3" style="color:var(--c-dark);">History of RentCar — A Family
+          Legacy Since 2010</h2>
+        <p class="lh-lg mb-4" style="color:var(--c-muted);">
           What started as a grandmother's dream to give families the freedom to travel has grown into one of the
           most trusted car rental companies in the Philippines. Here is how RentCar came to be.
         </p>
 
         <div class="timeline">
-          <div class="timeline-item">
+
+          <div class="position-relative mb-4">
             <div class="timeline-dot"></div>
-            <p class="timeline-year">2010 — The Beginning</p>
-            <p class="timeline-title">Lola Caring Starts the Dream</p>
-            <p class="timeline-desc">
+            <p class="text-uppercase fw-bold ls-normal mb-1" style="font-size:0.75rem;color:var(--c-brand);">2010 — The
+              Beginning</p>
+            <p class="fw-bold mb-1" style="color:var(--c-dark);">Lola Caring Starts the Dream</p>
+            <p class="small lh-lg mb-0" style="color:var(--c-muted);">
               Under the visionary leadership of our founder, Lola Caring (Grandmother), RentCar was born with
               just 3 vehicles and an unwavering belief that every Filipino family deserves affordable and reliable
               transportation. Operating from a small garage in Laguna, she built the business brick by brick,
@@ -221,22 +152,24 @@
             </p>
           </div>
 
-          <div class="timeline-item">
+          <div class="position-relative mb-4">
             <div class="timeline-dot"></div>
-            <p class="timeline-year">2015 — The Second Generation</p>
-            <p class="timeline-title">Her Children Carry the Torch</p>
-            <p class="timeline-desc">
+            <p class="text-uppercase fw-bold ls-normal mb-1" style="font-size:0.75rem;color:var(--c-brand);">2015 — The
+              Second Generation</p>
+            <p class="fw-bold mb-1" style="color:var(--c-dark);">Her Children Carry the Torch</p>
+            <p class="small lh-lg mb-0" style="color:var(--c-muted);">
               As Lola Caring gracefully stepped back, her children — Mang Rodi, Ate Nelia, and Kuya Ben — took
               over the operations. Under their leadership, the fleet expanded to 5+ vehicles, new branches
               opened across Luzon, and the business adopted modern booking systems to serve more customers.
             </p>
           </div>
 
-          <div class="timeline-item">
+          <div class="position-relative mb-4">
             <div class="timeline-dot"></div>
-            <p class="timeline-year">2020 — The Third Generation</p>
-            <p class="timeline-title">The Grandchildren Modernize RentCar</p>
-            <p class="timeline-desc">
+            <p class="text-uppercase fw-bold ls-normal mb-1" style="font-size:0.75rem;color:var(--c-brand);">2020 — The
+              Third Generation</p>
+            <p class="fw-bold mb-1" style="color:var(--c-dark);">The Grandchildren Modernize RentCar</p>
+            <p class="small lh-lg mb-0" style="color:var(--c-muted);">
               The grandchildren brought fresh energy and tech-savviness to the family business. They launched
               the online booking platform, introduced the mobile app, expanded the fleet to 8+ vehicles, and
               established over 40 locations nationwide — all while preserving the family's core values of
@@ -244,15 +177,16 @@
             </p>
           </div>
 
-          <div class="timeline-item">
+          <div class="position-relative mb-0">
             <div class="timeline-dot"></div>
-            <p class="timeline-year">2024</p>
-            <p class="timeline-title">20+ Monthly Bookings</p>
-            <p class="timeline-desc">
+            <p class="text-uppercase fw-bold ls-normal mb-1" style="font-size:0.75rem;color:var(--c-brand);">2024</p>
+            <p class="fw-bold mb-1" style="color:var(--c-dark);">20+ Monthly Bookings</p>
+            <p class="small lh-lg mb-0" style="color:var(--c-muted);">
               Consistently achieving over 20 bookings every month, reflecting strong customer trust and steady demand
               for RentCar services.
             </p>
           </div>
+
         </div>
 
         <!-- Incident card -->
