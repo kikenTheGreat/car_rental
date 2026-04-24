@@ -9,12 +9,13 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500&display=swap"
     rel="stylesheet" />
-<style>
+  <style>
     /* ── HERO CUSTOM OVERRIDES ── */
     .hero {
       position: relative;
       font-family: 'Inter', sans-serif;
       isolation: isolate;
+      min-height: 100vh;
     }
 
     .hero .hero-bg-img {
@@ -52,6 +53,7 @@
       font-family: 'Sora', sans-serif;
       letter-spacing: -0.03em;
       text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+      font-size: clamp(2.2rem, 8vw, 4rem); /* Responsive font size */
     }
 
     .hero .hero-sub {
@@ -73,14 +75,17 @@
       .hero .hero-overlay {
         background: linear-gradient(to right,
             rgba(10, 10, 28, 0.88) 0%,
-            rgba(10, 10, 28, 0.65) 55%,
-            rgba(10, 10, 28, 0.25) 100%);
+            rgba(10, 10, 28, 0.75) 55%,
+            rgba(10, 10, 28, 0.45) 100%);
       }
     }
 
     @media (max-width: 575px) {
       .hero .hero-overlay {
-        background: rgba(10, 10, 28, 0.65);
+        background: rgba(10, 10, 28, 0.7); /* Darker overlay for mobile readability */
+      }
+      .hero .hero-headline {
+        line-height: 1.2;
       }
     }
   </style>
@@ -88,19 +93,19 @@
 
 <body>
 
-  <section class="hero vh-100 d-flex flex-column overflow-hidden text-white">
+  <section class="hero min-vh-100 d-flex flex-column overflow-hidden text-white">
     <img class="hero-bg-img" src="/assets/hero-img.webp" alt="2025 Kia K5 GT" />
 
     <div class="hero-overlay"></div>
     <div class="hero-top-fade"></div>
 
 
-    <div class="hero-content container-fluid d-flex align-items-center flex-grow-1 px-4 px-lg-5 pb-5 position-relative z-10" style="max-width: 600px; animation: heroFadeUp 0.85s 0.2s ease both;">
-      <div>
-        <h1 class="hero-headline display-3 fw-bold mb-3 lh-1">
-          Unlock the freedom to<br>experience travel your way.
+    <div class="hero-content container-fluid d-flex align-items-center flex-grow-1 px-4 px-lg-5 pb-5 position-relative z-10" style="width: 100%; max-width: 800px; animation: heroFadeUp 0.85s 0.2s ease both;">
+      <div class="text-center text-md-start w-100">
+        <h1 class="hero-headline fw-bold mb-3 lh-1">
+          Unlock the freedom to <span class="d-md-block">experience travel your way.</span>
         </h1>
-        <p class="hero-sub lead text-white-50 mb-4 fw-light">
+        <p class="hero-sub lead text-white-50 mb-4 fw-light mx-auto mx-md-0">
           We usually have standardized processes and insurance options. While peer-to-peer rentals offer unique vehicles
           and sometimes lower rates.
         </p>

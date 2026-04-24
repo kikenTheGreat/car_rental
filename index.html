@@ -15,8 +15,17 @@
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
         rel="stylesheet" />
     <style>
-        html {
+        html,
+        body {
             scroll-behavior: smooth;
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Prevent any element from pushing width */
+        .container, .container-fluid {
+            overflow-x: hidden;
         }
 
         /* Custom Scroll Progress Bar (Keep minimal CSS) */
@@ -153,10 +162,25 @@
         }
 
         .navbar-custom .brand-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
             overflow: hidden;
+        }
+
+        @media (min-width: 992px) {
+            .navbar-custom .brand-icon {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* Fix potential brand width issue */
+        .navbar-brand {
+            max-width: 70%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
     </style>
 </head>

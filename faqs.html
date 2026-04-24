@@ -117,8 +117,17 @@
     font-size: 0.9rem;
     color: #6b7280;
     line-height: 1.8;
-    padding: 4px 24px 24px 70px;
+    padding: 10px 20px 20px 60px;
     background: #f4f6ff;
+  }
+
+  @media (max-width: 575px) {
+    .faqs-accordion .accordion-body {
+      padding: 10px 20px 20px 20px;
+    }
+    .faqs-accordion .accordion-button {
+      padding: 16px 18px;
+    }
   }
 
   .faqs-accordion .accordion-body ul {
@@ -138,11 +147,18 @@
   .faqs-info-card {
     background: linear-gradient(135deg, #1a1d2e 0%, #2e3562 100%);
     border-radius: 24px;
-    padding: 36px 32px;
+    padding: clamp(24px, 5vw, 36px) clamp(20px, 4vw, 32px);
     color: #fff;
     height: 100%;
     position: sticky;
-    top: 24px;
+    top: 90px; /* Adjusted for navbar */
+  }
+
+  @media (max-width: 991px) {
+    .faqs-info-card {
+      position: static;
+      margin-top: 20px;
+    }
   }
 
   .faqs-info-card .info-card-icon {
