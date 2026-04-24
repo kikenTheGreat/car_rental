@@ -23,6 +23,114 @@
             position: relative;
         }
 
+        /* ── MODERN BACKGROUND THEME (Reference: Brandmode Style) ── */
+        body {
+            background-color: #03040a !important;
+            color: #e2e8f0 !important;
+            background-image: 
+                radial-gradient(circle at 50% -20%, rgba(34, 67, 232, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 100% 40%, rgba(91, 107, 171, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 0% 80%, rgba(34, 67, 232, 0.12) 0%, transparent 40%) !important;
+            background-attachment: fixed !important;
+            min-height: 100vh;
+        }
+
+        /* Subtle grain texture overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Global theme overrides to ensure the theme is cohesive without changing component structure */
+        section, 
+        .bg-white, 
+        .bg-light,
+        .personnel-section,
+        .contact-section,
+        [style*="background-color: #fff"], 
+        [style*="background-color: #ffffff"],
+        [style*="background: #ffffff"],
+        [style*="background: #fff"] {
+            background-color: transparent !important;
+            background: transparent !important;
+        }
+
+        /* Card and glassmorphism effect for components on the new background */
+        .card, 
+        .mvg-card, 
+        .history-card, 
+        .car-card, 
+        .testimonial-card, 
+        .personel-card,
+        .person-card,
+        .contact-card,
+        .contact-map-badge,
+        .quick-nav-link {
+            background: rgba(255, 255, 255, 0.03) !important;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: #ffffff !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        /* Typography adjustments for the dark theme */
+        .text-dark, 
+        .text-black, 
+        h1, h2, h3, h4, h5, 
+        .h1, .h2, .h3, .h4, .h5,
+        .person-name,
+        .contact-person-name,
+        .contact-address strong,
+        .personnel-section h2,
+        .contact-section h2,
+        .contact-card-title,
+        .personnel-eyebrow,
+        .contact-eyebrow {
+            color: #ffffff !important;
+        }
+
+        .text-secondary, 
+        .text-muted, 
+        p, 
+        .small,
+        .person-description,
+        .contact-address,
+        .contact-lead,
+        .personnel-lead {
+            color: #cbd5e1 !important;
+        }
+
+        .text-primary, .person-role {
+            color: #60a5fa !important;
+        }
+
+        /* Specific component fixes */
+        .person-photo-wrap {
+            background: rgba(255, 255, 255, 0.05) !important;
+        }
+        .person-contact-chip {
+            background: rgba(255, 255, 255, 0.1) !important;
+            color: #ffffff !important;
+        }
+        .person-contact-chip:hover {
+            background: #2243e8 !important;
+        }
+        .contact-person-avatar {
+            background: rgba(255, 255, 255, 0.1) !important;
+            color: #60a5fa !important;
+        }
+        .contact-email-link, .contact-person-number {
+            color: #60a5fa !important;
+        }
+        .contact-person, .contact-email-row {
+            border-color: rgba(255, 255, 255, 0.05) !important;
+        }
+
         /* Prevent any element from pushing width */
         .container, .container-fluid {
             overflow-x: hidden;
@@ -86,7 +194,7 @@
             position: fixed;
             inset: 0;
             z-index: 999999;
-            background: #0d0d1a;
+            background: #03040a;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -149,7 +257,7 @@
         }
 
         .navbar-custom.scrolled {
-            background: rgba(13, 13, 26, 0.85) !important;
+            background: rgba(3, 4, 10, 0.85) !important;
             backdrop-filter: blur(15px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
@@ -157,7 +265,7 @@
 
         .navbar-custom .nav-link:hover,
         .navbar-custom .nav-link.active {
-            color: #ff003c !important;
+            color: #60a5fa !important;
             font-weight: 600;
         }
 
