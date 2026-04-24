@@ -15,65 +15,138 @@
     rel="stylesheet" />
 
   <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    /* ── BASE & DARK THEME (Inherited from index.html) ── */
     body {
       font-family: 'DM Sans', sans-serif;
-      background: white;
-      color: #1a1d2e;
+      background-color: #03040a !important;
+      color: #e2e8f0 !important;
+      background-image:
+        radial-gradient(circle at 50% -20%, rgba(34, 67, 232, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 100% 40%, rgba(91, 107, 171, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 0% 80%, rgba(34, 67, 232, 0.12) 0%, transparent 40%) !important;
+      background-attachment: fixed !important;
+      min-height: 100vh;
       font-size: 14px;
+      overflow-x: hidden;
     }
 
-    /* ─── NAVBAR ─── */
+    /* Subtle grain texture overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.02;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── BRAND COLORS ── */
+    :root {
+      --brand: #60a5fa;
+      /* Adjusted for dark theme */
+      --brand-dark: #3b82f6;
+      --brand-light: rgba(96, 165, 250, 0.1);
+    }
+
+    .text-brand {
+      color: var(--brand) !important;
+    }
+
+    .bg-brand {
+      background: var(--brand) !important;
+    }
+
+    .border-brand {
+      border-color: var(--brand) !important;
+    }
+
+    /* ── GLASSMORPHISM & THEME OVERRIDES ── */
+    .detail-nav,
+    .gallery-grid,
+    .booking-card,
+    .similar-card,
+    .host-avatar,
+    .reviewer-avatar,
+    .spec-chip,
+    .car-class-tag,
+    .include-icon,
+    .card-info-icon,
+    .share-btn,
+    .photo-modal,
+    .trip-block,
+    .savings-box {
+      background: rgba(255, 255, 255, 0.03) !important;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      color: #ffffff !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    .bg-white,
+    .bg-light {
+      background: transparent !important;
+    }
+
+    /* Typography & Visibility Overrides */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    .car-title,
+    .fw-bold,
+    .text-dark,
+    .text-black {
+      color: #ffffff !important;
+    }
+
+    .text-secondary,
+    .text-muted,
+    p,
+    .small,
+    label {
+      color: #cbd5e1 !important;
+    }
+
+    /* Global Icon Visibility */
+    i,
+    .bi {
+      vertical-align: middle;
+      filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.5));
+    }
+
+    .text-warning,
+    .bi-star-fill {
+      color: #fbbf24 !important;
+      /* Brighter Amber/Yellow */
+    }
+
+    /* ── NAVBAR ── */
     .detail-nav {
-      background: #fff;
-      border-bottom: 1px solid #e5e7eb;
-      padding: 13px 20px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 200;
+      background: rgba(3, 4, 10, 0.8) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
     }
 
     .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #5b6bab;
+      color: var(--brand);
       font-weight: 600;
-      font-size: 0.88rem;
-      text-decoration: none;
+      font-size: .88rem;
       transition: color .2s;
     }
 
     .back-btn:hover {
-      color: #3d4f8a;
+      color: var(--brand-dark);
     }
 
     .nav-brand {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 700;
       font-size: 1.25rem;
-      color: #1a1d2e;
-      text-decoration: none;
-      margin-left: auto;
+      color: #ffffff !important;
     }
 
-    /* ─── GALLERY ─── */
-    .page-wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 20px 16px 60px;
-    }
-
+    /* ── GALLERY GRID (CSS Grid – no Bootstrap equivalent) ── */
     .gallery-grid {
       display: grid;
       grid-template-columns: 2fr 1fr;
@@ -81,17 +154,6 @@
       gap: 8px;
       border-radius: 16px;
       overflow: hidden;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 575px) {
-      .gallery-grid {
-        grid-template-columns: 1fr;
-        grid-template-rows: 250px 150px 150px;
-      }
-      .gal-main {
-        grid-row: 1 / 2;
-      }
     }
 
     .gal-main {
@@ -126,6 +188,47 @@
       pointer-events: none;
     }
 
+    @media (max-width: 575px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px 130px;
+      }
+
+      .gal-main {
+        grid-column: 1 / 3;
+        grid-row: 1 / 2;
+      }
+    }
+
+    /* ── WISHLIST & VIEW PHOTOS BTNS (absolute-positioned, no Bootstrap equivalent) ── */
+    .wishlist-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+      color: #aaa;
+      font-size: .95rem;
+      transition: color .2s, transform .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wishlist-btn.active {
+      color: #e03e3e;
+    }
+
+    .wishlist-btn:hover {
+      transform: scale(1.12);
+    }
+
     .view-photos-btn {
       position: absolute;
       bottom: 12px;
@@ -149,35 +252,7 @@
       background: #f0f2f8;
     }
 
-    .wishlist-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: #fff;
-      border: none;
-      border-radius: 50%;
-      width: 34px;
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 2;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
-      color: #aaa;
-      font-size: .95rem;
-      transition: color .2s, transform .15s;
-    }
-
-    .wishlist-btn.active {
-      color: #e03e3e;
-    }
-
-    .wishlist-btn:hover {
-      transform: scale(1.12);
-    }
-
-    /* ─── PHOTO MODAL (SHOWCASE - DODGE Layout) ─── */
+    /* ── PHOTO MODAL (full-screen, fixed – no Bootstrap equivalent) ── */
     .photo-modal {
       display: none;
       position: fixed;
@@ -187,9 +262,7 @@
       color: #fff;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
       overflow: hidden;
-      font-family: 'DM Sans', sans-serif;
     }
 
     .photo-modal.active {
@@ -202,23 +275,21 @@
       left: 0;
       right: 0;
       padding: 30px;
-      display: flex;
-      align-items: center;
       z-index: 10000;
     }
 
     .close-modal {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, .4);
       background: transparent;
       color: #fff;
       font-size: 1.2rem;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
       transition: all .2s;
     }
@@ -226,22 +297,15 @@
     .close-modal:hover {
       border-color: #ff003c;
       color: #ff003c;
-      background: rgba(255, 0, 60, 0.1);
-    }
-
-    .showcase-header {
-      margin-top: 50px;
-      text-align: center;
-      z-index: 2;
+      background: rgba(255, 0, 60, .1);
     }
 
     .showcase-title {
       font-family: 'DM Sans', sans-serif;
       font-size: clamp(1.8rem, 8vw, 3.5rem);
       font-weight: 300;
-      margin: 0;
-      line-height: 1.1;
       letter-spacing: 2px;
+      line-height: 1.1;
     }
 
     .showcase-title span {
@@ -250,32 +314,14 @@
     }
 
     .showcase-year {
-      font-family: 'DM Sans', sans-serif;
       font-size: clamp(1.2rem, 5vw, 2.2rem);
       font-weight: 500;
-      margin-top: 5px;
-      margin-bottom: 0;
     }
 
-    .showcase-desc-box {
-      position: absolute;
-      right: 6%;
-      top: 32%;
-      width: 320px;
-      font-size: 0.85rem;
-      line-height: 1.6;
-      color: #ddd;
-      z-index: 10;
-      text-align: left;
-    }
-
-    /* V-shape background glow */
+    /* Glow lines (purely decorative SVG-like effects) */
     .glow-bg {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
@@ -321,7 +367,7 @@
       transform: rotate(-45deg);
     }
 
-    /* Main Swiper */
+    /* Swiper inside modal */
     .swiper-container-wrapper {
       position: relative;
       width: 100%;
@@ -346,27 +392,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: none;
-      border: none;
-    }
-
-    .swiper-slide-active {
-      border: none;
-      box-shadow: none;
     }
 
     .swiper-slide img {
       width: 100%;
       max-height: 400px;
       object-fit: contain;
-      filter: drop-shadow(0 30px 20px rgba(0, 0, 0, 0.8));
+      filter: drop-shadow(0 30px 20px rgba(0, 0, 0, .8));
     }
 
     .swiper-button-next,
     .swiper-button-prev {
       color: #fff;
-      opacity: 0.7;
-      transition: opacity 0.3s ease, color 0.3s ease;
+      opacity: .7;
+      transition: opacity .3s, color .3s;
     }
 
     .swiper-button-next:hover,
@@ -375,7 +414,7 @@
       color: #ff003c;
     }
 
-    /* Podium */
+    /* Podium (complex 3D-like ellipse effect) */
     .podium-wrap {
       position: absolute;
       bottom: -6%;
@@ -392,23 +431,22 @@
       left: 50%;
       transform: translateX(-50%);
       border-radius: 50%;
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.9), inset 0 -5px 15px rgba(255, 255, 255, 0.05);
     }
 
     .podium-tier-1 {
-      bottom: 0px;
+      bottom: 0;
       width: 100%;
       height: 180px;
-      background: linear-gradient(180deg, #111 0%, #000 100%);
+      background: linear-gradient(180deg, #111, #000);
       border-top: 3px solid #ff003c;
-      box-shadow: 0 0 30px rgba(255, 0, 60, 0.5), inset 0 0 20px rgba(255, 0, 60, 0.2);
+      box-shadow: 0 0 30px rgba(255, 0, 60, .5), inset 0 0 20px rgba(255, 0, 60, .2);
     }
 
     .podium-tier-2 {
       bottom: 30px;
       width: 85%;
       height: 150px;
-      background: linear-gradient(180deg, #1a1a1a 0%, #050505 100%);
+      background: linear-gradient(180deg, #1a1a1a, #050505);
       border-top: 2px solid #ff003c;
     }
 
@@ -416,7 +454,7 @@
       bottom: 60px;
       width: 70%;
       height: 120px;
-      background: linear-gradient(180deg, #222 0%, #0a0a0a 100%);
+      background: linear-gradient(180deg, #222, #0a0a0a);
     }
 
     .podium-stats-overlay {
@@ -427,7 +465,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 20px 60px;
-      text-align: left;
       color: #fff;
       z-index: 5;
       width: max-content;
@@ -441,306 +478,105 @@
     }
 
     .podium-stats-overlay .stat-val {
-      font-size: 0.75rem;
+      font-size: .75rem;
       color: #aaa;
       font-style: italic;
     }
 
-    @media (max-width: 1024px) {
-      .showcase-desc-box {
-        display: none;
-      }
-
-      .podium-stats-overlay {
-        gap: 10px 40px;
-        bottom: 20px;
-      }
-    }
-
     @media (max-width: 768px) {
-      .swiper-slide {
-        width: 100%;
-        max-width: 350px;
-        padding: 0 10px;
-      }
-
-      .podium-wrap {
-        width: 800px;
-        bottom: 0;
-      }
-
-      .showcase-title {
-        font-size: 2.2rem;
-      }
-
-      .showcase-year {
-        font-size: 1.5rem;
-      }
-
       .podium-stats-overlay {
         gap: 10px 20px;
         bottom: 15px;
       }
 
       .podium-stats-overlay .stat-title {
-        font-size: 0.9rem;
+        font-size: .9rem;
       }
     }
 
-    /* ─── LAYOUT ─── */
-    .content-cols {
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 28px;
-      align-items: start;
-    }
-
-    @media (max-width: 991px) {
-      .content-cols {
-        grid-template-columns: 1fr;
-      }
-      .right-panel {
-        order: 2;
-      }
-      .left-panel {
-        order: 1;
-      }
-    }
-
-    /* ─── LEFT PANEL ─── */
-    .left-panel {
-      min-width: 0;
-    }
-
-    /* Car title */
+    /* ── CAR TITLE ── */
     .car-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: 2.1rem;
       font-weight: 700;
       line-height: 1.15;
-      margin-bottom: 6px;
     }
 
-    .car-meta {
-      font-size: .82rem;
-      color: #6b7280;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 14px;
+    @media (max-width: 600px) {
+      .car-title {
+        font-size: 1.6rem;
+      }
     }
 
-    .car-meta .dot {
-      color: #d1d5db;
-    }
-
-    .star-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      color: #1a1d2e;
-      font-weight: 600;
-    }
-
-    .star-row i {
-      color: #f59e0b;
-      font-size: .85rem;
-    }
-
+    /* ── HOST STAR BADGE (tiny inline pill) ── */
     .host-star-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
       background: rgba(91, 107, 171, .1);
-      color: #5b6bab;
+      color: var(--brand);
       font-size: .72rem;
       font-weight: 700;
       padding: 2px 9px;
       border-radius: 20px;
     }
 
-    /* Specs pills row */
-    .specs-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
+    /* ── SPEC CHIPS ── */
     .spec-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #fff;
       border: 1.5px solid #e5e7eb;
       border-radius: 30px;
       padding: 6px 14px;
       font-size: .8rem;
       font-weight: 500;
-      color: #374151;
     }
 
-    .spec-chip i {
-      color: #5b6bab;
-      font-size: .95rem;
-    }
-
-    /* Hosted by */
-    .hosted-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 4px;
-      font-size: .85rem;
-    }
-
-    .hosted-row .avatar {
+    /* ── AVATAR ── */
+    .host-avatar {
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #5b6bab, #3d4f8a);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 1rem;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
       flex-shrink: 0;
     }
 
+    /* ── CAR CLASS TAG ── */
     .car-class-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
       border: 1.5px solid #e5e7eb;
       border-radius: 8px;
       padding: 5px 12px;
       font-size: .78rem;
       font-weight: 600;
-      color: #374151;
-      margin-top: 8px;
-      margin-bottom: 2px;
     }
 
-    /* Divider */
+    /* ── SECTION DIVIDER (slightly darker than Bootstrap default) ── */
     .sec-divider {
       border: none;
       border-top: 1.5px solid #9ca3af;
-      /* Darker border */
       margin: 22px 0;
     }
 
-    /* Section headings */
-    .sec-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: #1a1d2e;
-    }
-
-    .sec-subtitle {
-      font-size: .78rem;
-      font-weight: 700;
-      color: #6b7280;
-      text-transform: uppercase;
-      letter-spacing: .4px;
-      margin-bottom: 10px;
-    }
-
-    /* Vehicle features two-column */
-    .features-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-    }
-
-    .feature-col {
-      padding-right: 16px;
-    }
-
-    .feat-item {
-      font-size: .83rem;
-      color: #374151;
-      padding: 5px 0;
-    }
-
-    .see-all-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: .82rem;
-      font-weight: 600;
-      color: #1a1d2e;
-      text-decoration: underline;
-      cursor: pointer;
-      margin-top: 6px;
-      background: none;
-      border: none;
-      padding: 0;
-    }
-
-    /* Included in price */
-    .include-group {
-      margin-bottom: 16px;
-    }
-
-    .include-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
+    /* ── INCLUDE ICON ── */
     .include-icon {
       width: 36px;
       height: 36px;
       border-radius: 50%;
       background: #f3f4f6;
+      font-size: 1.05rem;
+      color: var(--brand);
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
-      color: #5b6bab;
-      flex-shrink: 0;
     }
 
-    .include-text strong {
-      font-size: .85rem;
-      font-weight: 700;
-      color: #1a1d2e;
-      display: block;
-    }
-
-    .include-text span {
-      font-size: .78rem;
-      color: #6b7280;
-    }
-
-    /* Extras */
-    .extras-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid #f3f4f6;
-      font-size: .83rem;
-    }
-
-    .extras-item:last-child {
-      border-bottom: none;
-    }
-
+    /* ── EXTRAS ── */
     .extras-price {
       font-weight: 700;
-      color: #5b6bab;
+      color: var(--brand);
       white-space: nowrap;
-      margin-left: 12px;
     }
 
     .extras-add {
       font-size: .75rem;
       font-weight: 700;
-      color: #5b6bab;
+      color: var(--brand);
       cursor: pointer;
       background: none;
       border: none;
@@ -748,45 +584,9 @@
       text-decoration: underline;
     }
 
-    /* Ratings */
-    .rating-big {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .rating-number {
-      font-size: 2.5rem;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .rating-stars i {
-      color: #f59e0b;
-      font-size: 1rem;
-    }
-
-    .rating-count {
-      font-size: .8rem;
-      color: #6b7280;
-    }
-
-    .rating-bars {
-      margin-bottom: 16px;
-    }
-
-    .rating-bar-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-size: .78rem;
-    }
-
+    /* ── RATING BARS ── */
     .rating-bar-label {
       width: 110px;
-      color: #374151;
       flex-shrink: 0;
     }
 
@@ -800,93 +600,38 @@
 
     .rating-bar-fill {
       height: 100%;
-      background: #5b6bab;
+      background: var(--brand);
       border-radius: 3px;
     }
 
     .rating-bar-val {
       width: 26px;
       text-align: right;
-      color: #374151;
       flex-shrink: 0;
     }
 
-    /* Review card */
-    .review-card {
-      margin-bottom: 18px;
-    }
-
-    .review-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
+    /* ── REVIEWER AVATAR ── */
     .reviewer-avatar {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      object-fit: cover;
-      background: #e5e7eb;
+      background: #dde3f8;
+      color: var(--brand);
+      font-weight: 700;
+      font-size: .85rem;
+      flex-shrink: 0;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: .9rem;
-      color: #5b6bab;
-      flex-shrink: 0;
-      overflow: hidden;
     }
 
-    .reviewer-name {
-      font-size: .85rem;
-      font-weight: 700;
-    }
-
-    .reviewer-date {
-      font-size: .73rem;
-      color: #9ca3af;
-    }
-
-    .review-stars i {
-      color: #f59e0b;
-      font-size: .75rem;
-    }
-
-    .review-text {
-      font-size: .82rem;
-      color: #4b5563;
-      line-height: 1.6;
-    }
-
-    /* Rules of the road */
-    .rule-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid #f3f4f6;
-      font-size: .83rem;
-      color: #374151;
-    }
-
-    .rule-item:last-child {
-      border-bottom: none;
-    }
-
-    .rule-item i {
-      font-size: 1rem;
-      color: #6b7280;
-      flex-shrink: 0;
-    }
-
-    /* Map */
+    /* ── MAP ── */
     .map-wrap {
       border-radius: 14px;
       overflow: hidden;
       height: 250px;
       background: #e5e7eb;
-      position: relative;
     }
 
     .map-wrap iframe {
@@ -896,12 +641,7 @@
       display: block;
     }
 
-    /* Full-width section (below two-col grid) */
-    .full-width-section {
-      padding: 0 0 16px;
-    }
-
-    /* Similar cars */
+    /* ── SIMILAR CARS SCROLL ── */
     .similar-scroll {
       display: flex;
       gap: 14px;
@@ -922,10 +662,7 @@
     .similar-card {
       flex: 0 0 220px;
       scroll-snap-align: start;
-      background: #fff;
-      border-radius: 12px;
       border: 1.5px solid #e5e7eb;
-      overflow: hidden;
       transition: box-shadow .2s;
     }
 
@@ -940,138 +677,46 @@
       display: block;
     }
 
-    .similar-info {
-      padding: 10px 12px 12px;
-    }
-
-    .similar-name {
-      font-size: .82rem;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .similar-meta {
-      font-size: .72rem;
-      color: #6b7280;
-      margin-bottom: 4px;
-    }
-
-    .similar-price {
-      font-size: .82rem;
-      font-weight: 700;
-      color: #5b6bab;
-    }
-
-    /* Browse more banner */
-    .browse-banner {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      background: #fff;
-      border: 1.5px solid #e5e7eb;
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-top: 24px;
-    }
-
-    .browse-banner img {
-      width: 80px;
-      height: 54px;
-      object-fit: cover;
-      border-radius: 8px;
-      flex-shrink: 0;
-    }
-
-    .browse-banner-text {
-      flex: 1;
-    }
-
-    .browse-banner-text strong {
-      font-size: .9rem;
-      font-weight: 700;
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .browse-banner-text span {
-      font-size: .78rem;
-      color: #6b7280;
-    }
-
-    .browse-link {
-      font-size: .8rem;
-      font-weight: 700;
-      color: #5b6bab;
-      text-decoration: underline;
-      white-space: nowrap;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    /* ─── RIGHT BOOKING CARD ─── */
+    /* ── BOOKING CARD ── */
     .booking-card {
-      background: #fff;
       border: 1.5px solid #e5e7eb;
       border-radius: 16px;
-      padding: 22px 20px;
       position: sticky;
       top: 74px;
       box-shadow: 0 4px 24px rgba(91, 107, 171, .09);
     }
 
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 3px;
-    }
-
-    .price-strike {
-      font-size: .9rem;
-      color: #9ca3af;
-      text-decoration: line-through;
-    }
-
     .price-total {
       font-size: 1.4rem;
       font-weight: 700;
-      color: #1a1d2e;
+      color: #ffffff !important;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
-    .price-note {
-      font-size: .72rem;
-      color: #9ca3af;
-      margin-bottom: 14px;
+    .trip-block input,
+    .trip-block select {
+      background: transparent !important;
+      color: #ffffff !important;
+      border: none !important;
+      outline: none !important;
+      width: 100%;
     }
 
-    .trip-section-label {
-      font-size: .75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      color: #1a1d2e;
-      margin-bottom: 10px;
+    .trip-block option {
+      background: #1a1d2e;
+      color: #ffffff;
     }
 
     .trip-block {
       border: 1.5px solid #e5e7eb;
       border-radius: 10px;
       overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .trip-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
     }
 
     .trip-field {
-      padding: 10px 12px;
       border-right: 1px solid #e5e7eb;
+      padding: 10px 12px;
     }
 
     .trip-field:last-child {
@@ -1079,12 +724,11 @@
     }
 
     .trip-field label {
-      display: block;
       font-size: .68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .4px;
-      color: #6b7280;
+      display: block;
       margin-bottom: 3px;
     }
 
@@ -1096,7 +740,7 @@
       font-family: 'DM Sans', sans-serif;
       font-size: .82rem;
       font-weight: 600;
-      color: #1a1d2e;
+      color: #ffffff !important;
       background: transparent;
       cursor: pointer;
     }
@@ -1107,12 +751,11 @@
     }
 
     .trip-location label {
-      display: block;
       font-size: .68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .4px;
-      color: #6b7280;
+      display: block;
       margin-bottom: 3px;
     }
 
@@ -1122,56 +765,31 @@
       outline: none;
       font-family: 'DM Sans', sans-serif;
       font-size: .82rem;
-      color: #1a1d2e;
+      color: #ffffff !important;
       background: transparent;
     }
 
-    /* Trip savings */
     .savings-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #f0f4ff;
+      background: var(--brand-light);
       border-radius: 10px;
       padding: 10px 14px;
-      margin-bottom: 12px;
     }
 
     .savings-badge {
-      background: #5b6bab;
+      background: var(--brand);
       color: #fff;
       font-size: .7rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 4px;
-      flex-shrink: 0;
     }
 
-    .savings-text {
-      font-size: .78rem;
-      color: #374151;
-    }
-
-    .savings-text strong {
-      color: #5b6bab;
-    }
-
-    /* Continue button */
     .btn-continue {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      background: linear-gradient(135deg, #5b6bab 0%, #3d4f8a 100%);
-      color: #fff;
-      border: none;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
       border-radius: 10px;
-      font-family: 'DM Sans', sans-serif;
       font-weight: 700;
       font-size: .92rem;
-      cursor: pointer;
-      text-align: center;
       transition: opacity .2s, transform .15s, box-shadow .2s;
-      margin-bottom: 16px;
     }
 
     .btn-continue:hover {
@@ -1180,64 +798,23 @@
       box-shadow: 0 5px 18px rgba(91, 107, 171, .35);
     }
 
-    /* Info rows in card */
-    .card-info-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid #f3f4f6;
-    }
-
-    .card-info-row:last-child {
-      border-bottom: none;
-    }
-
     .card-info-icon {
       width: 30px;
       height: 30px;
       border-radius: 8px;
       background: #f3f4f6;
+      font-size: .9rem;
+      color: var(--brand);
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: .9rem;
-      color: #5b6bab;
-      flex-shrink: 0;
-    }
-
-    .card-info-title {
-      font-size: .8rem;
-      font-weight: 700;
-      color: #1a1d2e;
-      margin-bottom: 2px;
-    }
-
-    .card-info-sub {
-      font-size: .73rem;
-      color: #6b7280;
-      line-height: 1.45;
     }
 
     .dist-big {
       font-size: 1.4rem;
       font-weight: 700;
-      color: #1a1d2e;
       line-height: 1;
-    }
-
-    .dist-unit {
-      font-size: .75rem;
-      color: #6b7280;
-    }
-
-    /* Social share row */
-    .share-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-top: 12px;
-      flex-wrap: wrap;
     }
 
     .share-btn {
@@ -1246,76 +823,27 @@
       border-radius: 50%;
       border: 1.5px solid #e5e7eb;
       background: #fff;
+      font-size: .88rem;
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: .88rem;
-      cursor: pointer;
-      color: #374151;
-      transition: border-color .2s, color .2s;
     }
 
     .share-btn:hover {
-      border-color: #5b6bab;
-      color: #5b6bab;
+      border-color: var(--brand);
+      color: var(--brand);
     }
 
-    .report-link {
-      font-size: .75rem;
-      color: #6b7280;
-      text-decoration: underline;
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-
-    .contact-link {
-      font-size: .75rem;
-      color: #6b7280;
-      text-decoration: underline;
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-
-    /* ─── RESPONSIVE ─── */
+    /* ── BOOKING CARD RESPONSIVE ── */
     @media (max-width: 900px) {
-      .content-cols {
-        grid-template-columns: 1fr;
-      }
-
       .booking-card {
         position: static;
       }
     }
 
-    @media (max-width: 600px) {
-      .gallery-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 200px 120px;
-      }
-
-      .gal-main {
-        grid-column: 1 / 3;
-        grid-row: 1 / 2;
-      }
-
-      .features-cols {
-        grid-template-columns: 1fr;
-      }
-
-      .car-title {
-        font-size: 1.6rem;
-      }
-
-      .browse-banner {
-        flex-direction: column;
-        align-items: flex-start;
-        text-align: left;
-      }
-    }
-
-    /* ─── ANIMATIONS ─── */
+    /* ── ANIMATIONS ── */
     @keyframes fadeUp {
       from {
         opacity: 0;
@@ -1349,14 +877,16 @@
 <body>
 
   <!-- NAVBAR -->
-  <nav class="detail-nav">
-    <a href="index.html" class="back-btn">
-      <i class="bi bi-arrow-left"></i> Back
-    </a>
-    <a href="index.html" class="nav-brand">RentCar</a>
+  <nav class="detail-nav navbar sticky-top py-0" style="z-index:200;">
+    <div class="container-fluid px-3" style="height:52px;">
+      <a href="index.html" class="back-btn text-decoration-none d-flex align-items-center gap-2">
+        <i class="bi bi-arrow-left"></i> Back
+      </a>
+      <a href="index.html" class="nav-brand text-decoration-none ms-auto text-white">RentCar</a>
+    </div>
   </nav>
 
-  <div class="page-wrap">
+  <div class="container-xl px-3 px-md-4 py-4 pb-5">
 
     <!-- PHOTO MODAL (SHOWCASE) -->
     <div id="photo-modal" class="photo-modal">
@@ -1367,56 +897,39 @@
         <div class="glow-line center-right"></div>
       </div>
       <div class="modal-header">
-        <button class="close-modal" id="close-modal">
-          <i class="bi bi-chevron-left"></i>
-        </button>
+        <button class="close-modal" id="close-modal"><i class="bi bi-chevron-left"></i></button>
       </div>
-
-      <div class="showcase-header">
-        <h2 class="showcase-title" id="showcase-title-text">Title</h2>
-        <h3 class="showcase-year" id="showcase-year-text">Year</h3>
+      <div class="text-center mt-5 pt-2 position-relative" style="z-index:2;">
+        <h2 class="showcase-title m-0" id="showcase-title-text">Title</h2>
+        <h3 class="showcase-year mt-1 mb-0" id="showcase-year-text">Year</h3>
       </div>
-
-
-
       <div class="swiper-container-wrapper">
         <div class="swiper mySwiper">
-          <div class="swiper-wrapper" id="swiper-wrapper">
-            <!-- slides go here -->
-          </div>
+          <div class="swiper-wrapper" id="swiper-wrapper"></div>
           <div class="swiper-button-next"></div>
           <div class="swiper-button-prev"></div>
         </div>
-
-        <!-- Glowing Podium underneath the swiper -->
         <div class="podium-wrap">
           <div class="podium-tier podium-tier-1"></div>
           <div class="podium-tier podium-tier-2"></div>
           <div class="podium-tier podium-tier-3"></div>
-
-
-
-          <div class="podium-stats-overlay" id="podium-stats">
-            <!-- filled by JS -->
-          </div>
+          <div class="podium-stats-overlay" id="podium-stats"></div>
         </div>
       </div>
     </div>
 
     <!-- GALLERY -->
-    <div class="gallery-grid fu">
-      <div class="gal-main" onclick="openModal(0)" style="cursor: pointer;">
+    <div class="gallery-grid fu mb-4">
+      <div class="gal-main" onclick="openModal(0)" style="cursor:pointer;">
         <img id="img-main" src="" alt="Car main photo" />
       </div>
       <div class="gal-thumb" onclick="if(!event.target.closest('.wishlist-btn')){openModal(1);}"
-        style="cursor: pointer;">
-        <button class="wishlist-btn" id="wishlist-btn" title="Save">
-          <i class="bi bi-heart"></i>
-        </button>
+        style="cursor:pointer;">
+        <button class="wishlist-btn" id="wishlist-btn" title="Save"><i class="bi bi-heart"></i></button>
         <img id="img-thumb1" src="" alt="Car side view" />
       </div>
       <div class="gal-thumb overlay" onclick="if(!event.target.closest('.view-photos-btn')){openModal(2);}"
-        style="cursor: pointer;">
+        style="cursor:pointer;">
         <img id="img-thumb2" src="" alt="Car rear view" />
         <button class="view-photos-btn" onclick="openModal(0)">
           <i class="bi bi-images"></i> View all photos
@@ -1425,142 +938,147 @@
     </div>
 
     <!-- TWO-COLUMN BODY -->
-    <div class="content-cols">
+    <div class="row g-4 align-items-start">
 
       <!-- ════ LEFT PANEL ════ -->
-      <div class="left-panel fu fu1">
+      <div class="col-12 col-lg-8 fu fu1">
 
         <!-- Title -->
-        <h1 class="car-title" id="car-title">Loading…</h1>
-        <div class="car-meta">
+        <h1 class="car-title mb-1" id="car-title">Loading…</h1>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3 text-secondary" style="font-size:.82rem;">
           <span id="car-year-cat"></span>
-          <span class="dot">·</span>
-          <span class="star-row"><i class="bi bi-star-fill"></i>&nbsp;<span id="car-rating">5.0</span></span>
+          <span class="text-secondary opacity-50">·</span>
+          <span class="fw-semibold text-dark d-inline-flex align-items-center gap-1">
+            <i class="bi bi-star-fill text-warning" style="font-size:.85rem;"></i>&nbsp;<span id="car-rating">5.0</span>
+          </span>
           <span id="car-trips">(7 trips)</span>
-          <span class="dot">·</span>
-          <span class="host-star-badge"><i class="bi bi-person-check-fill"></i>&nbsp;All-Star Host</span>
+          <span class="text-secondary opacity-50">·</span>
+          <span class="host-star-badge d-inline-flex align-items-center gap-1">
+            <i class="bi bi-person-check-fill"></i>&nbsp;All-Star Host
+          </span>
         </div>
 
         <!-- Spec chips -->
-        <div class="specs-pills" id="specs-pills"></div>
+        <div class="d-flex flex-wrap gap-2 mb-3" id="specs-pills"></div>
 
         <!-- Hosted by -->
-        <div class="hosted-row">
-          <img src="/assets/logo.webp" alt="RentCar Team" class="avatar"
-            style="object-fit: cover; background: transparent;">
+        <div class="d-flex align-items-center gap-2 mb-1" style="font-size:.85rem;">
+          <img src="/assets/logo.webp" alt="RentCar Team" class="host-avatar"
+            style="object-fit:cover;background:transparent;">
           <div>
-            <div style="font-size:.82rem;font-weight:600;">Hosted by</div>
-            <div style="font-size:.82rem;color:#6b7280;">RentCar Team &nbsp;·&nbsp; All-Star Host</div>
+            <div class="fw-semibold" style="font-size:.82rem;">Hosted by</div>
+            <div class="text-secondary" style="font-size:.82rem;">RentCar Team &nbsp;·&nbsp; All-Star Host</div>
           </div>
         </div>
-        <div style="margin-top:6px;">
-          <span class="car-class-tag" id="car-class-tag">
+        <div class="mt-2 mb-1">
+          <span class="car-class-tag d-inline-flex align-items-center gap-1 text-dark">
             <i class="bi bi-tag"></i> <span id="car-class-label">Deluxe class</span>
           </span>
         </div>
 
         <hr class="sec-divider" />
 
-        <!-- ── VEHICLE FEATURES ── -->
-        <div class="sec-title">Vehicle features</div>
-        <div class="features-cols">
-          <div class="feature-col">
-            <div class="sec-subtitle">Safety</div>
-            <div class="feat-item">Adaptive cruise control</div>
-            <div class="feat-item">All-wheel drive</div>
-            <div class="feat-item">Backup camera</div>
-            <div class="feat-item">Blind spot warning</div>
+        <!-- VEHICLE FEATURES -->
+        <div class="fw-bold mb-3" style="font-size:1.05rem;">Vehicle features</div>
+        <div class="row g-0">
+          <div class="col-6 pe-3">
+            <div class="text-uppercase fw-bold text-secondary mb-2" style="font-size:.78rem;letter-spacing:.4px;">Safety
+            </div>
+            <div class="text-dark py-1" style="font-size:.83rem;">Adaptive cruise control</div>
+            <div class="text-dark py-1" style="font-size:.83rem;">All-wheel drive</div>
+            <div class="text-dark py-1" style="font-size:.83rem;">Backup camera</div>
+            <div class="text-dark py-1" style="font-size:.83rem;">Blind spot warning</div>
           </div>
-          <div class="feature-col">
-            <div class="sec-subtitle">Device connectivity</div>
-            <div class="feat-item">Android Auto</div>
-            <div class="feat-item">Apple CarPlay</div>
-            <div class="feat-item">Bluetooth</div>
-            <div class="feat-item">USB charger</div>
+          <div class="col-6">
+            <div class="text-uppercase fw-bold text-secondary mb-2" style="font-size:.78rem;letter-spacing:.4px;">Device
+              connectivity</div>
+            <div class="text-dark py-1" style="font-size:.83rem;">Android Auto</div>
+            <div class="text-dark py-1" style="font-size:.83rem;">Apple CarPlay</div>
+            <div class="text-dark py-1" style="font-size:.83rem;">Bluetooth</div>
+            <div class="text-dark py-1" style="font-size:.83rem;">USB charger</div>
           </div>
         </div>
-        <button class="see-all-link" onclick="alert('Full features list coming soon!')">
-          <i class="bi bi-chevron-down"></i> See all features
+        <button
+          class="d-inline-flex align-items-center gap-1 mt-2 bg-transparent border-0 p-0 fw-semibold text-decoration-underline"
+          style="font-size:.82rem;" onclick="alert('Full features list coming soon!')">
+
         </button>
 
         <hr class="sec-divider" />
 
-        <!-- ── INCLUDED IN THE PRICE ── -->
-        <div class="sec-title">Included in the price</div>
+        <!-- INCLUDED IN THE PRICE -->
+        <div class="fw-bold mb-3" style="font-size:1.05rem;">Included in the price</div>
+        <div class="text-uppercase fw-bold text-secondary mb-2 mt-1" style="font-size:.78rem;letter-spacing:.4px;">
+          Convenience</div>
 
-        <div class="sec-subtitle" style="margin-top:2px;">Convenience</div>
-        <div class="include-group">
-          <div class="include-item">
-            <div class="include-icon"><i class="bi bi-speedometer"></i></div>
-            <div class="include-text">
-              <strong>Skip the mileage counter</strong>
-              <span>Use the app for pickup and return here options</span>
-            </div>
+        <div class="d-flex align-items-start gap-3 mb-3">
+          <div class="include-icon"><i class="bi bi-speedometer"></i></div>
+          <div>
+            <strong class="d-block" style="font-size:.85rem;">Skip the mileage counter</strong>
+            <span class="text-secondary" style="font-size:.78rem;">Use the app for pickup and return here options</span>
           </div>
-          <div class="include-item">
-            <div class="include-icon"><i class="bi bi-person-plus-fill"></i></div>
-            <div class="include-text">
-              <strong>Add additional drivers for free</strong>
-              <span>All additional drivers must be approved by the host</span>
-            </div>
+        </div>
+        <div class="d-flex align-items-start gap-3 mb-3">
+          <div class="include-icon"><i class="bi bi-person-plus-fill"></i></div>
+          <div>
+            <strong class="d-block" style="font-size:.85rem;">Add additional drivers for free</strong>
+            <span class="text-secondary" style="font-size:.78rem;">All additional drivers must be approved by the
+              host</span>
           </div>
-          <div class="include-item">
-            <div class="include-icon"><i class="bi bi-clock-history"></i></div>
-            <div class="include-text">
-              <strong>30-minute return grace period</strong>
-              <span>No need to stress about your trip timeline as long as your return is less than 30 minutes
-                late</span>
-            </div>
+        </div>
+        <div class="d-flex align-items-start gap-3 mb-3">
+          <div class="include-icon"><i class="bi bi-clock-history"></i></div>
+          <div>
+            <strong class="d-block" style="font-size:.85rem;">30-minute return grace period</strong>
+            <span class="text-secondary" style="font-size:.78rem;">No need to stress about your trip timeline as long as
+              your return is less than 30 minutes late</span>
           </div>
         </div>
 
-        <div class="sec-subtitle">Peace of mind</div>
-        <div class="include-group">
-          <div class="include-item">
-            <div class="include-icon"><i class="bi bi-droplet-half"></i></div>
-            <div class="include-text">
-              <strong>No car wash necessary, but keep the vehicle tidy</strong>
-            </div>
-          </div>
-          <div class="include-item">
-            <div class="include-icon"><i class="bi bi-shield-check"></i></div>
-            <div class="include-text">
-              <strong>Free access to 24/7 roadside assistance</strong>
-            </div>
-          </div>
+        <div class="text-uppercase fw-bold text-secondary mb-2" style="font-size:.78rem;letter-spacing:.4px;">Peace of
+          mind</div>
+        <div class="d-flex align-items-start gap-3 mb-3">
+          <div class="include-icon"><i class="bi bi-droplet-half"></i></div>
+          <div><strong class="d-block" style="font-size:.85rem;">No car wash necessary, but keep the vehicle
+              tidy</strong></div>
+        </div>
+        <div class="d-flex align-items-start gap-3 mb-3">
+          <div class="include-icon"><i class="bi bi-shield-check"></i></div>
+          <div><strong class="d-block" style="font-size:.85rem;">Free access to 24/7 roadside assistance</strong></div>
         </div>
 
         <hr class="sec-divider" />
 
-        <!-- ── EXTRAS ── -->
-        <div class="sec-title">Extras</div>
-        <p style="font-size:.8rem;color:#6b7280;margin-bottom:12px;">Add optional Extras as you go at checkout.</p>
-        <div class="extras-item">
+        <!-- EXTRAS -->
+        <div class="fw-bold mb-2" style="font-size:1.05rem;">Extras</div>
+        <p class="text-secondary mb-3" style="font-size:.8rem;">Add optional Extras as you go at checkout.</p>
+
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="font-size:.83rem;">
           <div>
-            <div style="font-weight:600;font-size:.83rem;">Phone mount</div>
-            <div style="font-size:.75rem;color:#6b7280;">Stay safe and hands-free while driving</div>
+            <div class="fw-semibold">Phone mount</div>
+            <div class="text-secondary" style="font-size:.75rem;">Stay safe and hands-free while driving</div>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
+          <div class="d-flex align-items-center gap-2">
             <span class="extras-price">₱150</span>
             <button class="extras-add">Add</button>
           </div>
         </div>
-        <div class="extras-item">
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="font-size:.83rem;">
           <div>
-            <div style="font-weight:600;font-size:.83rem;">Child safety seat</div>
-            <div style="font-size:.75rem;color:#6b7280;">Secure seating for children under 12</div>
+            <div class="fw-semibold">Child safety seat</div>
+            <div class="text-secondary" style="font-size:.75rem;">Secure seating for children under 12</div>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
+          <div class="d-flex align-items-center gap-2">
             <span class="extras-price">₱300</span>
             <button class="extras-add">Add</button>
           </div>
         </div>
-        <div class="extras-item">
+        <div class="d-flex justify-content-between align-items-center py-2" style="font-size:.83rem;">
           <div>
-            <div style="font-weight:600;font-size:.83rem;">Toll transponder</div>
-            <div style="font-size:.75rem;color:#6b7280;">Seamless toll payments on expressways</div>
+            <div class="fw-semibold">Toll transponder</div>
+            <div class="text-secondary" style="font-size:.75rem;">Seamless toll payments on expressways</div>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
+          <div class="d-flex align-items-center gap-2">
             <span class="extras-price">₱100</span>
             <button class="extras-add">Add</button>
           </div>
@@ -1568,100 +1086,105 @@
 
         <hr class="sec-divider" />
 
-        <!-- ── RATINGS & REVIEWS ── -->
-        <div class="sec-title">Ratings and reviews</div>
-        <div class="rating-big">
+        <!-- RATINGS & REVIEWS -->
+        <div class="fw-bold mb-3" style="font-size:1.05rem;">Ratings and reviews</div>
+        <div class="d-flex align-items-center gap-4 mb-3">
           <div>
-            <div class="rating-number">5.0</div>
-            <div class="rating-stars">
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
+            <div class="dist-big">5.0</div>
+            <div class="d-flex gap-1 my-1">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
             </div>
-            <div class="rating-count">(7 ratings)</div>
+            <div class="text-secondary" style="font-size:.8rem;">(7 ratings)</div>
           </div>
         </div>
 
-        <div class="rating-bars">
-          <div class="rating-bar-row">
-            <span class="rating-bar-label">Cleanliness</span>
+        <div class="mb-3">
+          <div class="d-flex align-items-center gap-2 mb-2" style="font-size:.78rem;">
+            <span class="rating-bar-label text-dark">Cleanliness</span>
             <div class="rating-bar-track">
               <div class="rating-bar-fill" style="width:100%"></div>
             </div>
-            <span class="rating-bar-val">5/5</span>
+            <span class="rating-bar-val text-dark">5/5</span>
           </div>
-          <div class="rating-bar-row">
-            <span class="rating-bar-label">Maintenance</span>
+          <div class="d-flex align-items-center gap-2 mb-2" style="font-size:.78rem;">
+            <span class="rating-bar-label text-dark">Maintenance</span>
             <div class="rating-bar-track">
               <div class="rating-bar-fill" style="width:100%"></div>
             </div>
-            <span class="rating-bar-val">5/5</span>
+            <span class="rating-bar-val text-dark">5/5</span>
           </div>
-          <div class="rating-bar-row">
-            <span class="rating-bar-label">Communication</span>
+          <div class="d-flex align-items-center gap-2 mb-2" style="font-size:.78rem;">
+            <span class="rating-bar-label text-dark">Communication</span>
             <div class="rating-bar-track">
               <div class="rating-bar-fill" style="width:100%"></div>
             </div>
-            <span class="rating-bar-val">5/5</span>
+            <span class="rating-bar-val text-dark">5/5</span>
           </div>
-          <div class="rating-bar-row">
-            <span class="rating-bar-label">Convenience</span>
+          <div class="d-flex align-items-center gap-2 mb-2" style="font-size:.78rem;">
+            <span class="rating-bar-label text-dark">Convenience</span>
             <div class="rating-bar-track">
               <div class="rating-bar-fill" style="width:96%"></div>
             </div>
-            <span class="rating-bar-val">4.8</span>
+            <span class="rating-bar-val text-dark">4.8</span>
           </div>
-          <div class="rating-bar-row">
-            <span class="rating-bar-label">Accuracy</span>
+          <div class="d-flex align-items-center gap-2 mb-2" style="font-size:.78rem;">
+            <span class="rating-bar-label text-dark">Accuracy</span>
             <div class="rating-bar-track">
               <div class="rating-bar-fill" style="width:100%"></div>
             </div>
-            <span class="rating-bar-val">5/5</span>
+            <span class="rating-bar-val text-dark">5/5</span>
           </div>
         </div>
 
-        <!-- Reviews Container -->
-        <div id="reviews-container">
-          <!-- Filled by JS -->
-        </div>
+        <div id="reviews-container"></div>
 
         <hr class="sec-divider" />
 
-        <!-- ── RULES OF THE ROAD ── -->
-        <div class="sec-title">Rules of the road</div>
-        <div class="rule-item"><i class="bi bi-x-circle"></i> No smoking allowed — Smoking in the vehicle incurs an up
-          to ₱5,000 fine.</div>
-        <div class="rule-item"><i class="bi bi-shield-x"></i> Keep the vehicle city — Driving outside metro/nearby
-          provinces requires prior approval.</div>
-        <div class="rule-item"><i class="bi bi-fuel-pump"></i> Return with fuel — Return the car with the same fuel
-          level as received.</div>
-        <div class="rule-item"><i class="bi bi-speedometer2"></i> No reckless driving — Observe speed limits and traffic
-          regulations at all times.</div>
+        <!-- RULES OF THE ROAD -->
+        <div class="fw-bold mb-2" style="font-size:1.05rem;">Rules of the road</div>
+        <div class="d-flex align-items-center gap-3 py-2 border-bottom" style="font-size:.83rem;color:#374151;">
+          <i class="bi bi-x-circle text-secondary fs-6 flex-shrink-0"></i>
+          No smoking allowed — Smoking in the vehicle incurs an up to ₱5,000 fine.
+        </div>
+        <div class="d-flex align-items-center gap-3 py-2 border-bottom" style="font-size:.83rem;color:#374151;">
+          <i class="bi bi-shield-x text-secondary fs-6 flex-shrink-0"></i>
+          Keep the vehicle city — Driving outside metro/nearby provinces requires prior approval.
+        </div>
+        <div class="d-flex align-items-center gap-3 py-2 border-bottom" style="font-size:.83rem;color:#374151;">
+          <i class="bi bi-fuel-pump text-secondary fs-6 flex-shrink-0"></i>
+          Return with fuel — Return the car with the same fuel level as received.
+        </div>
+        <div class="d-flex align-items-center gap-3 py-2" style="font-size:.83rem;color:#374151;">
+          <i class="bi bi-speedometer2 text-secondary fs-6 flex-shrink-0"></i>
+          No reckless driving — Observe speed limits and traffic regulations at all times.
+        </div>
 
-      </div><!-- /left-panel -->
+      </div><!-- /left panel -->
 
       <!-- ════ RIGHT BOOKING CARD ════ -->
-      <div class="fu fu2">
-        <div class="booking-card">
+      <div class="col-12 col-lg-4 fu fu2">
+        <div class="booking-card p-4">
 
           <!-- Price -->
-          <div class="price-row">
-            <span class="price-strike" id="price-old"></span>
-            <span class="price-total" id="price-new">₱0</span>
+          <div class="d-flex align-items-baseline gap-2 mb-1">
+            <span class="text-secondary text-decoration-line-through" style="font-size:.9rem;" id="price-old"></span>
+            <span class="price-total text-dark" id="price-new">₱0</span>
           </div>
-          <div class="price-note">Before taxes &amp; fees</div>
+          <div class="text-secondary mb-3" style="font-size:.72rem;">Before taxes &amp; fees</div>
 
           <!-- Your Trip -->
-          <div class="trip-section-label">Your trip</div>
-          <div class="trip-block">
-            <div class="trip-row">
-              <div class="trip-field">
+          <div class="text-uppercase fw-bold mb-2" style="font-size:.75rem;letter-spacing:.5px;">Your trip</div>
+          <div class="trip-block mb-2">
+            <div class="row g-0">
+              <div class="col-6 trip-field">
                 <label for="start-date">Start</label>
                 <input type="date" id="start-date" />
               </div>
-              <div class="trip-field">
+              <div class="col-6 trip-field">
                 <label for="start-time">Time</label>
                 <select id="start-time">
                   <option>08:00</option>
@@ -1678,12 +1201,12 @@
                 </select>
               </div>
             </div>
-            <div class="trip-row" style="border-top:1px solid #e5e7eb;">
-              <div class="trip-field">
+            <div class="row g-0 border-top">
+              <div class="col-6 trip-field">
                 <label for="end-date">End</label>
                 <input type="date" id="end-date" />
               </div>
-              <div class="trip-field">
+              <div class="col-6 trip-field">
                 <label for="end-time">Time</label>
                 <select id="end-time">
                   <option>08:00</option>
@@ -1707,64 +1230,60 @@
           </div>
 
           <!-- Trip Savings -->
-          <div class="savings-box">
-            <span class="savings-badge">5+ day</span>
-            <span class="savings-text">discount &nbsp;<strong>₱7%</strong></span>
+          <div class="savings-box d-flex align-items-center gap-2 mb-3">
+            <span class="savings-badge flex-shrink-0">5+ day</span>
+            <span style="font-size:.78rem;color:#cbd5e1;">discount &nbsp;<strong class="text-brand">₱7%</strong></span>
           </div>
 
           <!-- Continue -->
-          <button class="btn-continue" id="btn-continue" onclick="confirmBooking()">
+          <button class="btn-continue btn btn-primary w-100 py-3 mb-3 text-white border-0" id="btn-continue"
+            onclick="confirmBooking()">
             Continue
           </button>
 
-          <!-- Cancellation Policy -->
-          <div class="card-info-row">
+          <!-- Info rows -->
+          <div class="d-flex align-items-start gap-3 py-3 border-bottom">
             <div class="card-info-icon"><i class="bi bi-x-circle"></i></div>
             <div>
-              <div class="card-info-title">Cancellation policy</div>
-              <div class="card-info-sub">
-                <strong style="color:#22c55e;">Free cancellation</strong><br>
+              <div class="fw-bold mb-1" style="font-size:.8rem;">Cancellation policy</div>
+              <div style="font-size:.73rem;color:#6b7280;line-height:1.45;">
+                <strong class="text-success">Free cancellation</strong><br>
                 Full refund within 24 hours of booking. More cancellation policy options available at checkout.
               </div>
             </div>
           </div>
 
-          <!-- Payment Options -->
-          <div class="card-info-row">
+          <div class="d-flex align-items-start gap-3 py-3 border-bottom">
             <div class="card-info-icon"><i class="bi bi-credit-card"></i></div>
             <div>
-              <div class="card-info-title">Payment options</div>
-              <div class="card-info-sub">
+              <div class="fw-bold mb-1" style="font-size:.8rem;">Payment options</div>
+              <div style="font-size:.73rem;color:#6b7280;line-height:1.45;">
                 <strong>Flexible payment</strong><br>
                 ₱0 due now when you choose the flexible payment option at checkout.
               </div>
             </div>
           </div>
 
-          <!-- Distance Included -->
-          <div class="card-info-row" style="border-bottom:none;">
+          <div class="d-flex align-items-start gap-3 py-3">
             <div class="card-info-icon"><i class="bi bi-signpost-split"></i></div>
-            <div style="flex:1;">
-              <div class="card-info-title">Distance included</div>
-              <div style="display:flex;align-items:baseline;gap:4px;margin:4px 0;">
+            <div class="flex-grow-1">
+              <div class="fw-bold mb-1" style="font-size:.8rem;">Distance included</div>
+              <div class="d-flex align-items-baseline gap-1 my-1">
                 <span class="dist-big" id="dist-km">600</span>
-                <span class="dist-unit">km</span>
+                <span class="text-secondary" style="font-size:.75rem;">km</span>
               </div>
-              <div class="card-info-sub">
-                ₱7.75/km for additional km driven <br>
-                <span>Max distance limit</span>
+              <div style="font-size:.73rem;color:#6b7280;line-height:1.45;">
+                ₱7.75/km for additional km driven<br><span>Max distance limit</span>
               </div>
             </div>
           </div>
 
           <!-- Share / Report -->
-          <div style="border-top:1px solid #f3f4f6;padding-top:12px;margin-top:4px;">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-              <span style="font-size:.75rem;font-weight:700;color:#1a1d2e;">Add to favorites</span>
-            </div>
-            <div class="share-row">
+          <div class="border-top pt-3 mt-1">
+            <div class="fw-bold mb-2" style="font-size:.75rem;">Add to favorites</div>
+            <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
               <button class="share-btn" title="Facebook"
-                onclick="window.open('https://www.facebook.com/carrentalvalenzuela', '_blank')">
+                onclick="window.open('https://www.facebook.com/carrentalvalenzuela','_blank')">
                 <i class="bi bi-facebook"></i>
               </button>
               <button class="share-btn" title="Twitter" onclick="alert('Coming soon')">
@@ -1777,58 +1296,52 @@
                 <i class="bi bi-share"></i>
               </button>
             </div>
-            <div style="margin-top:10px;display:flex;flex-direction:column;gap:4px;">
-              <button class="report-link">Report this listing</button>
-              <button class="contact-link">Contact host directly</button>
+            <div class="d-flex flex-column gap-1">
+              <button class="bg-transparent border-0 p-0 text-start text-secondary text-decoration-underline"
+                style="font-size:.75rem;">Report this listing</button>
+              <button class="bg-transparent border-0 p-0 text-start text-secondary text-decoration-underline"
+                style="font-size:.75rem;">Contact host directly</button>
             </div>
           </div>
 
         </div>
       </div><!-- /right col -->
+    </div><!-- /row -->
 
-    </div><!-- /content-cols -->
-
-    <!-- ── SIMILAR CARS (full-width) ── -->
-
-    <div class="full-width-section">
-      <hr class="sec-divider" style="margin-bottom:28px;" />
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
-        <div class="sec-title" style="margin-bottom:0;">Location</div>
-      </div>
-      <div class="map-wrap">
-        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=123.6,10.1,124.2,10.55&layer=mapnik"
-          allowfullscreen loading="lazy" title="Pickup location map">
-        </iframe>
-      </div>
+    <!-- LOCATION MAP -->
+    <hr class="sec-divider mt-5 mb-4" />
+    <div class="fw-bold mb-3" style="font-size:1.05rem;">Location</div>
+    <div class="map-wrap">
+      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=123.6,10.1,124.2,10.55&layer=mapnik"
+        allowfullscreen loading="lazy" title="Pickup location map"></iframe>
     </div>
 
+    <!-- SIMILAR CARS -->
+    <hr class="sec-divider mt-5 mb-4" />
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div class="fw-bold" style="font-size:1.05rem;">Similar cars for your dates</div>
+      <button
+        class="bg-transparent border-0 p-0 fw-semibold text-decoration-underline d-inline-flex align-items-center gap-1"
+        style="font-size:.78rem;" onclick="window.location='deal.html'">
+        See all <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+    <div class="similar-scroll" id="similar-scroll"></div>
 
-
-
-    <div class="full-width-section">
-      <hr class="sec-divider" style="margin-bottom:28px;" />
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
-        <div class="sec-title" style="margin-bottom:0;">Similar cars for your dates</div>
-        <button class="see-all-link" style="font-size:.78rem;" onclick="window.location='deal.html'">
-          See all <i class="bi bi-chevron-right"></i>
-        </button>
+    <!-- BROWSE MORE BANNER -->
+    <div class="d-flex align-items-center gap-3 border rounded-3 p-3 mt-4" id="browse-banner">
+      <img id="browse-img" src="" alt="Browse more" class="rounded-2 flex-shrink-0"
+        style="width:80px;height:54px;object-fit:cover;" />
+      <div class="flex-grow-1">
+        <strong class="d-block mb-1" style="font-size:.9rem;" id="browse-title">Browse more vehicles</strong>
+        <span class="text-secondary" style="font-size:.78rem;" id="browse-sub">Find the perfect ride from our full fleet
+          at RentCar.</span>
       </div>
-      <div class="similar-scroll" id="similar-scroll">
-        <!-- filled by JS -->
-      </div>
+      <button class="bg-transparent border-0 p-0 fw-bold text-decoration-underline text-brand text-nowrap"
+        style="font-size:.8rem;" onclick="window.location='deal.html'">See more →</button>
+    </div>
 
-      <!-- ── BROWSE MORE BANNER ── -->
-      <div class="browse-banner" id="browse-banner" style="margin-top:24px;">
-        <img id="browse-img" src="" alt="Browse more" />
-        <div class="browse-banner-text">
-          <strong id="browse-title">Browse more vehicles</strong>
-          <span id="browse-sub">Find the perfect ride from our full fleet at RentCar.</span>
-        </div>
-        <button class="browse-link" onclick="window.location='deal.html'">See more →</button>
-      </div>
-    </div><!-- /full-width-section -->
-
-  </div><!-- /page-wrap -->
+  </div><!-- /container -->
 
   <div id="footer-container"></div>
 
@@ -1841,144 +1354,31 @@
       document.getElementById('photo-modal').classList.add('active');
       if (!swiper) {
         swiper = new Swiper('.mySwiper', {
-          effect: 'slide',
-          grabCursor: true,
-          centeredSlides: true,
-          slidesPerView: 'auto',
-          observer: true,
-          observeParents: true,
-          initialSlide: index,
-          slideToClickedSlide: true,
-          navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-          },
-          on: {
-            slideChange: function () {
-              document.querySelectorAll('#color-dots .color-dot').forEach((el, i) => {
-                if (i === this.activeIndex) el.classList.add('active');
-                else el.classList.remove('active');
-              });
-            }
-          }
+          effect: 'slide', grabCursor: true, centeredSlides: true,
+          slidesPerView: 'auto', observer: true, observeParents: true,
+          initialSlide: index, slideToClickedSlide: true,
+          navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
         });
       } else {
         swiper.slideTo(index, 0);
       }
-      setTimeout(() => {
-        if (swiper) swiper.update();
-      }, 50);
+      setTimeout(() => { if (swiper) swiper.update(); }, 50);
     }
-
     document.getElementById('close-modal').addEventListener('click', () => {
       document.getElementById('photo-modal').classList.remove('active');
     });
 
     /* ===== CAR DATABASE ===== */
     const carDB = {
-      'toyota-vios': {
-        name: 'Toyota Vios', category: 'Sedan', classLabel: 'Economy class',
-        year: '2022', price: 2000, oldPrice: 2400,
-        seats: 5, fuel: 'Gasoline', consumption: '12 L/100km', transmission: 'Automatic',
-        distKm: 500,
-        images: [
-          '/assets/c1.webp',
-          '/assets/c2.webp',
-          '/assets/c3.webp',
-
-        ]
-      },
-      'toyota-hi-ace': {
-        name: 'Toyota Hi Ace', category: 'Van', classLabel: 'Commercial class',
-        year: '2023', price: 4500, oldPrice: 5200,
-        seats: 12, fuel: 'Diesel', consumption: '10 L/100km', transmission: 'Manual',
-        distKm: 700,
-        images: [
-          '/assets/h3.webp',
-          '/assets/h1.webp',
-          '/assets/h2.webp',
-        ]
-      },
-      'toyota-fortuner-black': {
-        name: 'Toyota Fortuner Black', category: 'SUV', classLabel: 'Deluxe class',
-        year: '2023', price: 4500, oldPrice: 5000,
-        seats: 7, fuel: 'Diesel', consumption: '11 L/100km', transmission: 'Automatic',
-        distKm: 600,
-        images: [
-          '/assets/t2.webp',
-          '/assets/t1.webp',
-          '/assets/t3.webp',
-        ]
-      },
-      'toyota-fortuner-white': {
-        name: 'Toyota Fortuner White', category: 'SUV', classLabel: 'Deluxe class',
-        year: '2023', price: 4500, oldPrice: 5000,
-        seats: 7, fuel: 'Diesel', consumption: '11 L/100km', transmission: 'Automatic',
-        distKm: 600,
-        images: [
-          '/assets/tw2.webp',
-          '/assets/tw1.webp',
-          '/assets/tw3.webp',
-        ]
-      },
-      'toyota-hilux': {
-        name: 'Toyota Hilux', category: 'Pickup', classLabel: 'Utility class',
-        year: '2023', price: 4500, oldPrice: 5000,
-        seats: 5, fuel: 'Diesel', consumption: '10 L/100km', transmission: 'Manual',
-        distKm: 650,
-        images: [
-          '/assets/th2.webp',
-          '/assets/th1.webp',
-          '/assets/th3.webp',
-        ]
-      },
-      'toyota-innova-matic': {
-        name: 'Toyota Innova Matic', category: 'MPV', classLabel: 'Family class',
-        year: '2022', price: 3500, oldPrice: 4000,
-        seats: 8, fuel: 'Diesel', consumption: '10 L/100km', transmission: 'Automatic',
-        distKm: 550,
-        images: [
-          '/assets/i1.webp',
-          '/assets/i3.webp',
-          '/assets/i2.webp',
-        ]
-      },
-      'toyota-innova-manual': {
-        name: 'Toyota Innova Manual', category: 'MPV', classLabel: 'Family class',
-        year: '2021', price: 3000, oldPrice: 3500,
-        seats: 8, fuel: 'Diesel', consumption: '9 L/100km', transmission: 'Manual',
-        distKm: 550,
-        images: [
-          '/assets/g1.webp',
-          '/assets/g3.webp',
-          '/assets/g2.webp',
-
-        ]
-      },
-      'isuzu-mux': {
-        name: 'Isuzu Mux', category: 'SUV', classLabel: 'Deluxe class',
-        year: '2023', price: 3000, oldPrice: 3600,
-        seats: 7, fuel: 'Diesel', consumption: '10 L/100km', transmission: 'Automatic',
-        distKm: 600,
-        images: [
-          '/assets/s1.webp',
-          '/assets/s3.webp',
-          '/assets/s2.webp',
-
-
-        ]
-      },
-      'isuzu-crosswind': {
-        name: 'Isuzu Crosswind', category: 'MPV', classLabel: 'Family class',
-        year: '2020', price: 3000, oldPrice: 3400,
-        seats: 9, fuel: 'Diesel', consumption: '9 L/100km', transmission: 'Manual',
-        distKm: 500,
-        images: [
-          '/assets/l1.webp',
-          '/assets/l3.webp',
-          '/assets/l2.webp',
-        ]
-      },
+      'toyota-vios': { name: 'Toyota Vios', category: 'Sedan', classLabel: 'Economy class', year: '2022', price: 2000, oldPrice: 2400, seats: 5, fuel: 'Gasoline', consumption: '12 L/100km', transmission: 'Automatic', distKm: 500, images: ['/assets/c1.webp', '/assets/c2.webp', '/assets/c3.webp'] },
+      'toyota-hi-ace': { name: 'Toyota Hi Ace', category: 'Van', classLabel: 'Commercial class', year: '2023', price: 4500, oldPrice: 5200, seats: 12, fuel: 'Diesel', consumption: '10 L/100km', transmission: 'Manual', distKm: 700, images: ['/assets/h3.webp', '/assets/h1.webp', '/assets/h2.webp'] },
+      'toyota-fortuner-black': { name: 'Toyota Fortuner Black', category: 'SUV', classLabel: 'Deluxe class', year: '2023', price: 4500, oldPrice: 5000, seats: 7, fuel: 'Diesel', consumption: '11 L/100km', transmission: 'Automatic', distKm: 600, images: ['/assets/t2.webp', '/assets/t1.webp', '/assets/t3.webp'] },
+      'toyota-fortuner-white': { name: 'Toyota Fortuner White', category: 'SUV', classLabel: 'Deluxe class', year: '2023', price: 4500, oldPrice: 5000, seats: 7, fuel: 'Diesel', consumption: '11 L/100km', transmission: 'Automatic', distKm: 600, images: ['/assets/tw2.webp', '/assets/tw1.webp', '/assets/tw3.webp'] },
+      'toyota-hilux': { name: 'Toyota Hilux', category: 'Pickup', classLabel: 'Utility class', year: '2023', price: 4500, oldPrice: 5000, seats: 5, fuel: 'Diesel', consumption: '10 L/100km', transmission: 'Manual', distKm: 650, images: ['/assets/th2.webp', '/assets/th1.webp', '/assets/th3.webp'] },
+      'toyota-innova-matic': { name: 'Toyota Innova Matic', category: 'MPV', classLabel: 'Family class', year: '2022', price: 3500, oldPrice: 4000, seats: 8, fuel: 'Diesel', consumption: '10 L/100km', transmission: 'Automatic', distKm: 550, images: ['/assets/i1.webp', '/assets/i3.webp', '/assets/i2.webp'] },
+      'toyota-innova-manual': { name: 'Toyota Innova Manual', category: 'MPV', classLabel: 'Family class', year: '2021', price: 3000, oldPrice: 3500, seats: 8, fuel: 'Diesel', consumption: '9 L/100km', transmission: 'Manual', distKm: 550, images: ['/assets/g1.webp', '/assets/g3.webp', '/assets/g2.webp'] },
+      'isuzu-mux': { name: 'Isuzu Mux', category: 'SUV', classLabel: 'Deluxe class', year: '2023', price: 3000, oldPrice: 3600, seats: 7, fuel: 'Diesel', consumption: '10 L/100km', transmission: 'Automatic', distKm: 600, images: ['/assets/s1.webp', '/assets/s3.webp', '/assets/s2.webp'] },
+      'isuzu-crosswind': { name: 'Isuzu Crosswind', category: 'MPV', classLabel: 'Family class', year: '2020', price: 3000, oldPrice: 3400, seats: 9, fuel: 'Diesel', consumption: '9 L/100km', transmission: 'Manual', distKm: 500, images: ['/assets/l1.webp', '/assets/l3.webp', '/assets/l2.webp'] },
     };
 
     /* ===== INIT ===== */
@@ -1989,25 +1389,17 @@
 
       document.title = car.name + ' – RentCar';
 
-      // Gallery
       document.getElementById('img-main').src = car.images[0];
       document.getElementById('img-main').alt = car.name;
       document.getElementById('img-thumb1').src = car.images[1];
       document.getElementById('img-thumb2').src = car.images[2];
 
-      const swiperWrapper = document.getElementById('swiper-wrapper');
-      swiperWrapper.innerHTML = car.images.map(img => `
-        <div class="swiper-slide"><img src="${img}" alt="${car.name}" /></div>
-      `).join('');
+      document.getElementById('swiper-wrapper').innerHTML = car.images.map(img =>
+        `<div class="swiper-slide"><img src="${img}" alt="${car.name}" /></div>`).join('');
 
-      // Showcase Texts and Podium Stats
       const nameParts = car.name.split(' ');
-      if (nameParts.length > 1) {
-        const lastPart = nameParts.pop();
-        document.getElementById('showcase-title-text').innerHTML = `${nameParts.join(' ')} <span>${lastPart}</span>`;
-      } else {
-        document.getElementById('showcase-title-text').innerHTML = `<span>${car.name}</span>`;
-      }
+      const last = nameParts.pop();
+      document.getElementById('showcase-title-text').innerHTML = `${nameParts.join(' ')} <span>${last}</span>`;
       document.getElementById('showcase-year-text').textContent = car.year;
 
       document.getElementById('podium-stats').innerHTML = `
@@ -2018,34 +1410,25 @@
         <div class="stat-col">
           <div class="stat-title">Braking</div><div class="stat-val">Medium</div>
           <div class="stat-title mt">Acceleration</div><div class="stat-val">0-100km/h</div>
-        </div>
-      `;
+        </div>`;
 
-      // Title
       document.getElementById('car-title').textContent = car.name;
       document.getElementById('car-year-cat').textContent = car.year + ' · ' + car.category;
-
-      // Class tag
       document.getElementById('car-class-label').textContent = car.classLabel;
 
-      // Spec chips
       const chips = [
         { icon: 'bi-people-fill', label: car.seats + ' seats' },
         { icon: 'bi-fuel-pump-fill', label: car.fuel },
         { icon: 'bi-speedometer2', label: car.consumption },
         { icon: 'bi-arrow-repeat', label: car.transmission },
       ];
-      document.getElementById('specs-pills').innerHTML =
-        chips.map(c => `<span class="spec-chip"><i class="bi ${c.icon}"></i>${c.label}</span>`).join('');
+      document.getElementById('specs-pills').innerHTML = chips.map(c =>
+        `<span class="spec-chip d-inline-flex align-items-center gap-2 text-dark"><i class="bi ${c.icon} text-brand"></i>${c.label}</span>`).join('');
 
-      // Prices
       document.getElementById('price-old').textContent = '₱' + car.oldPrice.toLocaleString();
       document.getElementById('price-new').textContent = '₱' + car.price.toLocaleString() + ' total';
-
-      // Distance
       document.getElementById('dist-km').textContent = car.distKm;
 
-      // Default dates
       const today = new Date();
       const d1 = new Date(today); d1.setDate(today.getDate() + 1);
       const d2 = new Date(today); d2.setDate(today.getDate() + 2);
@@ -2054,28 +1437,23 @@
 
       // Similar cars
       const keys = Object.keys(carDB).filter(k => k !== key).slice(0, 5);
-      const scroll = document.getElementById('similar-scroll');
-      scroll.innerHTML = keys.map(k => {
+      document.getElementById('similar-scroll').innerHTML = keys.map(k => {
         const c = carDB[k];
-        return `
-        <div class="similar-card" onclick="window.location='car-detail.html?car=${k}'" style="cursor:pointer;">
-          <img src="${c.images[0]}" alt="${c.name}" onerror="this.src='https://via.placeholder.com/190x110?text=${encodeURIComponent(c.name)}'" />
-          <div class="similar-info">
-            <div class="similar-name">${c.name}</div>
-            <div class="similar-meta">${c.year} · ${c.category}</div>
-            <div class="similar-price">₱${c.price.toLocaleString()} <span style="font-size:.7rem;font-weight:400;color:#9ca3af;">/ day</span></div>
+        return `<div class="similar-card rounded-3 overflow-hidden" onclick="window.location='car-detail.html?car=${k}'" style="cursor:pointer;flex:0 0 220px;scroll-snap-align:start;border:1.5px solid #e5e7eb;">
+          <img src="${c.images[0]}" alt="${c.name}" style="width:100%;height:130px;object-fit:cover;display:block;" />
+          <div class="p-2 pb-3">
+            <div class="fw-bold mb-1" style="font-size:.82rem;">${c.name}</div>
+            <div class="text-secondary mb-1" style="font-size:.72rem;">${c.year} · ${c.category}</div>
+            <div class="fw-bold text-brand" style="font-size:.82rem;">₱${c.price.toLocaleString()} <span class="fw-normal text-secondary" style="font-size:.7rem;">/ day</span></div>
           </div>
         </div>`;
       }).join('');
 
-      // Browse banner
-      const otherKey = keys[0];
-      const other = carDB[otherKey];
+      const other = carDB[keys[0]];
       document.getElementById('browse-img').src = other.images[0];
       document.getElementById('browse-title').textContent = 'Browse more ' + car.category + ' vehicles';
-      document.getElementById('browse-sub').textContent = 'Find the perfect ride from our full fleet at RentCar.';
 
-      // Dynamic Reviews
+      // Reviews
       const reviewData = {
         'toyota-vios': [
           { name: 'Mark D.', initial: 'M', date: 'April 2025', text: 'Great car for city driving! Very fuel efficient, AC was cold, and the host was very accommodating.' },
@@ -2125,26 +1503,24 @@
       };
 
       const reviews = reviewData[key] || reviewData['toyota-vios'];
-      const reviewsContainer = document.getElementById('reviews-container');
-      reviewsContainer.innerHTML = reviews.map(r => `
-        <div class="review-card">
-          <div class="review-header">
-            <div class="reviewer-avatar" style="background:#dde3f8;color:#5b6bab;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;">${r.initial}</div>
+      document.getElementById('reviews-container').innerHTML = reviews.map(r => `
+        <div class="mb-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <div class="reviewer-avatar">${r.initial}</div>
             <div>
-              <div class="reviewer-name">${r.name}</div>
-              <div class="reviewer-date">${r.date}</div>
+              <div class="fw-bold" style="font-size:.85rem;">${r.name}</div>
+              <div class="text-secondary" style="font-size:.73rem;">${r.date}</div>
             </div>
-            <div class="review-stars ms-auto">
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
+            <div class="ms-auto d-flex gap-1">
+              <i class="bi bi-star-fill text-warning" style="font-size:.75rem;"></i>
+              <i class="bi bi-star-fill text-warning" style="font-size:.75rem;"></i>
+              <i class="bi bi-star-fill text-warning" style="font-size:.75rem;"></i>
+              <i class="bi bi-star-fill text-warning" style="font-size:.75rem;"></i>
+              <i class="bi bi-star-fill text-warning" style="font-size:.75rem;"></i>
             </div>
           </div>
-          <div class="review-text">${r.text}</div>
-        </div>
-      `).join('');
+          <div class="text-secondary lh-base" style="font-size:.82rem;">${r.text}</div>
+        </div>`).join('');
     })();
 
     /* ===== WISHLIST ===== */
@@ -2173,60 +1549,32 @@
       const days = Math.ceil((new Date(end) - new Date(start)) / 86400000);
       const total = car.price * days;
 
-      alert(` Booking Confirmed!\n\n ${car.name}\n ${start} ${startT} → ${end} ${endT}\n ${location}\n ${days} day${days > 1 ? 's' : ''}\n ₱${total.toLocaleString()} total\n\nWe'll reach out shortly!`);
+      alert(`Booking Confirmed!\n\n${car.name}\n${start} ${startT} → ${end} ${endT}\n${location}\n${days} day${days > 1 ? 's' : ''}\n₱${total.toLocaleString()} total\n\nWe'll reach out shortly!`);
     }
 
-    /* ===== LOAD FOOTER DYNAMICALLY ===== */
+    /* ===== FOOTER ===== */
     fetch('footer.html')
       .then(r => r.text())
       .then(html => {
         const doc = new DOMParser().parseFromString(html, 'text/html');
-        // Inject styles
-        doc.querySelectorAll('style').forEach(s => {
-          const style = document.createElement('style');
-          style.textContent = s.textContent;
-          document.head.appendChild(style);
-        });
-        // Inject content
+        doc.querySelectorAll('style').forEach(s => { const el = document.createElement('style'); el.textContent = s.textContent; document.head.appendChild(el); });
         document.getElementById('footer-container').innerHTML = doc.body.innerHTML;
-        // Inject scripts
-        doc.querySelectorAll('script').forEach(s => {
-          const script = document.createElement('script');
-          script.textContent = s.textContent;
-          document.body.appendChild(script);
-        });
+        doc.querySelectorAll('script').forEach(s => { const el = document.createElement('script'); el.textContent = s.textContent; document.body.appendChild(el); });
       })
-      .catch(err => console.warn('Failed to load footer:', err));
+      .catch(() => { });
 
-    // ===== SHARE LOGIC =====
-    // Copy link
-    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        alert("Link copied to clipboard!");
-      } catch (err) {
-        alert("Failed to copy link");
-      }
+    /* ===== SHARE ===== */
+    document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(window.location.href); alert('Link copied to clipboard!'); }
+      catch { alert('Failed to copy link'); }
     });
-
-    // Share
-    document.getElementById("shareBtn").addEventListener("click", async () => {
+    document.getElementById('shareBtn').addEventListener('click', async () => {
       if (navigator.share) {
-        try {
-          await navigator.share({
-            title: document.title,
-            text: "Check this out!",
-            url: window.location.href
-          });
-        } catch (err) {
-          console.log("Share cancelled or failed");
-        }
-      } else {
-        alert("Sharing not supported on this device");
-      }
+        try { await navigator.share({ title: document.title, text: 'Check this out!', url: window.location.href }); }
+        catch { }
+      } else { alert('Sharing not supported on this device'); }
     });
   </script>
-
 </body>
 
 </html>
