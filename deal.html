@@ -11,10 +11,7 @@
 <!-- this class is deal.html -->
 <style>
   /* ===== DEAL CUSTOM OVERRIDES ===== */
-  .deal-section {
-    background-color: #f0f2f5;
-  }
-
+  /* ===== DEAL CUSTOM OVERRIDES ===== */
   .deal-section .section-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(2rem, 4vw, 2.8rem);
@@ -23,7 +20,6 @@
   /* Card Hover Effects */
   .car-card {
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    border: 1.5px solid transparent !important;
   }
 
   .car-card:hover {
@@ -34,7 +30,6 @@
 
   .car-img-wrap {
     height: 160px;
-    background: #f0f2f5;
   }
 
   .car-img-wrap img {
@@ -45,15 +40,10 @@
     transform: scale(1.06);
   }
 
-  .car-name {
-    font-family: 'DM Sans', sans-serif;
-  }
-
   .divider-dot {
     display: inline-block;
     width: 6px;
     height: 6px;
-    border-radius: 50%;
     background: #5b6bab;
     margin: 0 10px;
     vertical-align: middle;
@@ -77,39 +67,39 @@
 
     <div class="row g-4">
       <div class="col-12 col-sm-6 col-lg-3 reveal-up">
-        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100">
-          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3">
+        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100 bg-white">
+          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3 bg-light">
             <img src="/assets/vios1.webp" alt="Toyota Vios" class="img-fluid w-100 h-100 object-fit-cover"
               onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Vios'" />
           </div>
           <span class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">Sedan</span>
-          <div class="car-name h6 fw-bold text-dark mb-1">Toyota Vios</div>
+          <div class="h6 fw-bold text-dark mb-1">Toyota Vios</div>
           <div class="car-price text-primary fw-bold fs-5 mb-3">₱2,000 <span class="text-secondary small fw-normal">/ 24hrs</span></div>
           <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto" onclick="window.location='car-detail.html?car=toyota-vios'">Rent Now</button>
         </div>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-3 reveal-up" style="transition-delay: 0.1s">
-        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100">
-          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3">
+        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100 bg-white">
+          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3 bg-light">
             <img src="assets/2.webp" alt="Toyota Hi Ace" class="img-fluid w-100 h-100 object-fit-cover"
               onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Hi+Ace'" />
           </div>
           <span class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">Van</span>
-          <div class="car-name h6 fw-bold text-dark mb-1">Toyota Hi Ace</div>
+          <div class="h6 fw-bold text-dark mb-1">Toyota Hi Ace</div>
           <div class="car-price text-primary fw-bold fs-5 mb-3">₱4,500 <span class="text-secondary small fw-normal">/ 24hrs</span></div>
           <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto" onclick="window.location='car-detail.html?car=toyota-hi-ace'">Rent Now</button>
         </div>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-3 reveal-up" style="transition-delay: 0.2s">
-        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100">
-          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3">
+        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100 bg-white">
+          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3 bg-light">
             <img src="/assets/3.webp" alt="Toyota Fortuner Black" class="img-fluid w-100 h-100 object-fit-cover"
               onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Fortuner+Black'" />
           </div>
           <span class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">SUV</span>
-          <div class="car-name h6 fw-bold text-dark mb-1">Toyota Fortuner Black</div>
+          <div class="h6 fw-bold text-dark mb-1">Toyota Fortuner Black</div>
           <div class="car-price text-primary fw-bold fs-5 mb-3">₱4,500 <span class="text-secondary small fw-normal">/ 24hrs</span></div>
           <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto" onclick="window.location='car-detail.html?car=toyota-fortuner-black'">Rent
             Now</button>
@@ -117,13 +107,13 @@
       </div>
 
       <div class="col-12 col-sm-6 col-lg-3 reveal-up" style="transition-delay: 0.3s">
-        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100">
-          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3">
+        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100 bg-white">
+          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3 bg-light">
             <img src="/assets/4.webp" alt="Toyota Fortuner White" class="img-fluid w-100 h-100 object-fit-cover"
               onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Fortuner+White'" />
           </div>
           <span class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">SUV</span>
-          <div class="car-name h6 fw-bold text-dark mb-1">Toyota Fortuner White</div>
+          <div class="h6 fw-bold text-dark mb-1">Toyota Fortuner White</div>
           <div class="car-price text-primary fw-bold fs-5 mb-3">₱4,500 <span class="text-secondary small fw-normal">/ 24hrs</span></div>
           <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto" onclick="window.location='car-detail.html?car=toyota-fortuner-white'">Rent
             Now</button>
@@ -131,39 +121,39 @@
       </div>
 
       <div class="col-12 col-sm-6 col-lg-3 reveal-up">
-        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100">
-          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3">
+        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100 bg-white">
+          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3 bg-light">
             <img src="/assets/5.webp" alt="Toyota Hilux" class="img-fluid w-100 h-100 object-fit-cover"
               onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Hilux'" />
           </div>
           <span class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">Pickup</span>
-          <div class="car-name h6 fw-bold text-dark mb-1">Toyota Hilux</div>
+          <div class="h6 fw-bold text-dark mb-1">Toyota Hilux</div>
           <div class="car-price text-primary fw-bold fs-5 mb-3">₱4,500 <span class="text-secondary small fw-normal">/ 24hrs</span></div>
           <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto" onclick="window.location='car-detail.html?car=toyota-hilux'">Rent Now</button>
         </div>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-3 reveal-up" style="transition-delay: 0.1s">
-        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100">
-          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3">
+        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100 bg-white">
+          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3 bg-light">
             <img src="/assets/6.webp" alt="Toyota Innova Matic" class="img-fluid w-100 h-100 object-fit-cover"
               onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Innova+Matic'" />
           </div>
           <span class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">MPV</span>
-          <div class="car-name h6 fw-bold text-dark mb-1">Toyota Innova Matic</div>
+          <div class="h6 fw-bold text-dark mb-1">Toyota Innova Matic</div>
           <div class="car-price text-primary fw-bold fs-5 mb-3">₱3,500 <span class="text-secondary small fw-normal">/ 24hrs</span></div>
           <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto" onclick="window.location='car-detail.html?car=toyota-innova-matic'">Rent Now</button>
         </div>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-3 reveal-up" style="transition-delay: 0.2s">
-        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100">
-          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3">
+        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100 bg-white">
+          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3 bg-light">
             <img src="/assets/8.webp" alt="Toyota Innova Manual" class="img-fluid w-100 h-100 object-fit-cover"
               onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Innova+Manual'" />
           </div>
           <span class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">MPV</span>
-          <div class="car-name h6 fw-bold text-dark mb-1">Toyota Innova Manual</div>
+          <div class="h6 fw-bold text-dark mb-1">Toyota Innova Manual</div>
           <div class="car-price text-primary fw-bold fs-5 mb-3">₱3,000 <span class="text-secondary small fw-normal">/ 24hrs</span></div>
           <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto" onclick="window.location='car-detail.html?car=toyota-innova-manual'">Rent
             Now</button>
@@ -171,13 +161,13 @@
       </div>
 
       <div class="col-12 col-sm-6 col-lg-3 reveal-up" style="transition-delay: 0.3s">
-        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100">
-          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3">
+        <div class="car-card card border-0 rounded-4 p-3 shadow-sm h-100 bg-white">
+          <div class="car-img-wrap rounded-3 overflow-hidden d-flex align-items-center justify-content-center mb-3 bg-light">
             <img src="/assets/9.webp" alt="Isuzu Mux" class="img-fluid w-100 h-100 object-fit-cover"
               onerror="this.src='https://via.placeholder.com/300x160?text=Isuzu+Mux'" />
           </div>
           <span class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">SUV</span>
-          <div class="car-name h6 fw-bold text-dark mb-1">Isuzu Mux</div>
+          <div class="h6 fw-bold text-dark mb-1">Isuzu Mux</div>
           <div class="car-price text-primary fw-bold fs-5 mb-3">₱3,000 <span class="text-secondary small fw-normal">/ 24hrs</span></div>
           <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto" onclick="window.location='car-detail.html?car=isuzu-mux'">Rent Now</button>
         </div>
