@@ -1,36 +1,47 @@
 <style>
-  /* ===== PERSONNEL ===== */
-  .personnel-section {
-    padding: clamp(50px, 10vw, 90px) 0;
-    font-family: 'DM Sans', sans-serif;
+  /* ── Brand token ── */
+  :root {
+    --c-brand: #5b6bab;
   }
 
-  .personnel-eyebrow {
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-  }
+  /* ── Unavoidable custom rules ── */
 
-  .personnel-section h2 {
+  /* Serif font + fluid sizes (no Bootstrap equivalent) */
+  .font-serif {
     font-family: 'Cormorant Garamond', serif;
+  }
+
+  .fs-fluid-h2 {
     font-size: clamp(1.8rem, 3.5vw, 2.6rem);
   }
 
-  .personnel-lead {
-    max-width: 520px;
+  .py-fluid {
+    padding-top: clamp(50px, 10vw, 90px);
+    padding-bottom: clamp(50px, 10vw, 90px);
   }
 
-  /* ── Person Card ── */
+  /* Letter-spacing */
+  .ls-wide {
+    letter-spacing: 2px;
+  }
+
+  .ls-sm {
+    letter-spacing: 1px;
+  }
+
+  /* Card hover (transform + custom shadow) */
   .person-card {
     border-radius: 20px;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .person-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 16px 40px rgba(91, 107, 171, 0.18) !important;
+    box-shadow: 0 16px 40px rgba(91, 107, 171, .18) !important;
   }
 
-  /* Photo area */
+  /* Photo aspect ratio + img transition */
   .person-photo-wrap {
     aspect-ratio: 4 / 4.8;
   }
@@ -39,41 +50,16 @@
     transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  /* Vlad — tall portrait (1536×2730): face is near the top portion */
+  /* Per-image object-position */
   .person-img-vlad {
     object-position: center 15%;
   }
 
-  /* Mau — wider/landscape (2136×1984): face needs to pull up more */
   .person-img-mau {
     object-position: center 25%;
   }
 
-  .person-photo-placeholder i {
-    font-size: 5rem;
-  }
-
-  .person-photo-placeholder span {
-    font-size: 0.78rem;
-    letter-spacing: 1px;
-  }
-
-  .person-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.35rem;
-  }
-
-  .person-role {
-    font-size: 0.85rem;
-    min-height: 40px;
-  }
-
-  .person-description {
-    font-size: 0.875rem;
-    line-height: 1.75;
-  }
-
-  /* Contact chips */
+  /* Contact chip hover */
   .person-contact-chip {
     font-size: 0.78rem;
     padding: 8px 16px;
@@ -85,7 +71,7 @@
     color: #fff !important;
   }
 
-  /* ── Animations ── */
+  /* Fade-up animation */
   @keyframes personnelFadeUp {
     from {
       opacity: 0;
@@ -112,15 +98,15 @@
 </style>
 
 <!-- ===== PERSONNEL / OUR TEAM ===== -->
-<section class="personnel-section" id="personnel-section">
+<section class="py-fluid" style="font-family:'DM Sans',sans-serif;" id="personnel-section">
   <div class="container">
 
     <!-- Header -->
     <div class="row">
       <div class="col-12 text-center">
-        <p class="personnel-eyebrow fw-bold text-uppercase text-primary mb-2">Our Team</p>
-        <h2 class="fw-bold text-dark mb-2">Meet the People Behind RentCar</h2>
-        <p class="personnel-lead text-secondary mx-auto mb-5">
+        <p class="text-uppercase fw-bold ls-wide text-primary mb-2" style="font-size:0.75rem;">Our Team</p>
+        <h2 class="font-serif fs-fluid-h2 fw-bold text-dark mb-2">Meet the People Behind RentCar</h2>
+        <p class="text-secondary mx-auto mb-5" style="max-width:520px;">
           A dedicated team committed to giving you the best car rental experience — from the top
           of the business down to every customer interaction.
         </p>
@@ -133,26 +119,31 @@
       <!-- Maureen R. Caguiat — Owner -->
       <div class="col-12 col-md-6 col-lg-4 personnel-animate personnel-animate-d1">
         <div class="person-card bg-white shadow-sm overflow-hidden h-100 d-flex flex-column">
-          <div class="person-photo-wrap position-relative overflow-hidden w-100 d-flex align-items-center justify-content-center bg-light">
-            <img src="assets/mau.jpg" alt="Maureen R. Caguiat" class="person-img-mau w-100 h-100 object-fit-cover position-relative z-2" />
-            <div class="person-photo-placeholder position-absolute inset-0 d-flex flex-column align-items-center justify-content-center gap-2 text-primary z-1 opacity-50">
-              <i class="bi bi-person-fill"></i>
-              <span class="text-uppercase fw-semibold">Photo coming soon</span>
+          <div
+            class="person-photo-wrap position-relative overflow-hidden w-100 d-flex align-items-center justify-content-center bg-light">
+            <img src="assets/mau.jpg" alt="Maureen R. Caguiat"
+              class="person-img-mau w-100 h-100 object-fit-cover position-relative z-2" />
+            <div
+              class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-2 text-primary z-1 opacity-50">
+              <i class="bi bi-person-fill" style="font-size:5rem;"></i>
+              <span class="text-uppercase fw-semibold ls-sm" style="font-size:0.78rem;">Photo coming soon</span>
             </div>
           </div>
-          <div class="person-role-bar w-100"></div>
-          <div class="person-info p-4 p-md-5 flex-grow-1 d-flex flex-column text-center">
-            <p class="person-name fw-bold text-dark mb-1">Maureen R. Caguiat</p>
-            <p class="person-role fw-bold text-primary mb-3 d-flex align-items-center justify-content-center gap-2">
+          <div class="w-100"></div>
+          <div class="p-4 p-md-5 flex-grow-1 d-flex flex-column text-center">
+            <p class="font-serif fw-bold text-dark mb-1" style="font-size:1.35rem;">Maureen R. Caguiat</p>
+            <p class="fw-bold text-primary mb-3 d-flex align-items-center justify-content-center gap-2"
+              style="font-size:0.85rem;min-height:40px;">
               <i class="bi bi-patch-check-fill small"></i>
               Owner
             </p>
-            <p class="person-description text-secondary mb-0">
+            <p class="text-secondary mb-0" style="font-size:0.875rem;line-height:1.75;">
               Maureen leads RentCar with passion and purpose. As the business owner, she drives the
               company's vision forward — ensuring every customer receives premium service, and that the
               family legacy built over generations continues to thrive.
             </p>
-            <a href="tel:+639179607070" class="person-contact-chip d-inline-flex align-items-center justify-content-center gap-2 bg-light text-primary fw-bold rounded-pill text-decoration-none mt-auto align-self-center">
+            <a href="tel:+639179607070"
+              class="person-contact-chip d-inline-flex align-items-center justify-content-center gap-2 bg-light text-primary fw-bold rounded-pill text-decoration-none mt-auto align-self-center">
               <i class="bi bi-telephone-fill small"></i> +09179607070
             </a>
           </div>
@@ -162,26 +153,31 @@
       <!-- Vladimir C. Legaspi — Customer Service Representative -->
       <div class="col-12 col-md-6 col-lg-4 personnel-animate personnel-animate-d2">
         <div class="person-card bg-white shadow-sm overflow-hidden h-100 d-flex flex-column">
-          <div class="person-photo-wrap position-relative overflow-hidden w-100 d-flex align-items-center justify-content-center bg-light">
-            <img src="assets/vlad.jpg" alt="Vladimir C. Legaspi" class="person-img-vlad w-100 h-100 object-fit-cover position-relative z-2" />
-            <div class="person-photo-placeholder position-absolute inset-0 d-flex flex-column align-items-center justify-content-center gap-2 text-primary z-1 opacity-50">
-              <i class="bi bi-person-fill"></i>
-              <span class="text-uppercase fw-semibold">Photo coming soon</span>
+          <div
+            class="person-photo-wrap position-relative overflow-hidden w-100 d-flex align-items-center justify-content-center bg-light">
+            <img src="assets/vlad.jpg" alt="Vladimir C. Legaspi"
+              class="person-img-vlad w-100 h-100 object-fit-cover position-relative z-2" />
+            <div
+              class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-2 text-primary z-1 opacity-50">
+              <i class="bi bi-person-fill" style="font-size:5rem;"></i>
+              <span class="text-uppercase fw-semibold ls-sm" style="font-size:0.78rem;">Photo coming soon</span>
             </div>
           </div>
-          <div class="person-role-bar w-100"></div>
-          <div class="person-info p-4 p-md-5 flex-grow-1 d-flex flex-column text-center">
-            <p class="person-name fw-bold text-dark mb-1">Vladimir C. Legaspi</p>
-            <p class="person-role fw-bold text-primary mb-3 d-flex align-items-center justify-content-center gap-2">
+          <div class="w-100"></div>
+          <div class="p-4 p-md-5 flex-grow-1 d-flex flex-column text-center">
+            <p class="font-serif fw-bold text-dark mb-1" style="font-size:1.35rem;">Vladimir C. Legaspi</p>
+            <p class="fw-bold text-primary mb-3 d-flex align-items-center justify-content-center gap-2"
+              style="font-size:0.85rem;min-height:40px;">
               <i class="bi bi-headset small"></i>
               Customer Service Representative
             </p>
-            <p class="person-description text-secondary mb-0">
+            <p class="text-secondary mb-0" style="font-size:0.875rem;line-height:1.75;">
               Vladimir is the friendly face of RentCar's customer experience. He handles inquiries,
               reservations, and concerns with professionalism and care — always going the extra mile to
               make sure every client leaves satisfied.
             </p>
-            <a href="tel:+639457363603" class="person-contact-chip d-inline-flex align-items-center justify-content-center gap-2 bg-light text-primary fw-bold rounded-pill text-decoration-none mt-auto align-self-center">
+            <a href="tel:+639457363603"
+              class="person-contact-chip d-inline-flex align-items-center justify-content-center gap-2 bg-light text-primary fw-bold rounded-pill text-decoration-none mt-auto align-self-center">
               <i class="bi bi-telephone-fill small"></i> +09457363603
             </a>
           </div>
