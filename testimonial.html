@@ -1,134 +1,103 @@
 <style>
-  /* ===== TESTIMONIALS ===== */
-  .testimonials-section {
-    padding: clamp(40px, 8vw, 80px) 0;
-    background-color: #fff;
-    color: #1a1a1a;
-  }
+  /* ── Unavoidable custom rules ── */
 
-  .testimonials-section h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #1a1a1a;
-    margin-bottom: 48px;
+  /* Serif font + fluid padding (no Bootstrap equivalent) */
+  .font-serif {
     font-family: 'Cormorant Garamond', serif;
   }
 
-  .testimonial-card {
-    background-color: #fff;
-    border: 1px solid #e4e4e4;
-    border-radius: 12px;
-    padding: 28px 24px;
-    height: 100%;
-    transition: box-shadow 0.2s ease;
+  .py-fluid {
+    padding-top: clamp(40px, 8vw, 80px);
+    padding-bottom: clamp(40px, 8vw, 80px);
   }
 
+  /* Card hover shadow (custom rgba value) */
   .testimonial-card:hover {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
   }
 
-  .testimonial-card .reviewer-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-
-  .testimonial-card .reviewer-name {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #1a1a1a;
-    margin: 0;
-    line-height: 1.3;
-  }
-
-  .testimonial-card .reviewer-role {
-    font-size: 0.85rem;
-    color: #6c757d;
-    margin: 2px 0 0;
-  }
-
-  .testimonial-card .review-text {
-    font-size: 0.92rem;
-    color: #444;
-    line-height: 1.7;
-    margin-top: 18px;
-    margin-bottom: 0;
-  }
-
+  /* Star color (outside Bootstrap palette) */
   .stars {
     color: #f5a623;
-    font-size: 0.85rem;
-    margin-top: 4px;
   }
 </style>
 
 <!-- ===== TESTIMONIALS ===== -->
-<section class="testimonials-section" id="testimonial-section">
+<section class="py-fluid bg-white" style="color:#1a1a1a;" id="testimonial-section">
   <div class="container">
-    <h2 class="text-center">Our Customers Saying</h2>
-    <div class="row g-4">
-      <div class="col-12 col-sm-6 col-lg-3">
-        <div class="testimonial-card">
-          <div class="d-flex align-items-center gap-3">
 
+    <h2 class="font-serif fs-1 fw-bold text-center mb-5" style="color:#1a1a1a;">Our Customers Saying</h2>
+
+    <div class="row g-4">
+
+      <!-- Adriana -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="testimonial-card bg-white border rounded-3 p-4 h-100 transition">
+          <div class="d-flex align-items-center gap-3">
             <div>
-              <p class="reviewer-name">Adriana</p>
-              <p class="reviewer-role">Customer</p>
-              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="fw-bold mb-0 lh-sm" style="font-size:1rem;color:#1a1a1a;">Adriana</p>
+              <p class="mb-0 mt-1 text-secondary" style="font-size:0.85rem;">Customer</p>
+              <div class="stars mt-1" style="font-size:0.85rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             </div>
           </div>
-          <p class="review-text">Renting from Rent Car was fantastic! I got a clean and comfortable Toyota
+          <p class="mb-0 mt-3" style="font-size:0.92rem;color:#444;line-height:1.7;">Renting from Rent Car was
+            fantastic! I got a clean and comfortable Toyota
             Vios that was perfect for my trip. The price was significantly better than other quotes I received.
           </p>
         </div>
       </div>
-      <div class="col-12 col-sm-6 col-lg-3">
-        <div class="testimonial-card">
-          <div class="d-flex align-items-center gap-3">
 
+      <!-- Aaron -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="testimonial-card bg-white border rounded-3 p-4 h-100">
+          <div class="d-flex align-items-center gap-3">
             <div>
-              <p class="reviewer-name">Aaron</p>
-              <p class="reviewer-role">Customer</p>
-              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="fw-bold mb-0 lh-sm" style="font-size:1rem;color:#1a1a1a;">Aaron</p>
+              <p class="mb-0 mt-1 text-secondary" style="font-size:0.85rem;">Customer</p>
+              <div class="stars mt-1" style="font-size:0.85rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             </div>
           </div>
-          <p class="review-text">Renting from Rent Car was a great experience! I got a clean and comfortable Isuzu Mux
+          <p class="mb-0 mt-3" style="font-size:0.92rem;color:#444;line-height:1.7;">Renting from Rent Car was a great
+            experience! I got a clean and comfortable Isuzu Mux
             that was perfect for my trip, and the price I paid was much better than the other quotes I received.
           </p>
         </div>
       </div>
-      <div class="col-12 col-sm-6 col-lg-3">
-        <div class="testimonial-card">
-          <div class="d-flex align-items-center gap-3">
 
+      <!-- Leslie -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="testimonial-card bg-white border rounded-3 p-4 h-100">
+          <div class="d-flex align-items-center gap-3">
             <div>
-              <p class="reviewer-name">Leslie</p>
-              <p class="reviewer-role">Customer</p>
-              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="fw-bold mb-0 lh-sm" style="font-size:1rem;color:#1a1a1a;">Leslie</p>
+              <p class="mb-0 mt-1 text-secondary" style="font-size:0.85rem;">Customer</p>
+              <div class="stars mt-1" style="font-size:0.85rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             </div>
           </div>
-          <p class="review-text">Renting from Rent Car was an excellent experience! I got a clean and comfortable Toyota
+          <p class="mb-0 mt-3" style="font-size:0.92rem;color:#444;line-height:1.7;">Renting from Rent Car was an
+            excellent experience! I got a clean and comfortable Toyota
             Hilux that was perfect for my trip, and the price was far better than the other quotes I received.
           </p>
         </div>
       </div>
-      <div class="col-12 col-sm-6 col-lg-3">
-        <div class="testimonial-card">
-          <div class="d-flex align-items-center gap-3">
 
+      <!-- Miles -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="testimonial-card bg-white border rounded-3 p-4 h-100">
+          <div class="d-flex align-items-center gap-3">
             <div>
-              <p class="reviewer-name">Miles</p>
-              <p class="reviewer-role">Customer</p>
-              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="fw-bold mb-0 lh-sm" style="font-size:1rem;color:#1a1a1a;">Miles</p>
+              <p class="mb-0 mt-1 text-secondary" style="font-size:0.85rem;">Customer</p>
+              <div class="stars mt-1" style="font-size:0.85rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             </div>
           </div>
-          <p class="review-text">Renting from Rent Car was a great experience! I got a clean and comfortable Toyota Hi
+          <p class="mb-0 mt-3" style="font-size:0.92rem;color:#444;line-height:1.7;">Renting from Rent Car was a great
+            experience! I got a clean and comfortable Toyota Hi
             Ace that was perfect for my trip, and the price was much better than the other quotes I received.
           </p>
         </div>
       </div>
+
     </div>
   </div>
 </section>
