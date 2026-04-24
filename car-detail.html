@@ -15,22 +15,28 @@
     rel="stylesheet" />
 
   <style>
-    /* ── BASE & DARK THEME (Inherited from index.html) ── */
+    /* ── ROOT VARIABLES ── */
+    :root {
+      --brand: #60a5fa;
+      --brand-dark: #3b82f6;
+      --brand-light: rgba(96, 165, 250, 0.1);
+    }
+
+    /* ── BASE BODY ── */
     body {
       font-family: 'DM Sans', sans-serif;
-      background-color: #03040a !important;
-      color: #e2e8f0 !important;
+      background-color: #03040a;
       background-image:
-        radial-gradient(circle at 50% -20%, rgba(34, 67, 232, 0.25) 0%, transparent 50%),
-        radial-gradient(circle at 100% 40%, rgba(91, 107, 171, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 0% 80%, rgba(34, 67, 232, 0.12) 0%, transparent 40%) !important;
-      background-attachment: fixed !important;
+        radial-gradient(circle at 50% -20%, rgba(34, 67, 232, .25) 0%, transparent 50%),
+        radial-gradient(circle at 100% 40%, rgba(91, 107, 171, .12) 0%, transparent 40%),
+        radial-gradient(circle at 0% 80%, rgba(34, 67, 232, .12) 0%, transparent 40%);
+      background-attachment: fixed;
       min-height: 100vh;
       font-size: 14px;
       overflow-x: hidden;
     }
 
-    /* Subtle grain texture overlay */
+    /* Grain texture overlay */
     body::after {
       content: "";
       position: fixed;
@@ -41,14 +47,15 @@
       z-index: 9999;
     }
 
-    /* ── BRAND COLORS ── */
-    :root {
-      --brand: #60a5fa;
-      /* Adjusted for dark theme */
-      --brand-dark: #3b82f6;
-      --brand-light: rgba(96, 165, 250, 0.1);
+    /* ── GLASSMORPHISM BASE ── */
+    .glass {
+      background: rgba(255, 255, 255, 0.03) !important;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .3) !important;
     }
 
+    /* ── BRAND UTILITIES ── */
     .text-brand {
       color: var(--brand) !important;
     }
@@ -57,75 +64,11 @@
       background: var(--brand) !important;
     }
 
-    .border-brand {
-      border-color: var(--brand) !important;
-    }
-
-    /* ── GLASSMORPHISM & THEME OVERRIDES ── */
-    .detail-nav,
-    .gallery-grid,
-    .booking-card,
-    .similar-card,
-    .host-avatar,
-    .reviewer-avatar,
-    .spec-chip,
-    .car-class-tag,
-    .include-icon,
-    .card-info-icon,
-    .share-btn,
-    .photo-modal,
-    .trip-block,
-    .savings-box {
-      background: rgba(255, 255, 255, 0.03) !important;
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1) !important;
-      color: #ffffff !important;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
-    }
-
-    .bg-white,
-    .bg-light {
-      background: transparent !important;
-    }
-
-    /* Typography & Visibility Overrides */
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    .car-title,
-    .fw-bold,
-    .text-dark,
-    .text-black {
-      color: #ffffff !important;
-    }
-
-    .text-secondary,
-    .text-muted,
-    p,
-    .small,
-    label {
-      color: #cbd5e1 !important;
-    }
-
-    /* Global Icon Visibility */
-    i,
-    .bi {
-      vertical-align: middle;
-      filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.5));
-    }
-
-    .text-warning,
-    .bi-star-fill {
-      color: #fbbf24 !important;
-      /* Brighter Amber/Yellow */
-    }
-
     /* ── NAVBAR ── */
     .detail-nav {
-      background: rgba(3, 4, 10, 0.8) !important;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+      background: rgba(3, 4, 10, .8) !important;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, .1) !important;
     }
 
     .back-btn {
@@ -143,7 +86,6 @@
       font-family: 'Cormorant Garamond', serif;
       font-weight: 700;
       font-size: 1.25rem;
-      color: #ffffff !important;
     }
 
     /* ── GALLERY GRID (CSS Grid – no Bootstrap equivalent) ── */
@@ -200,7 +142,7 @@
       }
     }
 
-    /* ── WISHLIST & VIEW PHOTOS BTNS (absolute-positioned, no Bootstrap equivalent) ── */
+    /* ── WISHLIST BTN (absolute-positioned) ── */
     .wishlist-btn {
       position: absolute;
       top: 10px;
@@ -229,6 +171,7 @@
       transform: scale(1.12);
     }
 
+    /* ── VIEW PHOTOS BTN (absolute-positioned) ── */
     .view-photos-btn {
       position: absolute;
       bottom: 12px;
@@ -252,7 +195,7 @@
       background: #f0f2f8;
     }
 
-    /* ── PHOTO MODAL (full-screen, fixed – no Bootstrap equivalent) ── */
+    /* ── PHOTO MODAL (full-screen fixed) ── */
     .photo-modal {
       display: none;
       position: fixed;
@@ -318,7 +261,7 @@
       font-weight: 500;
     }
 
-    /* Glow lines (purely decorative SVG-like effects) */
+    /* Glow decorative lines */
     .glow-bg {
       position: absolute;
       inset: 0;
@@ -414,7 +357,7 @@
       color: #ff003c;
     }
 
-    /* Podium (complex 3D-like ellipse effect) */
+    /* Podium */
     .podium-wrap {
       position: absolute;
       bottom: -6%;
@@ -508,140 +451,34 @@
       }
     }
 
-    /* ── HOST STAR BADGE (tiny inline pill) ── */
-    .host-star-badge {
-      background: rgba(91, 107, 171, .1);
-      color: var(--brand);
-      font-size: .72rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 20px;
+    /* ── BOOKING CARD sticky ── */
+    .booking-card {
+      position: sticky;
+      top: 74px;
     }
 
-    /* ── SPEC CHIPS ── */
-    .spec-chip {
-      border: 1.5px solid #e5e7eb;
-      border-radius: 30px;
-      padding: 6px 14px;
-      font-size: .8rem;
-      font-weight: 500;
+    @media (max-width: 900px) {
+      .booking-card {
+        position: static;
+      }
     }
 
-    /* ── AVATAR ── */
-    .host-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
-      flex-shrink: 0;
-    }
-
-    /* ── CAR CLASS TAG ── */
-    .car-class-tag {
-      border: 1.5px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 5px 12px;
-      font-size: .78rem;
-      font-weight: 600;
-    }
-
-    /* ── SECTION DIVIDER (slightly darker than Bootstrap default) ── */
-    .sec-divider {
-      border: none;
-      border-top: 1.5px solid #9ca3af;
-      margin: 22px 0;
-    }
-
-    /* ── INCLUDE ICON ── */
-    .include-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #f3f4f6;
-      font-size: 1.05rem;
-      color: var(--brand);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* ── EXTRAS ── */
-    .extras-price {
-      font-weight: 700;
-      color: var(--brand);
-      white-space: nowrap;
-    }
-
-    .extras-add {
-      font-size: .75rem;
-      font-weight: 700;
-      color: var(--brand);
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 0;
-      text-decoration: underline;
-    }
-
-    /* ── RATING BARS ── */
-    .rating-bar-label {
-      width: 110px;
-      flex-shrink: 0;
-    }
-
-    .rating-bar-track {
-      flex: 1;
-      height: 6px;
-      background: #e5e7eb;
-      border-radius: 3px;
-      overflow: hidden;
-    }
-
-    .rating-bar-fill {
-      height: 100%;
-      background: var(--brand);
-      border-radius: 3px;
-    }
-
-    .rating-bar-val {
-      width: 26px;
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    /* ── REVIEWER AVATAR ── */
-    .reviewer-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #dde3f8;
-      color: var(--brand);
-      font-weight: 700;
-      font-size: .85rem;
-      flex-shrink: 0;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* ── MAP ── */
-    .map-wrap {
-      border-radius: 14px;
-      overflow: hidden;
-      height: 250px;
-      background: #e5e7eb;
-    }
-
-    .map-wrap iframe {
+    /* ── TRIP BLOCK ── */
+    .trip-block input,
+    .trip-block select {
+      background: transparent !important;
+      color: #ffffff !important;
+      border: none !important;
+      outline: none !important;
       width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
     }
 
-    /* ── SIMILAR CARS SCROLL ── */
+    .trip-block option {
+      background: #1a1d2e;
+      color: #ffffff;
+    }
+
+    /* ── SIMILAR SCROLL (horizontal scroll) ── */
     .similar-scroll {
       display: flex;
       gap: 14px;
@@ -662,12 +499,7 @@
     .similar-card {
       flex: 0 0 220px;
       scroll-snap-align: start;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: box-shadow .2s;
-    }
-
-    .similar-card:hover {
-      box-shadow: 0 6px 20px rgba(91, 107, 171, .14);
+      cursor: pointer;
     }
 
     .similar-card img {
@@ -677,170 +509,44 @@
       display: block;
     }
 
-    /* ── BOOKING CARD ── */
-    .booking-card {
-      border: 1.5px solid #e5e7eb;
-      border-radius: 16px;
-      position: sticky;
-      top: 74px;
-      box-shadow: 0 4px 24px rgba(91, 107, 171, .09);
+    /* ── RATING BARS ── */
+    .rating-bar-label {
+      width: 110px;
+      flex-shrink: 0;
     }
 
-    .price-total {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #ffffff !important;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .trip-block input,
-    .trip-block select {
-      background: transparent !important;
-      color: #ffffff !important;
-      border: none !important;
-      outline: none !important;
-      width: 100%;
-    }
-
-    .trip-block option {
-      background: #1a1d2e;
-      color: #ffffff;
-    }
-
-    .trip-block {
-      border: 1.5px solid #e5e7eb;
-      border-radius: 10px;
+    .rating-bar-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, .1);
+      border-radius: 3px;
       overflow: hidden;
     }
 
-    .trip-field {
-      border-right: 1px solid #e5e7eb;
-      padding: 10px 12px;
-    }
-
-    .trip-field:last-child {
-      border-right: none;
-    }
-
-    .trip-field label {
-      font-size: .68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .4px;
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .trip-field input,
-    .trip-field select {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-family: 'DM Sans', sans-serif;
-      font-size: .82rem;
-      font-weight: 600;
-      color: #ffffff !important;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .trip-location {
-      border-top: 1px solid #e5e7eb;
-      padding: 10px 12px;
-    }
-
-    .trip-location label {
-      font-size: .68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .4px;
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .trip-location input {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-family: 'DM Sans', sans-serif;
-      font-size: .82rem;
-      color: #ffffff !important;
-      background: transparent;
-    }
-
-    .savings-box {
-      background: var(--brand-light);
-      border-radius: 10px;
-      padding: 10px 14px;
-    }
-
-    .savings-badge {
+    .rating-bar-fill {
+      height: 100%;
       background: var(--brand);
-      color: #fff;
-      font-size: .7rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: 3px;
     }
 
-    .btn-continue {
-      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: .92rem;
-      transition: opacity .2s, transform .15s, box-shadow .2s;
-    }
-
-    .btn-continue:hover {
-      opacity: .9;
-      transform: translateY(-1px);
-      box-shadow: 0 5px 18px rgba(91, 107, 171, .35);
-    }
-
-    .card-info-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: #f3f4f6;
-      font-size: .9rem;
-      color: var(--brand);
+    .rating-bar-val {
+      width: 26px;
+      text-align: right;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .dist-big {
-      font-size: 1.4rem;
-      font-weight: 700;
-      line-height: 1;
+    /* ── MAP ── */
+    .map-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      height: 250px;
     }
 
-    .share-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1.5px solid #e5e7eb;
-      background: #fff;
-      font-size: .88rem;
-      cursor: pointer;
-      transition: border-color .2s, color .2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .share-btn:hover {
-      border-color: var(--brand);
-      color: var(--brand);
-    }
-
-    /* ── BOOKING CARD RESPONSIVE ── */
-    @media (max-width: 900px) {
-      .booking-card {
-        position: static;
-      }
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
     }
 
     /* ── ANIMATIONS ── */
@@ -874,7 +580,7 @@
   </style>
 </head>
 
-<body>
+<body class="text-light">
 
   <!-- NAVBAR -->
   <nav class="detail-nav navbar sticky-top py-0" style="z-index:200;">
@@ -888,7 +594,7 @@
 
   <div class="container-xl px-3 px-md-4 py-4 pb-5">
 
-    <!-- PHOTO MODAL (SHOWCASE) -->
+    <!-- PHOTO MODAL -->
     <div id="photo-modal" class="photo-modal">
       <div class="glow-bg">
         <div class="glow-line t-left"></div>
@@ -944,16 +650,18 @@
       <div class="col-12 col-lg-8 fu fu1">
 
         <!-- Title -->
-        <h1 class="car-title mb-1" id="car-title">Loading…</h1>
+        <h1 class="car-title mb-1 text-white" id="car-title">Loading…</h1>
         <div class="d-flex flex-wrap align-items-center gap-2 mb-3 text-secondary" style="font-size:.82rem;">
           <span id="car-year-cat"></span>
-          <span class="text-secondary opacity-50">·</span>
-          <span class="fw-semibold text-dark d-inline-flex align-items-center gap-1">
+          <span class="opacity-50">·</span>
+          <span class="fw-semibold text-white d-inline-flex align-items-center gap-1">
             <i class="bi bi-star-fill text-warning" style="font-size:.85rem;"></i>&nbsp;<span id="car-rating">5.0</span>
           </span>
           <span id="car-trips">(7 trips)</span>
-          <span class="text-secondary opacity-50">·</span>
-          <span class="host-star-badge d-inline-flex align-items-center gap-1">
+          <span class="opacity-50">·</span>
+          <!-- Host star badge -->
+          <span class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill fw-bold text-brand"
+            style="font-size:.72rem; background:rgba(91,107,171,.1);">
             <i class="bi bi-person-check-fill"></i>&nbsp;All-Star Host
           </span>
         </div>
@@ -963,73 +671,79 @@
 
         <!-- Hosted by -->
         <div class="d-flex align-items-center gap-2 mb-1" style="font-size:.85rem;">
-          <img src="/assets/logo.webp" alt="RentCar Team" class="host-avatar"
-            style="object-fit:cover;background:transparent;">
+          <img src="/assets/logo.webp" alt="RentCar Team" class="rounded-circle flex-shrink-0"
+            style="width:38px;height:38px;object-fit:cover;background:transparent;">
           <div>
-            <div class="fw-semibold" style="font-size:.82rem;">Hosted by</div>
+            <div class="fw-semibold text-white" style="font-size:.82rem;">Hosted by</div>
             <div class="text-secondary" style="font-size:.82rem;">RentCar Team &nbsp;·&nbsp; All-Star Host</div>
           </div>
         </div>
         <div class="mt-2 mb-1">
-          <span class="car-class-tag d-inline-flex align-items-center gap-1 text-dark">
+          <span
+            class="d-inline-flex align-items-center gap-1 border border-secondary rounded-2 px-3 py-1 text-white fw-semibold"
+            style="font-size:.78rem;">
             <i class="bi bi-tag"></i> <span id="car-class-label">Deluxe class</span>
           </span>
         </div>
 
-        <hr class="sec-divider" />
+        <hr class="border-secondary my-4" />
 
         <!-- VEHICLE FEATURES -->
-        <div class="fw-bold mb-3" style="font-size:1.05rem;">Vehicle features</div>
+        <div class="fw-bold mb-3 text-white" style="font-size:1.05rem;">Vehicle features</div>
         <div class="row g-0">
           <div class="col-6 pe-3">
             <div class="text-uppercase fw-bold text-secondary mb-2" style="font-size:.78rem;letter-spacing:.4px;">Safety
             </div>
-            <div class="text-dark py-1" style="font-size:.83rem;">Adaptive cruise control</div>
-            <div class="text-dark py-1" style="font-size:.83rem;">All-wheel drive</div>
-            <div class="text-dark py-1" style="font-size:.83rem;">Backup camera</div>
-            <div class="text-dark py-1" style="font-size:.83rem;">Blind spot warning</div>
+            <div class="text-light py-1" style="font-size:.83rem;">Adaptive cruise control</div>
+            <div class="text-light py-1" style="font-size:.83rem;">All-wheel drive</div>
+            <div class="text-light py-1" style="font-size:.83rem;">Backup camera</div>
+            <div class="text-light py-1" style="font-size:.83rem;">Blind spot warning</div>
           </div>
           <div class="col-6">
             <div class="text-uppercase fw-bold text-secondary mb-2" style="font-size:.78rem;letter-spacing:.4px;">Device
               connectivity</div>
-            <div class="text-dark py-1" style="font-size:.83rem;">Android Auto</div>
-            <div class="text-dark py-1" style="font-size:.83rem;">Apple CarPlay</div>
-            <div class="text-dark py-1" style="font-size:.83rem;">Bluetooth</div>
-            <div class="text-dark py-1" style="font-size:.83rem;">USB charger</div>
+            <div class="text-light py-1" style="font-size:.83rem;">Android Auto</div>
+            <div class="text-light py-1" style="font-size:.83rem;">Apple CarPlay</div>
+            <div class="text-light py-1" style="font-size:.83rem;">Bluetooth</div>
+            <div class="text-light py-1" style="font-size:.83rem;">USB charger</div>
           </div>
         </div>
-        <button
-          class="d-inline-flex align-items-center gap-1 mt-2 bg-transparent border-0 p-0 fw-semibold text-decoration-underline"
-          style="font-size:.82rem;" onclick="alert('Full features list coming soon!')">
 
-        </button>
-
-        <hr class="sec-divider" />
+        <hr class="border-secondary my-4" />
 
         <!-- INCLUDED IN THE PRICE -->
-        <div class="fw-bold mb-3" style="font-size:1.05rem;">Included in the price</div>
+        <div class="fw-bold mb-3 text-white" style="font-size:1.05rem;">Included in the price</div>
         <div class="text-uppercase fw-bold text-secondary mb-2 mt-1" style="font-size:.78rem;letter-spacing:.4px;">
           Convenience</div>
 
         <div class="d-flex align-items-start gap-3 mb-3">
-          <div class="include-icon"><i class="bi bi-speedometer"></i></div>
+          <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0 text-brand"
+            style="width:36px;height:36px;background:rgba(96,165,250,.1);font-size:1.05rem;">
+            <i class="bi bi-speedometer"></i>
+          </div>
           <div>
-            <strong class="d-block" style="font-size:.85rem;">Skip the mileage counter</strong>
+            <strong class="d-block text-white" style="font-size:.85rem;">Skip the mileage counter</strong>
             <span class="text-secondary" style="font-size:.78rem;">Use the app for pickup and return here options</span>
           </div>
         </div>
         <div class="d-flex align-items-start gap-3 mb-3">
-          <div class="include-icon"><i class="bi bi-person-plus-fill"></i></div>
+          <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0 text-brand"
+            style="width:36px;height:36px;background:rgba(96,165,250,.1);font-size:1.05rem;">
+            <i class="bi bi-person-plus-fill"></i>
+          </div>
           <div>
-            <strong class="d-block" style="font-size:.85rem;">Add additional drivers for free</strong>
+            <strong class="d-block text-white" style="font-size:.85rem;">Add additional drivers for free</strong>
             <span class="text-secondary" style="font-size:.78rem;">All additional drivers must be approved by the
               host</span>
           </div>
         </div>
         <div class="d-flex align-items-start gap-3 mb-3">
-          <div class="include-icon"><i class="bi bi-clock-history"></i></div>
+          <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0 text-brand"
+            style="width:36px;height:36px;background:rgba(96,165,250,.1);font-size:1.05rem;">
+            <i class="bi bi-clock-history"></i>
+          </div>
           <div>
-            <strong class="d-block" style="font-size:.85rem;">30-minute return grace period</strong>
+            <strong class="d-block text-white" style="font-size:.85rem;">30-minute return grace period</strong>
             <span class="text-secondary" style="font-size:.78rem;">No need to stress about your trip timeline as long as
               your return is less than 30 minutes late</span>
           </div>
@@ -1038,59 +752,71 @@
         <div class="text-uppercase fw-bold text-secondary mb-2" style="font-size:.78rem;letter-spacing:.4px;">Peace of
           mind</div>
         <div class="d-flex align-items-start gap-3 mb-3">
-          <div class="include-icon"><i class="bi bi-droplet-half"></i></div>
-          <div><strong class="d-block" style="font-size:.85rem;">No car wash necessary, but keep the vehicle
+          <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0 text-brand"
+            style="width:36px;height:36px;background:rgba(96,165,250,.1);font-size:1.05rem;">
+            <i class="bi bi-droplet-half"></i>
+          </div>
+          <div><strong class="d-block text-white" style="font-size:.85rem;">No car wash necessary, but keep the vehicle
               tidy</strong></div>
         </div>
         <div class="d-flex align-items-start gap-3 mb-3">
-          <div class="include-icon"><i class="bi bi-shield-check"></i></div>
-          <div><strong class="d-block" style="font-size:.85rem;">Free access to 24/7 roadside assistance</strong></div>
+          <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0 text-brand"
+            style="width:36px;height:36px;background:rgba(96,165,250,.1);font-size:1.05rem;">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <div><strong class="d-block text-white" style="font-size:.85rem;">Free access to 24/7 roadside
+              assistance</strong></div>
         </div>
 
-        <hr class="sec-divider" />
+        <hr class="border-secondary my-4" />
 
         <!-- EXTRAS -->
-        <div class="fw-bold mb-2" style="font-size:1.05rem;">Extras</div>
+        <div class="fw-bold mb-2 text-white" style="font-size:1.05rem;">Extras</div>
         <p class="text-secondary mb-3" style="font-size:.8rem;">Add optional Extras as you go at checkout.</p>
 
-        <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="font-size:.83rem;">
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom border-secondary"
+          style="font-size:.83rem;">
           <div>
-            <div class="fw-semibold">Phone mount</div>
+            <div class="fw-semibold text-white">Phone mount</div>
             <div class="text-secondary" style="font-size:.75rem;">Stay safe and hands-free while driving</div>
           </div>
           <div class="d-flex align-items-center gap-2">
-            <span class="extras-price">₱150</span>
-            <button class="extras-add">Add</button>
+            <span class="fw-bold text-brand text-nowrap">₱150</span>
+            <button class="bg-transparent border-0 p-0 fw-bold text-brand text-decoration-underline"
+              style="font-size:.75rem;">Add</button>
           </div>
         </div>
-        <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="font-size:.83rem;">
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom border-secondary"
+          style="font-size:.83rem;">
           <div>
-            <div class="fw-semibold">Child safety seat</div>
+            <div class="fw-semibold text-white">Child safety seat</div>
             <div class="text-secondary" style="font-size:.75rem;">Secure seating for children under 12</div>
           </div>
           <div class="d-flex align-items-center gap-2">
-            <span class="extras-price">₱300</span>
-            <button class="extras-add">Add</button>
+            <span class="fw-bold text-brand text-nowrap">₱300</span>
+            <button class="bg-transparent border-0 p-0 fw-bold text-brand text-decoration-underline"
+              style="font-size:.75rem;">Add</button>
           </div>
         </div>
         <div class="d-flex justify-content-between align-items-center py-2" style="font-size:.83rem;">
           <div>
-            <div class="fw-semibold">Toll transponder</div>
+            <div class="fw-semibold text-white">Toll transponder</div>
             <div class="text-secondary" style="font-size:.75rem;">Seamless toll payments on expressways</div>
           </div>
           <div class="d-flex align-items-center gap-2">
-            <span class="extras-price">₱100</span>
-            <button class="extras-add">Add</button>
+            <span class="fw-bold text-brand text-nowrap">₱100</span>
+            <button class="bg-transparent border-0 p-0 fw-bold text-brand text-decoration-underline"
+              style="font-size:.75rem;">Add</button>
           </div>
         </div>
 
-        <hr class="sec-divider" />
+        <hr class="border-secondary my-4" />
 
         <!-- RATINGS & REVIEWS -->
-        <div class="fw-bold mb-3" style="font-size:1.05rem;">Ratings and reviews</div>
+        <div class="fw-bold mb-3 text-white" style="font-size:1.05rem;">Ratings and reviews</div>
         <div class="d-flex align-items-center gap-4 mb-3">
           <div>
-            <div class="dist-big">5.0</div>
+            <div class="fw-bold text-white lh-1" style="font-size:1.4rem;">5.0</div>
             <div class="d-flex gap-1 my-1">
               <i class="bi bi-star-fill text-warning"></i>
               <i class="bi bi-star-fill text-warning"></i>
@@ -1104,62 +830,65 @@
 
         <div class="mb-3">
           <div class="d-flex align-items-center gap-2 mb-2" style="font-size:.78rem;">
-            <span class="rating-bar-label text-dark">Cleanliness</span>
+            <span class="rating-bar-label text-light">Cleanliness</span>
             <div class="rating-bar-track">
               <div class="rating-bar-fill" style="width:100%"></div>
             </div>
-            <span class="rating-bar-val text-dark">5/5</span>
+            <span class="rating-bar-val text-light">5/5</span>
           </div>
           <div class="d-flex align-items-center gap-2 mb-2" style="font-size:.78rem;">
-            <span class="rating-bar-label text-dark">Maintenance</span>
+            <span class="rating-bar-label text-light">Maintenance</span>
             <div class="rating-bar-track">
               <div class="rating-bar-fill" style="width:100%"></div>
             </div>
-            <span class="rating-bar-val text-dark">5/5</span>
+            <span class="rating-bar-val text-light">5/5</span>
           </div>
           <div class="d-flex align-items-center gap-2 mb-2" style="font-size:.78rem;">
-            <span class="rating-bar-label text-dark">Communication</span>
+            <span class="rating-bar-label text-light">Communication</span>
             <div class="rating-bar-track">
               <div class="rating-bar-fill" style="width:100%"></div>
             </div>
-            <span class="rating-bar-val text-dark">5/5</span>
+            <span class="rating-bar-val text-light">5/5</span>
           </div>
           <div class="d-flex align-items-center gap-2 mb-2" style="font-size:.78rem;">
-            <span class="rating-bar-label text-dark">Convenience</span>
+            <span class="rating-bar-label text-light">Convenience</span>
             <div class="rating-bar-track">
               <div class="rating-bar-fill" style="width:96%"></div>
             </div>
-            <span class="rating-bar-val text-dark">4.8</span>
+            <span class="rating-bar-val text-light">4.8</span>
           </div>
           <div class="d-flex align-items-center gap-2 mb-2" style="font-size:.78rem;">
-            <span class="rating-bar-label text-dark">Accuracy</span>
+            <span class="rating-bar-label text-light">Accuracy</span>
             <div class="rating-bar-track">
               <div class="rating-bar-fill" style="width:100%"></div>
             </div>
-            <span class="rating-bar-val text-dark">5/5</span>
+            <span class="rating-bar-val text-light">5/5</span>
           </div>
         </div>
 
         <div id="reviews-container"></div>
 
-        <hr class="sec-divider" />
+        <hr class="border-secondary my-4" />
 
         <!-- RULES OF THE ROAD -->
-        <div class="fw-bold mb-2" style="font-size:1.05rem;">Rules of the road</div>
-        <div class="d-flex align-items-center gap-3 py-2 border-bottom" style="font-size:.83rem;color:#cbd5e1;">
-          <i class="bi bi-x-circle text-secondary fs-6 flex-shrink-0"></i>
+        <div class="fw-bold mb-2 text-white" style="font-size:1.05rem;">Rules of the road</div>
+        <div class="d-flex align-items-center gap-3 py-2 border-bottom border-secondary text-secondary"
+          style="font-size:.83rem;">
+          <i class="bi bi-x-circle fs-6 flex-shrink-0"></i>
           No smoking allowed — Smoking in the vehicle incurs an up to ₱5,000 fine.
         </div>
-        <div class="d-flex align-items-center gap-3 py-2 border-bottom" style="font-size:.83rem;color:#cbd5e1;">
-          <i class="bi bi-shield-x text-secondary fs-6 flex-shrink-0"></i>
+        <div class="d-flex align-items-center gap-3 py-2 border-bottom border-secondary text-secondary"
+          style="font-size:.83rem;">
+          <i class="bi bi-shield-x fs-6 flex-shrink-0"></i>
           Keep the vehicle city — Driving outside metro/nearby provinces requires prior approval.
         </div>
-        <div class="d-flex align-items-center gap-3 py-2 border-bottom" style="font-size:.83rem;color:#cbd5e1;">
-          <i class="bi bi-fuel-pump text-secondary fs-6 flex-shrink-0"></i>
+        <div class="d-flex align-items-center gap-3 py-2 border-bottom border-secondary text-secondary"
+          style="font-size:.83rem;">
+          <i class="bi bi-fuel-pump fs-6 flex-shrink-0"></i>
           Return with fuel — Return the car with the same fuel level as received.
         </div>
-        <div class="d-flex align-items-center gap-3 py-2" style="font-size:.83rem;color:#cbd5e1;">
-          <i class="bi bi-speedometer2 text-secondary fs-6 flex-shrink-0"></i>
+        <div class="d-flex align-items-center gap-3 py-2 text-secondary" style="font-size:.83rem;">
+          <i class="bi bi-speedometer2 fs-6 flex-shrink-0"></i>
           No reckless driving — Observe speed limits and traffic regulations at all times.
         </div>
 
@@ -1167,26 +896,31 @@
 
       <!-- ════ RIGHT BOOKING CARD ════ -->
       <div class="col-12 col-lg-4 fu fu2">
-        <div class="booking-card p-4">
+        <div class="booking-card glass rounded-4 p-4">
 
           <!-- Price -->
           <div class="d-flex align-items-baseline gap-2 mb-1">
             <span class="text-secondary text-decoration-line-through" style="font-size:.9rem;" id="price-old"></span>
-            <span class="price-total text-dark" id="price-new">₱0</span>
+            <span class="fw-bold text-white text-decoration-underline text-underline-offset-2"
+              style="font-size:1.4rem; text-underline-offset:3px;" id="price-new">₱0</span>
           </div>
           <div class="text-secondary mb-3" style="font-size:.72rem;">Before taxes &amp; fees</div>
 
           <!-- Your Trip -->
-          <div class="text-uppercase fw-bold mb-2" style="font-size:.75rem;letter-spacing:.5px;">Your trip</div>
-          <div class="trip-block mb-2">
+          <div class="text-uppercase fw-bold mb-2 text-secondary" style="font-size:.75rem;letter-spacing:.5px;">Your
+            trip</div>
+          <div class="trip-block glass rounded-3 mb-2">
             <div class="row g-0">
-              <div class="col-6 trip-field">
-                <label for="start-date">Start</label>
-                <input type="date" id="start-date" />
+              <div class="col-6 p-3 border-end border-secondary">
+                <label for="start-date" class="d-block text-secondary text-uppercase fw-bold mb-1"
+                  style="font-size:.68rem;letter-spacing:.4px;">Start</label>
+                <input type="date" id="start-date" class="fw-semibold"
+                  style="font-family:'DM Sans',sans-serif;font-size:.82rem;" />
               </div>
-              <div class="col-6 trip-field">
-                <label for="start-time">Time</label>
-                <select id="start-time">
+              <div class="col-6 p-3">
+                <label for="start-time" class="d-block text-secondary text-uppercase fw-bold mb-1"
+                  style="font-size:.68rem;letter-spacing:.4px;">Time</label>
+                <select id="start-time" class="fw-semibold" style="font-family:'DM Sans',sans-serif;font-size:.82rem;">
                   <option>08:00</option>
                   <option>09:00</option>
                   <option>10:00</option>
@@ -1201,14 +935,17 @@
                 </select>
               </div>
             </div>
-            <div class="row g-0 border-top">
-              <div class="col-6 trip-field">
-                <label for="end-date">End</label>
-                <input type="date" id="end-date" />
+            <div class="row g-0 border-top border-secondary">
+              <div class="col-6 p-3 border-end border-secondary">
+                <label for="end-date" class="d-block text-secondary text-uppercase fw-bold mb-1"
+                  style="font-size:.68rem;letter-spacing:.4px;">End</label>
+                <input type="date" id="end-date" class="fw-semibold"
+                  style="font-family:'DM Sans',sans-serif;font-size:.82rem;" />
               </div>
-              <div class="col-6 trip-field">
-                <label for="end-time">Time</label>
-                <select id="end-time">
+              <div class="col-6 p-3">
+                <label for="end-time" class="d-block text-secondary text-uppercase fw-bold mb-1"
+                  style="font-size:.68rem;letter-spacing:.4px;">Time</label>
+                <select id="end-time" class="fw-semibold" style="font-family:'DM Sans',sans-serif;font-size:.82rem;">
                   <option>08:00</option>
                   <option>09:00</option>
                   <option>10:00</option>
@@ -1223,76 +960,100 @@
                 </select>
               </div>
             </div>
-            <div class="trip-location">
-              <label for="trip-location">Location</label>
-              <input type="text" id="trip-location" placeholder="e.g. Cebu City, PH" />
+            <div class="p-3 border-top border-secondary">
+              <label for="trip-location" class="d-block text-secondary text-uppercase fw-bold mb-1"
+                style="font-size:.68rem;letter-spacing:.4px;">Location</label>
+              <input type="text" id="trip-location" placeholder="e.g. Cebu City, PH"
+                style="font-family:'DM Sans',sans-serif;font-size:.82rem;" />
             </div>
           </div>
 
           <!-- Trip Savings -->
-          <div class="savings-box d-flex align-items-center gap-2 mb-3">
-            <span class="savings-badge flex-shrink-0">5+ day</span>
+          <div class="d-flex align-items-center gap-2 rounded-3 p-3 mb-3" style="background:var(--brand-light);">
+            <span class="badge fw-bold flex-shrink-0 text-white" style="background:var(--brand);font-size:.7rem;">5+
+              day</span>
             <span style="font-size:.78rem;color:#cbd5e1;">discount &nbsp;<strong class="text-brand">₱7%</strong></span>
           </div>
 
           <!-- Continue -->
-          <button class="btn-continue btn btn-primary w-100 py-3 mb-3 text-white border-0" id="btn-continue"
-            onclick="confirmBooking()">
+          <button class="btn w-100 py-3 mb-3 text-white border-0 fw-bold rounded-3" id="btn-continue"
+            onclick="confirmBooking()"
+            style="background:linear-gradient(135deg,var(--brand),var(--brand-dark));font-size:.92rem;transition:opacity .2s,transform .15s,box-shadow .2s;"
+            onmouseover="this.style.opacity='.9';this.style.transform='translateY(-1px)'"
+            onmouseout="this.style.opacity='1';this.style.transform='translateY(0)'">
             Continue
           </button>
 
           <!-- Info rows -->
-          <div class="d-flex align-items-start gap-3 py-3 border-bottom">
-            <div class="card-info-icon"><i class="bi bi-x-circle"></i></div>
+          <div class="d-flex align-items-start gap-3 py-3 border-bottom border-secondary">
+            <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0 text-brand"
+              style="width:30px;height:30px;background:rgba(96,165,250,.1);font-size:.9rem;">
+              <i class="bi bi-x-circle"></i>
+            </div>
             <div>
-              <div class="fw-bold mb-1" style="font-size:.8rem;">Cancellation policy</div>
-              <div style="font-size:.73rem;color:#cbd5e1;line-height:1.45;">
+              <div class="fw-bold mb-1 text-white" style="font-size:.8rem;">Cancellation policy</div>
+              <div class="text-secondary lh-base" style="font-size:.73rem;">
                 <strong class="text-success">Free cancellation</strong><br>
                 Full refund within 24 hours of booking. More cancellation policy options available at checkout.
               </div>
             </div>
           </div>
 
-          <div class="d-flex align-items-start gap-3 py-3 border-bottom">
-            <div class="card-info-icon"><i class="bi bi-credit-card"></i></div>
+          <div class="d-flex align-items-start gap-3 py-3 border-bottom border-secondary">
+            <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0 text-brand"
+              style="width:30px;height:30px;background:rgba(96,165,250,.1);font-size:.9rem;">
+              <i class="bi bi-credit-card"></i>
+            </div>
             <div>
-              <div class="fw-bold mb-1" style="font-size:.8rem;">Payment options</div>
-              <div style="font-size:.73rem;color:#cbd5e1;line-height:1.45;">
-                <strong>Flexible payment</strong><br>
+              <div class="fw-bold mb-1 text-white" style="font-size:.8rem;">Payment options</div>
+              <div class="text-secondary lh-base" style="font-size:.73rem;">
+                <strong class="text-white">Flexible payment</strong><br>
                 ₱0 due now when you choose the flexible payment option at checkout.
               </div>
             </div>
           </div>
 
           <div class="d-flex align-items-start gap-3 py-3">
-            <div class="card-info-icon"><i class="bi bi-signpost-split"></i></div>
+            <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0 text-brand"
+              style="width:30px;height:30px;background:rgba(96,165,250,.1);font-size:.9rem;">
+              <i class="bi bi-signpost-split"></i>
+            </div>
             <div class="flex-grow-1">
-              <div class="fw-bold mb-1" style="font-size:.8rem;">Distance included</div>
+              <div class="fw-bold mb-1 text-white" style="font-size:.8rem;">Distance included</div>
               <div class="d-flex align-items-baseline gap-1 my-1">
-                <span class="dist-big" id="dist-km">600</span>
+                <span class="fw-bold text-white lh-1" style="font-size:1.4rem;" id="dist-km">600</span>
                 <span class="text-secondary" style="font-size:.75rem;">km</span>
               </div>
-              <div style="font-size:.73rem;color:#cbd5e1;line-height:1.45;">
+              <div class="text-secondary lh-base" style="font-size:.73rem;">
                 ₱7.75/km for additional km driven<br><span>Max distance limit</span>
               </div>
             </div>
           </div>
 
           <!-- Share / Report -->
-          <div class="border-top pt-3 mt-1">
-            <div class="fw-bold mb-2" style="font-size:.75rem;">Add to favorites</div>
+          <div class="border-top border-secondary pt-3 mt-1">
+            <div class="fw-bold mb-2 text-white" style="font-size:.75rem;">Add to favorites</div>
             <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
-              <button class="share-btn" title="Facebook"
-                onclick="window.open('https://www.facebook.com/carrentalvalenzuela','_blank')">
+              <button
+                class="d-flex align-items-center justify-content-center rounded-circle border border-secondary bg-transparent text-light"
+                style="width:32px;height:32px;font-size:.88rem;cursor:pointer;transition:border-color .2s,color .2s;"
+                title="Facebook" onclick="window.open('https://www.facebook.com/carrentalvalenzuela','_blank')">
                 <i class="bi bi-facebook"></i>
               </button>
-              <button class="share-btn" title="Twitter" onclick="alert('Coming soon')">
+              <button
+                class="d-flex align-items-center justify-content-center rounded-circle border border-secondary bg-transparent text-light"
+                style="width:32px;height:32px;font-size:.88rem;cursor:pointer;" title="Twitter"
+                onclick="alert('Coming soon')">
                 <i class="bi bi-twitter-x"></i>
               </button>
-              <button class="share-btn" title="Copy link" id="copyLinkBtn">
+              <button
+                class="d-flex align-items-center justify-content-center rounded-circle border border-secondary bg-transparent text-light"
+                style="width:32px;height:32px;font-size:.88rem;cursor:pointer;" title="Copy link" id="copyLinkBtn">
                 <i class="bi bi-link-45deg"></i>
               </button>
-              <button class="share-btn" title="Share" id="shareBtn">
+              <button
+                class="d-flex align-items-center justify-content-center rounded-circle border border-secondary bg-transparent text-light"
+                style="width:32px;height:32px;font-size:.88rem;cursor:pointer;" title="Share" id="shareBtn">
                 <i class="bi bi-share"></i>
               </button>
             </div>
@@ -1309,19 +1070,19 @@
     </div><!-- /row -->
 
     <!-- LOCATION MAP -->
-    <hr class="sec-divider mt-5 mb-4" />
-    <div class="fw-bold mb-3" style="font-size:1.05rem;">Location</div>
+    <hr class="border-secondary mt-5 mb-4" />
+    <div class="fw-bold mb-3 text-white" style="font-size:1.05rem;">Location</div>
     <div class="map-wrap">
       <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=123.6,10.1,124.2,10.55&layer=mapnik"
         allowfullscreen loading="lazy" title="Pickup location map"></iframe>
     </div>
 
     <!-- SIMILAR CARS -->
-    <hr class="sec-divider mt-5 mb-4" />
+    <hr class="border-secondary mt-5 mb-4" />
     <div class="d-flex align-items-center justify-content-between mb-3">
-      <div class="fw-bold" style="font-size:1.05rem;">Similar cars for your dates</div>
+      <div class="fw-bold text-white" style="font-size:1.05rem;">Similar cars for your dates</div>
       <button
-        class="bg-transparent border-0 p-0 fw-semibold text-decoration-underline d-inline-flex align-items-center gap-1"
+        class="bg-transparent border-0 p-0 fw-semibold text-decoration-underline text-light d-inline-flex align-items-center gap-1"
         style="font-size:.78rem;" onclick="window.location='deal.html'">
         See all <i class="bi bi-chevron-right"></i>
       </button>
@@ -1329,11 +1090,11 @@
     <div class="similar-scroll" id="similar-scroll"></div>
 
     <!-- BROWSE MORE BANNER -->
-    <div class="d-flex align-items-center gap-3 border rounded-3 p-3 mt-4" id="browse-banner">
+    <div class="d-flex align-items-center gap-3 border border-secondary rounded-3 p-3 mt-4 glass" id="browse-banner">
       <img id="browse-img" src="" alt="Browse more" class="rounded-2 flex-shrink-0"
         style="width:80px;height:54px;object-fit:cover;" />
       <div class="flex-grow-1">
-        <strong class="d-block mb-1" style="font-size:.9rem;" id="browse-title">Browse more vehicles</strong>
+        <strong class="d-block mb-1 text-white" style="font-size:.9rem;" id="browse-title">Browse more vehicles</strong>
         <span class="text-secondary" style="font-size:.78rem;" id="browse-sub">Find the perfect ride from our full fleet
           at RentCar.</span>
       </div>
@@ -1423,7 +1184,7 @@
         { icon: 'bi-arrow-repeat', label: car.transmission },
       ];
       document.getElementById('specs-pills').innerHTML = chips.map(c =>
-        `<span class="spec-chip d-inline-flex align-items-center gap-2 text-dark"><i class="bi ${c.icon} text-brand"></i>${c.label}</span>`).join('');
+        `<span class="d-inline-flex align-items-center gap-2 border border-secondary rounded-pill px-3 py-2 text-white fw-500" style="font-size:.8rem;"><i class="bi ${c.icon} text-brand"></i>${c.label}</span>`).join('');
 
       document.getElementById('price-old').textContent = '₱' + car.oldPrice.toLocaleString();
       document.getElementById('price-new').textContent = '₱' + car.price.toLocaleString() + ' total';
@@ -1439,10 +1200,10 @@
       const keys = Object.keys(carDB).filter(k => k !== key).slice(0, 5);
       document.getElementById('similar-scroll').innerHTML = keys.map(k => {
         const c = carDB[k];
-        return `<div class="similar-card rounded-3 overflow-hidden" onclick="window.location='car-detail.html?car=${k}'" style="cursor:pointer;">
-          <img src="${c.images[0]}" alt="${c.name}" style="width:100%;height:130px;object-fit:cover;display:block;" />
+        return `<div class="similar-card glass rounded-3 overflow-hidden" onclick="window.location='car-detail.html?car=${k}'">
+          <img src="${c.images[0]}" alt="${c.name}" />
           <div class="p-2 pb-3">
-            <div class="fw-bold mb-1" style="font-size:.82rem;color:#ffffff;">${c.name}</div>
+            <div class="fw-bold mb-1 text-white" style="font-size:.82rem;">${c.name}</div>
             <div class="text-secondary mb-1" style="font-size:.72rem;">${c.year} · ${c.category}</div>
             <div class="fw-bold text-brand" style="font-size:.82rem;">₱${c.price.toLocaleString()} <span class="fw-normal text-secondary" style="font-size:.7rem;">/ day</span></div>
           </div>
@@ -1506,9 +1267,9 @@
       document.getElementById('reviews-container').innerHTML = reviews.map(r => `
         <div class="mb-4">
           <div class="d-flex align-items-center gap-2 mb-2">
-            <div class="reviewer-avatar">${r.initial}</div>
+            <div class="d-flex align-items-center justify-content-center rounded-circle fw-bold text-brand flex-shrink-0 overflow-hidden" style="width:36px;height:36px;background:rgba(96,165,250,.15);font-size:.85rem;">${r.initial}</div>
             <div>
-              <div class="fw-bold" style="font-size:.85rem;">${r.name}</div>
+              <div class="fw-bold text-white" style="font-size:.85rem;">${r.name}</div>
               <div class="text-secondary" style="font-size:.73rem;">${r.date}</div>
             </div>
             <div class="ms-auto d-flex gap-1">
