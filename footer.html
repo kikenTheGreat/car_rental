@@ -11,7 +11,8 @@
 
   .subscribe-wrapper {
     max-width: 300px;
-    background: #f9fafb;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
   }
 
   .subscribe-wrapper input {
@@ -19,6 +20,11 @@
     border: none;
     outline: none;
     font-size: 0.85rem;
+    color: white;
+  }
+
+  .subscribe-wrapper input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
   }
 
   .footer-links a {
@@ -51,16 +57,20 @@
     <div class="row gy-4">
       <div class="col-12 col-md-4">
         <div class="footer-brand d-flex align-items-center gap-2 mb-3">
-          <div class="footer-brand-icon rounded-2 overflow-hidden d-flex align-items-center justify-content-center flex-shrink-0">
+          <div
+            class="footer-brand-icon rounded-2 overflow-hidden d-flex align-items-center justify-content-center flex-shrink-0">
             <img src="assets/logo.webp" alt="RentCar Logo" class="img-fluid w-100 h-100 object-fit-cover">
           </div>
           <span class="h5 fw-bold text-dark mb-0">RentCar</span>
         </div>
-        <p class="text-secondary small lh-lg mb-4" style="max-width: 250px;">RentCar is the go-to rental solution for families, businesses, and
+        <p class="text-secondary small lh-lg mb-4" style="max-width: 250px;">RentCar is the go-to rental solution for
+          families, businesses, and
           vacationers.</p>
         <div class="subscribe-wrapper input-group rounded-pill overflow-hidden border p-1" id="subscribeWrapper">
-          <input type="email" id="emailInput" class="form-control border-0 bg-transparent ps-3" placeholder="Email Address" />
-          <button class="btn btn-primary rounded-pill px-3 py-1 fw-medium small" onclick="handleSubscribe()">Subscribe</button>
+          <input type="email" id="emailInput" class="form-control border-0 bg-transparent ps-3"
+            placeholder="Email Address" />
+          <button class="btn btn-primary rounded-pill px-3 py-1 fw-medium small"
+            onclick="handleSubscribe()">Subscribe</button>
         </div>
         <span class="error-msg mt-2 ps-2" id="errorMsg"></span>
       </div>
