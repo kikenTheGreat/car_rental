@@ -414,6 +414,11 @@
             });
 
             const body = doc.body;
+            body.querySelectorAll('img').forEach(img => {
+                if (!img.classList.contains('hero-bg-img') && !img.classList.contains('splash-logo')) {
+                    img.setAttribute('loading', 'lazy');
+                }
+            });
             targetEl.innerHTML = body.innerHTML;
 
             body.querySelectorAll('script').forEach(oldScript => {
@@ -599,6 +604,12 @@
                     const speed = 0.35;
                     el.style.transform = `translateY(${scrolled * speed}px)`;
                 });
+            });
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW registration failed:', err));
             });
         }
     </script>

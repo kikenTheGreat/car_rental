@@ -1191,7 +1191,7 @@
       document.getElementById('img-thumb2').src = car.images[2];
 
       document.getElementById('swiper-wrapper').innerHTML = car.images.map(img =>
-        `<div class="swiper-slide"><img src="${img}" alt="${car.name}" /></div>`).join('');
+        `<div class="swiper-slide"><img loading="lazy" src="${img}" alt="${car.name}" /></div>`).join('');
 
       const nameParts = car.name.split(' ');
       const last = nameParts.pop();
@@ -1236,7 +1236,7 @@
       document.getElementById('similar-scroll').innerHTML = keys.map(k => {
         const c = carDB[k];
         return `<div class="similar-card glass rounded-3 overflow-hidden" onclick="window.location='car-detail.html?car=${k}'">
-          <img src="${c.images[0]}" alt="${c.name}" />
+          <img loading="lazy" src="${c.images[0]}" alt="${c.name}" />
           <div class="p-2 pb-3">
             <div class="fw-bold mb-1 text-white" style="font-size:.82rem;">${c.name}</div>
             <div class="text-secondary mb-1" style="font-size:.72rem;">${c.year} · ${c.category}</div>
@@ -1354,6 +1354,7 @@
       .then(html => {
         const doc = new DOMParser().parseFromString(html, 'text/html');
         doc.querySelectorAll('style').forEach(s => { const el = document.createElement('style'); el.textContent = s.textContent; document.head.appendChild(el); });
+        doc.body.querySelectorAll('img').forEach(img => img.setAttribute('loading', 'lazy'));
         document.getElementById('footer-container').innerHTML = doc.body.innerHTML;
         doc.querySelectorAll('script').forEach(s => { const el = document.createElement('script'); el.textContent = s.textContent; document.body.appendChild(el); });
       })
@@ -1370,6 +1371,12 @@
         catch { }
       } else { alert('Sharing not supported on this device'); }
     });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW registration failed:', err));
+      });
+    }
   </script>
 </body>
 
