@@ -17,20 +17,15 @@
   <style>
     /* ── ROOT VARIABLES ── */
     :root {
-      --brand: #60a5fa;
-      --brand-dark: #3b82f6;
-      --brand-light: rgba(96, 165, 250, 0.1);
+      --brand: #ff5a67;
+      --brand-dark: #d90429;
+      --brand-light: rgba(255, 90, 103, 0.1);
     }
 
     /* ── BASE BODY ── */
     body {
       font-family: 'DM Sans', sans-serif;
-      background-color: #03040a;
-      background-image:
-        radial-gradient(circle at 50% -20%, rgba(34, 67, 232, .25) 0%, transparent 50%),
-        radial-gradient(circle at 100% 40%, rgba(91, 107, 171, .12) 0%, transparent 40%),
-        radial-gradient(circle at 0% 80%, rgba(34, 67, 232, .12) 0%, transparent 40%);
-      background-attachment: fixed;
+      background-color: #121315;
       min-height: 100vh;
       font-size: 14px;
       overflow-x: hidden;
@@ -74,12 +69,12 @@
     }
 
     .bg-brand {
-      background: var(--brand) !important;
+      background: var(--brand-dark) !important;
     }
 
     /* ── NAVBAR ── */
     .detail-nav {
-      background: rgba(3, 4, 10, .8) !important;
+      background: rgba(18, 19, 21, .9) !important;
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, .1) !important;
     }
@@ -139,7 +134,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(20, 22, 40, .42);
+      background: rgba(18, 19, 21, .42);
       pointer-events: none;
     }
 
@@ -251,9 +246,9 @@
     }
 
     .close-modal:hover {
-      border-color: #ff003c;
-      color: #ff003c;
-      background: rgba(255, 0, 60, .1);
+      border-color: #d90429;
+      color: #d90429;
+      background: rgba(217, 4, 41, .1);
     }
 
     .showcase-title {
@@ -285,8 +280,8 @@
 
     .glow-line {
       position: absolute;
-      background: #ff003c;
-      box-shadow: 0 0 15px #ff003c, 0 0 30px #ff003c;
+      background: #d90429;
+      box-shadow: 0 0 15px #d90429, 0 0 30px #d90429;
     }
 
     .glow-line.t-left {
@@ -367,7 +362,7 @@
     .swiper-button-next:hover,
     .swiper-button-prev:hover {
       opacity: 1;
-      color: #ff003c;
+      color: #d90429;
     }
 
     /* Podium */
@@ -394,8 +389,8 @@
       width: 100%;
       height: 180px;
       background: linear-gradient(180deg, #111, #000);
-      border-top: 3px solid #ff003c;
-      box-shadow: 0 0 30px rgba(255, 0, 60, .5), inset 0 0 20px rgba(255, 0, 60, .2);
+      border-top: 3px solid #d90429;
+      box-shadow: 0 0 30px rgba(217, 4, 41, .5), inset 0 0 20px rgba(217, 4, 41, .2);
     }
 
     .podium-tier-2 {
@@ -403,7 +398,7 @@
       width: 85%;
       height: 150px;
       background: linear-gradient(180deg, #1a1a1a, #050505);
-      border-top: 2px solid #ff003c;
+      border-top: 2px solid #d90429;
     }
 
     .podium-tier-3 {
@@ -487,7 +482,7 @@
     }
 
     .trip-block option {
-      background: #1a1d2e;
+      background: #1c1d20;
       color: #ffffff;
     }
 
@@ -538,7 +533,7 @@
 
     .rating-bar-fill {
       height: 100%;
-      background: var(--brand);
+      background: var(--brand-dark);
       border-radius: 3px;
     }
 
@@ -696,7 +691,7 @@
           <span class="opacity-50">·</span>
           <!-- Host star badge -->
           <span class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill fw-bold text-brand"
-            style="font-size:.72rem; background:rgba(91,107,171,.1);">
+            style="font-size:.72rem; background:rgba(255, 90, 103, .1);">
             <i class="bi bi-person-check-fill"></i>&nbsp;All-Star Host
           </span>
         </div>
@@ -753,7 +748,7 @@
 
         <div class="d-flex align-items-start gap-3 mb-3">
           <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0 text-brand"
-            style="width:36px;height:36px;background:rgba(96,165,250,.1);font-size:1.05rem;">
+            style="width:36px;height:36px;background:rgba(255, 90, 103, .1);font-size:1.05rem;">
             <i class="bi bi-speedometer"></i>
           </div>
           <div>
@@ -763,7 +758,7 @@
         </div>
         <div class="d-flex align-items-start gap-3 mb-3">
           <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0 text-brand"
-            style="width:36px;height:36px;background:rgba(96,165,250,.1);font-size:1.05rem;">
+            style="width:36px;height:36px;background:rgba(255, 90, 103, .1);font-size:1.05rem;">
             <i class="bi bi-person-plus-fill"></i>
           </div>
           <div>
@@ -774,7 +769,7 @@
         </div>
         <div class="d-flex align-items-start gap-3 mb-3">
           <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0 text-brand"
-            style="width:36px;height:36px;background:rgba(96,165,250,.1);font-size:1.05rem;">
+            style="width:36px;height:36px;background:rgba(255, 90, 103, .1);font-size:1.05rem;">
             <i class="bi bi-clock-history"></i>
           </div>
           <div>
@@ -788,7 +783,7 @@
           mind</div>
         <div class="d-flex align-items-start gap-3 mb-3">
           <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0 text-brand"
-            style="width:36px;height:36px;background:rgba(96,165,250,.1);font-size:1.05rem;">
+            style="width:36px;height:36px;background:rgba(255, 90, 103, .1);font-size:1.05rem;">
             <i class="bi bi-droplet-half"></i>
           </div>
           <div><strong class="d-block text-white" style="font-size:.85rem;">No car wash necessary, but keep the vehicle
@@ -796,7 +791,7 @@
         </div>
         <div class="d-flex align-items-start gap-3 mb-3">
           <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0 text-brand"
-            style="width:36px;height:36px;background:rgba(96,165,250,.1);font-size:1.05rem;">
+            style="width:36px;height:36px;background:rgba(255, 90, 103, .1);font-size:1.05rem;">
             <i class="bi bi-shield-check"></i>
           </div>
           <div><strong class="d-block text-white" style="font-size:.85rem;">Free access to 24/7 roadside
@@ -1005,7 +1000,7 @@
 
           <!-- Trip Savings -->
           <div class="d-flex align-items-center gap-2 rounded-3 p-3 mb-3" style="background:var(--brand-light);">
-            <span class="badge fw-bold flex-shrink-0 text-white" style="background:var(--brand);font-size:.7rem;">5+
+            <span class="badge fw-bold flex-shrink-0 text-white" style="background:var(--brand-dark);font-size:.7rem;">5+
               day</span>
             <span style="font-size:.78rem;color:#cbd5e1;">discount &nbsp;<strong class="text-brand">₱7%</strong></span>
           </div>
@@ -1013,7 +1008,7 @@
           <!-- Continue -->
           <button class="btn w-100 py-3 mb-3 text-white border-0 fw-bold rounded-3" id="btn-continue"
             onclick="confirmBooking()"
-            style="background:linear-gradient(135deg,var(--brand),var(--brand-dark));font-size:.92rem;transition:opacity .2s,transform .15s,box-shadow .2s;"
+            style="background:var(--brand-dark);font-size:.92rem;transition:opacity .2s,transform .15s,box-shadow .2s;"
             onmouseover="this.style.opacity='.9';this.style.transform='translateY(-1px)'"
             onmouseout="this.style.opacity='1';this.style.transform='translateY(0)'">
             Continue
@@ -1022,7 +1017,7 @@
           <!-- Info rows -->
           <div class="d-flex align-items-start gap-3 py-3 border-bottom border-secondary">
             <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0 text-brand"
-              style="width:30px;height:30px;background:rgba(96,165,250,.1);font-size:.9rem;">
+              style="width:30px;height:30px;background:rgba(255, 90, 103, .1);font-size:.9rem;">
               <i class="bi bi-x-circle"></i>
             </div>
             <div>
@@ -1036,7 +1031,7 @@
 
           <div class="d-flex align-items-start gap-3 py-3 border-bottom border-secondary">
             <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0 text-brand"
-              style="width:30px;height:30px;background:rgba(96,165,250,.1);font-size:.9rem;">
+              style="width:30px;height:30px;background:rgba(255, 90, 103, .1);font-size:.9rem;">
               <i class="bi bi-credit-card"></i>
             </div>
             <div>
@@ -1050,7 +1045,7 @@
 
           <div class="d-flex align-items-start gap-3 py-3">
             <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0 text-brand"
-              style="width:30px;height:30px;background:rgba(96,165,250,.1);font-size:.9rem;">
+              style="width:30px;height:30px;background:rgba(255, 90, 103, .1);font-size:.9rem;">
               <i class="bi bi-signpost-split"></i>
             </div>
             <div class="flex-grow-1">
@@ -1302,7 +1297,7 @@
       document.getElementById('reviews-container').innerHTML = reviews.map(r => `
         <div class="mb-4">
           <div class="d-flex align-items-center gap-2 mb-2">
-            <div class="d-flex align-items-center justify-content-center rounded-circle fw-bold text-brand flex-shrink-0 overflow-hidden" style="width:36px;height:36px;background:rgba(96,165,250,.15);font-size:.85rem;">${r.initial}</div>
+            <div class="d-flex align-items-center justify-content-center rounded-circle fw-bold text-brand flex-shrink-0 overflow-hidden" style="width:36px;height:36px;background:rgba(255, 90, 103, .15);font-size:.85rem;">${r.initial}</div>
             <div>
               <div class="fw-bold text-white" style="font-size:.85rem;">${r.name}</div>
               <div class="text-secondary" style="font-size:.73rem;">${r.date}</div>

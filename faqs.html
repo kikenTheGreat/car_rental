@@ -26,48 +26,48 @@
 
   /* Policy badge */
   .faqs-policy-badge {
-    background: linear-gradient(135deg, #eef1fb 0%, #dde3f7 100%);
-    border: 1px solid #c7d0f0;
+    background: #fdecee;
+    border: 1px solid #f6c9cf;
   }
 
   /* Accordion overrides */
   .faqs-accordion .accordion-item {
-    border: 1px solid #e8ebf5 !important;
+    border: 1px solid #e4e4e8 !important;
     transition: box-shadow 0.25s ease;
   }
 
   .faqs-accordion .accordion-item:hover {
-    box-shadow: 0 6px 24px rgba(91, 107, 171, 0.13) !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25) !important;
   }
 
   .faqs-accordion .accordion-button {
     font-size: 0.97rem;
-    color: #1a1d2e;
+    color: #16171a;
     box-shadow: none !important;
     gap: 12px;
   }
 
   .faqs-accordion .accordion-button:not(.collapsed) {
-    color: #2243e8;
-    background: #f4f6ff;
+    color: #b00321;
+    background: #fdf5f6;
   }
 
   .faqs-accordion .accordion-button::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%235b6bab' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2353565e' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
   }
 
   .faqs-accordion .accordion-button:not(.collapsed)::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%232243e8' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23d90429' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
   }
 
   /* FAQ icon — gradient not possible with utilities */
   .faq-icon {
-    background: linear-gradient(135deg, #e8ebf8, #d0d8f0);
+    background: #fdecee;
     transition: background 0.25s;
   }
 
   .accordion-button:not(.collapsed) .faq-icon {
-    background: linear-gradient(135deg, #5b6bab, #2243e8);
+    background: #d90429;
     color: #fff !important;
   }
 
@@ -76,7 +76,7 @@
     font-size: 0.9rem;
     line-height: 1.8;
     padding: 10px 20px 20px 60px;
-    background: #f4f6ff;
+    background: #fdf5f6;
   }
 
   @media (max-width: 575px) {
@@ -95,7 +95,7 @@
 
   /* Info card — gradient background */
   .faqs-info-card {
-    background: linear-gradient(135deg, #1a1d2e 0%, #2e3562 100%);
+    background: var(--card-bg);
   }
 
   @media (min-width: 992px) {
@@ -112,17 +112,17 @@
 
   /* Checklist icon color */
   .faqs-checklist li i {
-    color: #7dd3fc;
+    color: var(--accent);
   }
 
   /* Contact button */
   .faqs-contact-btn {
-    background: #2243e8;
+    background: var(--red);
     transition: background 0.2s ease, transform 0.2s ease;
   }
 
   .faqs-contact-btn:hover {
-    background: #1835d0;
+    background: var(--red-dark);
     transform: translateY(-2px);
   }
 
@@ -159,7 +159,7 @@
     <!-- Header -->
     <div class="row mb-5">
       <div class="col-lg-7 faqs-animate">
-        <p class="faqs-eyebrow text-uppercase fw-semibold mb-2" style="color:#5b6bab;">Need Help?</p>
+        <p class="faqs-eyebrow text-primary text-uppercase fw-semibold mb-2" style="color:var(--accent);">Need Help?</p>
         <h2 class="fw-bold mb-3" style="color:#1a1d2e;">Frequently Asked Questions</h2>
         <p class="faqs-lead lh-lg mb-0" style="color:#6b7280; max-width:560px;">
           Everything you need to know about renting a car with us — from documents and deposits to age
@@ -175,7 +175,7 @@
       <div class="col-lg-8 faqs-animate faqs-animate-delay-1">
 
         <div class="faqs-policy-badge d-inline-flex align-items-center gap-2 rounded-pill px-4 py-2 fw-semibold mb-4"
-          style="font-size:0.82rem; color:#5b6bab;">
+          style="font-size:0.82rem; color:#b00321;">
           <i class="bi bi-shield-check-fill fs-6"></i>
           Car Rental Policies at a Glance
         </div>
@@ -188,7 +188,7 @@
               <button class="accordion-button fw-semibold rounded-3 px-4 py-3" type="button" data-bs-toggle="collapse"
                 data-bs-target="#faq1" aria-expanded="true">
                 <span class="faq-icon d-flex align-items-center justify-content-center rounded-2 me-2 flex-shrink-0"
-                  style="width:34px;height:34px;color:#5b6bab;">
+                  style="width:34px;height:34px;color:#d90429;">
                   <i class="bi bi-card-text"></i>
                 </span>
                 What documents do I need to rent a car?
@@ -215,7 +215,7 @@
               <button class="accordion-button collapsed fw-semibold rounded-3 px-4 py-3" type="button"
                 data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">
                 <span class="faq-icon d-flex align-items-center justify-content-center rounded-2 me-2 flex-shrink-0"
-                  style="width:34px;height:34px;color:#5b6bab;">
+                  style="width:34px;height:34px;color:#d90429;">
                   <i class="bi bi-credit-card-2-front"></i>
                 </span>
                 Is a credit card required for the security deposit?
@@ -241,7 +241,7 @@
               <button class="accordion-button collapsed fw-semibold rounded-3 px-4 py-3" type="button"
                 data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">
                 <span class="faq-icon d-flex align-items-center justify-content-center rounded-2 me-2 flex-shrink-0"
-                  style="width:34px;height:34px;color:#5b6bab;">
+                  style="width:34px;height:34px;color:#d90429;">
                   <i class="bi bi-person-badge"></i>
                 </span>
                 What is the minimum age to rent a car?
@@ -267,7 +267,7 @@
               <button class="accordion-button collapsed fw-semibold rounded-3 px-4 py-3" type="button"
                 data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false">
                 <span class="faq-icon d-flex align-items-center justify-content-center rounded-2 me-2 flex-shrink-0"
-                  style="width:34px;height:34px;color:#5b6bab;">
+                  style="width:34px;height:34px;color:#d90429;">
                   <i class="bi bi-umbrella"></i>
                 </span>
                 What insurance coverage is included?
@@ -294,7 +294,7 @@
               <button class="accordion-button collapsed fw-semibold rounded-3 px-4 py-3" type="button"
                 data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false">
                 <span class="faq-icon d-flex align-items-center justify-content-center rounded-2 me-2 flex-shrink-0"
-                  style="width:34px;height:34px;color:#5b6bab;">
+                  style="width:34px;height:34px;color:#d90429;">
                   <i class="bi bi-fuel-pump"></i>
                 </span>
                 What is the fuel policy?
@@ -320,7 +320,7 @@
               <button class="accordion-button collapsed fw-semibold rounded-3 px-4 py-3" type="button"
                 data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false">
                 <span class="faq-icon d-flex align-items-center justify-content-center rounded-2 me-2 flex-shrink-0"
-                  style="width:34px;height:34px;color:#5b6bab;">
+                  style="width:34px;height:34px;color:#d90429;">
                   <i class="bi bi-clock-history"></i>
                 </span>
                 What happens if I return the car late?

@@ -13,25 +13,25 @@
   .home-divider {
     width: 56px;
     height: 3px;
-    background: linear-gradient(90deg, #2243e8, #5b6bab);
+    background: var(--red);
     border-radius: 2px;
   }
 
   /* ── MVG Card Custom Overrides ── */
   .mvg-card {
     transition: transform 0.26s ease, box-shadow 0.26s ease;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid var(--card-border) !important;
   }
 
   .mvg-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 14px 36px rgba(91, 107, 171, 0.14) !important;
+    box-shadow: 0 14px 36px rgba(18, 19, 21, 0.12) !important;
   }
 
   .mvg-icon {
     font-size: 1.75rem;
     line-height: 1;
-    color: #60a5fa;
+    color: var(--accent);
   }
 
   .mvg-title {
@@ -40,7 +40,7 @@
 
   /* ── Stats row ── */
   .home-stats {
-    background: linear-gradient(135deg, #1a1d2e 0%, #2e3562 100%);
+    background: #16171a;
   }
 
   .stat-number {
@@ -48,30 +48,6 @@
     font-size: clamp(2rem, 4vw, 2.8rem);
   }
 
-  /* ── Quick Nav Links ── */
-  .quick-nav-link {
-    transition: all 0.22s ease;
-    background: #f8f9ff;
-    border: 1px solid #e8ebf5;
-  }
-
-  .quick-nav-link:hover {
-    background: #2243e8;
-    border-color: #2243e8;
-    color: #fff !important;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(34, 67, 232, 0.25);
-  }
-
-  .quick-nav-link .nav-link-icon {
-    background: linear-gradient(135deg, #eef1fb, #d0d8f0);
-    transition: background 0.22s, color 0.22s;
-  }
-
-  .quick-nav-link:hover .nav-link-icon {
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff !important;
-  }
 </style>
 
 <!-- ===== HOME OVERVIEW ===== -->
@@ -139,7 +115,7 @@
     </div>
 
     <!-- Stats Bar -->
-    <div class="home-stats rounded-4 p-4 p-md-5 my-5 reveal-up" style="transition-delay: 0.3s">
+    <div class="home-stats theme-dark rounded-4 p-4 p-md-5 my-5 reveal-up" style="transition-delay: 0.3s">
       <div class="row align-items-center text-center gy-4 gx-0">
         <div class="col-6 col-md-3">
           <div class="stat-item px-2">
