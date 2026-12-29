@@ -66,6 +66,8 @@
             --card-border: rgba(255, 255, 255, 0.08);
             --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             --chip-bg: rgba(255, 255, 255, 0.1);
+            --road: #1d1f22;
+            --road-line: rgba(255, 90, 103, 0.5);
             --bs-border-color: rgba(255, 255, 255, 0.14);
             background-color: var(--bg);
             color: var(--text);
@@ -80,6 +82,8 @@
             --card-border: #e4e4e8;
             --card-shadow: 0 6px 24px rgba(18, 19, 21, 0.07);
             --chip-bg: #f3f3f5;
+            --road: #f1f1f4;
+            --road-line: rgba(217, 4, 41, 0.35);
             --bs-border-color: #e4e4e8;
             background-color: var(--bg);
             color: var(--text);
@@ -102,6 +106,49 @@
 
         .text-bg-primary {
             background-color: rgba(217, 4, 41, var(--bs-bg-opacity, 1)) !important;
+        }
+
+        /* ── ROAD BACKGROUND ──
+           One road runs down the page behind the content (drawn by initRoad). */
+        .has-road {
+            position: relative;
+        }
+
+        .has-road > section,
+        .has-road > footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .road {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .road path {
+            fill: none;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .road-surface {
+            stroke: var(--road);
+            stroke-width: clamp(56px, 9vw, 130px);
+        }
+
+        .road-line {
+            stroke: var(--road-line);
+            stroke-width: 3px;
+            stroke-dasharray: 28 24;
+        }
+
+        /* On narrow screens the curves flatten into stripes behind the text */
+        @media (max-width: 991.98px) {
+            .road {
+                display: none;
+            }
         }
 
         /* Subtle grain texture overlay */
@@ -512,6 +559,7 @@
 
         // After all sections are loaded, initialize Mercedes-Benz style animations
         Promise.all(promises).then(() => {
+            initRoad();
             // Give the progress bar animation a tiny bit of time to complete visually
             setTimeout(() => {
                 const splash = document.getElementById('splash-screen');
@@ -526,6 +574,35 @@
                 initScrollSpy();
             }, 800);
         });
+
+        // Draws one continuous road behind the sections. Every route starts where the
+        // previous one ended, and avoids plain text: it runs along the margins, behind
+        // cards and under the cars. Coordinates are % of the section's width and height.
+        const roadRoutes = {
+            home: 'M72 0 C72 55 96 45 96 100',
+            service: 'M96 0 C96 55 4 45 4 100',
+            deal: 'M4 0 C4 55 96 45 96 100',
+            process: 'M96 0 C96 55 4 45 4 100',
+            chooseus: 'M4 0 C4 30 24 25 24 58 C24 95 46 75 46 100',
+            banner: 'M46 0 C46 90 96 50 96 100',
+            testimonial: 'M96 0 C96 55 62 45 62 100',
+            history: 'M62 0 C62 45 96 45 96 100',
+            personel: 'M96 0 C96 55 4 45 4 100',
+            faqs: 'M4 0 L4 24 C4 65 96 50 96 100',
+            contact: 'M96 0 C96 55 90 45 90 100',
+            footer: 'M90 0 C90 50 97 50 97 100',
+        };
+
+        function initRoad() {
+            Object.entries(roadRoutes).forEach(([id, d]) => {
+                const section = document.getElementById(id);
+                section.classList.add('has-road');
+                section.insertAdjacentHTML('afterbegin',
+                    `<svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="road-surface" d="${d}"/><path class="road-line" d="${d}"/>
+                    </svg>`);
+            });
+        }
 
         function initScrollSpy() {
             // Only the page sections, not every element with an id (FAQ items, menu, etc.)
