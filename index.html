@@ -510,6 +510,10 @@
         // After all sections are loaded, initialize Mercedes-Benz style animations
         Promise.all(promises).then(() => {
             initRoad();
+            // Links like index.html#deal: the sections were still empty when the browser first looked
+            if (location.hash) {
+                document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+            }
             // Give the progress bar animation a tiny bit of time to complete visually
             setTimeout(() => {
                 const splash = document.getElementById('splash-screen');
