@@ -44,6 +44,46 @@
       transform: scale(1.06);
     }
 
+    /* Quick facts. Keep them in step with carDB in car-detail.html. */
+    .car-year {
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .car-specs {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      gap: 0.4rem 0.75rem;
+      margin: 0.35rem 0 0.9rem;
+      color: var(--text);
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+
+    .car-specs li {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+    }
+
+    .car-specs i {
+      color: var(--accent);
+    }
+
+    /* One column when the card itself is narrow */
+    .car-card {
+      container-type: inline-size;
+    }
+
+    @container (max-width: 215px) {
+      .car-specs {
+        grid-template-columns: auto;
+      }
+    }
+
     .divider-dot {
       display: inline-block;
       width: 6px;
@@ -78,9 +118,18 @@
               <img src="/assets/vios1.webp" alt="Toyota Vios" class="img-fluid w-100 h-100 object-fit-cover"
                 onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Vios'" />
             </div>
-            <span
-              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">Sedan</span>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span
+              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill small text-uppercase fw-bold px-3">Sedan</span>
+              <span class="car-year">2022</span>
+            </div>
             <div class="h6 fw-bold text-dark mb-1">Toyota Vios</div>
+            <ul class="car-specs list-unstyled">
+              <li><i class="bi bi-people" aria-hidden="true"></i>5 seats</li>
+              <li><i class="bi bi-gear" aria-hidden="true"></i>Automatic</li>
+              <li><i class="bi bi-fuel-pump" aria-hidden="true"></i>Gasoline</li>
+              <li><i class="bi bi-signpost-split" aria-hidden="true"></i>500 km included</li>
+            </ul>
             <div class="car-price text-primary fw-bold fs-5 mb-3">₱2,000 <span class="text-secondary small fw-normal">/
                 24hrs</span></div>
             <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto"
@@ -95,9 +144,18 @@
               <img src="assets/2.webp" alt="Toyota Hi Ace" class="img-fluid w-100 h-100 object-fit-cover"
                 onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Hi+Ace'" />
             </div>
-            <span
-              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">Van</span>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span
+              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill small text-uppercase fw-bold px-3">Van</span>
+              <span class="car-year">2023</span>
+            </div>
             <div class="h6 fw-bold text-dark mb-1">Toyota Hi Ace</div>
+            <ul class="car-specs list-unstyled">
+              <li><i class="bi bi-people" aria-hidden="true"></i>12 seats</li>
+              <li><i class="bi bi-gear" aria-hidden="true"></i>Manual</li>
+              <li><i class="bi bi-fuel-pump" aria-hidden="true"></i>Diesel</li>
+              <li><i class="bi bi-signpost-split" aria-hidden="true"></i>700 km included</li>
+            </ul>
             <div class="car-price text-primary fw-bold fs-5 mb-3">₱4,500 <span class="text-secondary small fw-normal">/
                 24hrs</span></div>
             <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto"
@@ -112,9 +170,18 @@
               <img src="/assets/3.webp" alt="Toyota Fortuner Black" class="img-fluid w-100 h-100 object-fit-cover"
                 onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Fortuner+Black'" />
             </div>
-            <span
-              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">SUV</span>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span
+              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill small text-uppercase fw-bold px-3">SUV</span>
+              <span class="car-year">2023</span>
+            </div>
             <div class="h6 fw-bold text-dark mb-1">Toyota Fortuner Black</div>
+            <ul class="car-specs list-unstyled">
+              <li><i class="bi bi-people" aria-hidden="true"></i>7 seats</li>
+              <li><i class="bi bi-gear" aria-hidden="true"></i>Automatic</li>
+              <li><i class="bi bi-fuel-pump" aria-hidden="true"></i>Diesel</li>
+              <li><i class="bi bi-signpost-split" aria-hidden="true"></i>600 km included</li>
+            </ul>
             <div class="car-price text-primary fw-bold fs-5 mb-3">₱4,500 <span class="text-secondary small fw-normal">/
                 24hrs</span></div>
             <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto"
@@ -130,9 +197,18 @@
               <img src="/assets/4.webp" alt="Toyota Fortuner White" class="img-fluid w-100 h-100 object-fit-cover"
                 onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Fortuner+White'" />
             </div>
-            <span
-              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">SUV</span>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span
+              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill small text-uppercase fw-bold px-3">SUV</span>
+              <span class="car-year">2023</span>
+            </div>
             <div class="h6 fw-bold text-dark mb-1">Toyota Fortuner White</div>
+            <ul class="car-specs list-unstyled">
+              <li><i class="bi bi-people" aria-hidden="true"></i>7 seats</li>
+              <li><i class="bi bi-gear" aria-hidden="true"></i>Automatic</li>
+              <li><i class="bi bi-fuel-pump" aria-hidden="true"></i>Diesel</li>
+              <li><i class="bi bi-signpost-split" aria-hidden="true"></i>600 km included</li>
+            </ul>
             <div class="car-price text-primary fw-bold fs-5 mb-3">₱4,500 <span class="text-secondary small fw-normal">/
                 24hrs</span></div>
             <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto"
@@ -148,9 +224,18 @@
               <img src="/assets/5.webp" alt="Toyota Hilux" class="img-fluid w-100 h-100 object-fit-cover"
                 onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Hilux'" />
             </div>
-            <span
-              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">Pickup</span>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span
+              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill small text-uppercase fw-bold px-3">Pickup</span>
+              <span class="car-year">2023</span>
+            </div>
             <div class="h6 fw-bold text-dark mb-1">Toyota Hilux</div>
+            <ul class="car-specs list-unstyled">
+              <li><i class="bi bi-people" aria-hidden="true"></i>5 seats</li>
+              <li><i class="bi bi-gear" aria-hidden="true"></i>Manual</li>
+              <li><i class="bi bi-fuel-pump" aria-hidden="true"></i>Diesel</li>
+              <li><i class="bi bi-signpost-split" aria-hidden="true"></i>650 km included</li>
+            </ul>
             <div class="car-price text-primary fw-bold fs-5 mb-3">₱4,500 <span class="text-secondary small fw-normal">/
                 24hrs</span></div>
             <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto"
@@ -165,9 +250,18 @@
               <img src="/assets/6.webp" alt="Toyota Innova Matic" class="img-fluid w-100 h-100 object-fit-cover"
                 onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Innova+Matic'" />
             </div>
-            <span
-              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">MPV</span>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span
+              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill small text-uppercase fw-bold px-3">MPV</span>
+              <span class="car-year">2022</span>
+            </div>
             <div class="h6 fw-bold text-dark mb-1">Toyota Innova Matic</div>
+            <ul class="car-specs list-unstyled">
+              <li><i class="bi bi-people" aria-hidden="true"></i>8 seats</li>
+              <li><i class="bi bi-gear" aria-hidden="true"></i>Automatic</li>
+              <li><i class="bi bi-fuel-pump" aria-hidden="true"></i>Diesel</li>
+              <li><i class="bi bi-signpost-split" aria-hidden="true"></i>550 km included</li>
+            </ul>
             <div class="car-price text-primary fw-bold fs-5 mb-3">₱3,500 <span class="text-secondary small fw-normal">/
                 24hrs</span></div>
             <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto"
@@ -182,9 +276,18 @@
               <img src="/assets/8.webp" alt="Toyota Innova Manual" class="img-fluid w-100 h-100 object-fit-cover"
                 onerror="this.src='https://via.placeholder.com/300x160?text=Toyota+Innova+Manual'" />
             </div>
-            <span
-              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">MPV</span>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span
+              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill small text-uppercase fw-bold px-3">MPV</span>
+              <span class="car-year">2021</span>
+            </div>
             <div class="h6 fw-bold text-dark mb-1">Toyota Innova Manual</div>
+            <ul class="car-specs list-unstyled">
+              <li><i class="bi bi-people" aria-hidden="true"></i>8 seats</li>
+              <li><i class="bi bi-gear" aria-hidden="true"></i>Manual</li>
+              <li><i class="bi bi-fuel-pump" aria-hidden="true"></i>Diesel</li>
+              <li><i class="bi bi-signpost-split" aria-hidden="true"></i>550 km included</li>
+            </ul>
             <div class="car-price text-primary fw-bold fs-5 mb-3">₱3,000 <span class="text-secondary small fw-normal">/
                 24hrs</span></div>
             <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto"
@@ -200,9 +303,18 @@
               <img src="/assets/9.webp" alt="Isuzu Mux" class="img-fluid w-100 h-100 object-fit-cover"
                 onerror="this.src='https://via.placeholder.com/300x160?text=Isuzu+Mux'" />
             </div>
-            <span
-              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill mb-2 align-self-start small text-uppercase fw-bold px-3">SUV</span>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span
+              class="badge text-bg-primary bg-opacity-10 text-primary rounded-pill small text-uppercase fw-bold px-3">SUV</span>
+              <span class="car-year">2023</span>
+            </div>
             <div class="h6 fw-bold text-dark mb-1">Isuzu Mux</div>
+            <ul class="car-specs list-unstyled">
+              <li><i class="bi bi-people" aria-hidden="true"></i>7 seats</li>
+              <li><i class="bi bi-gear" aria-hidden="true"></i>Automatic</li>
+              <li><i class="bi bi-fuel-pump" aria-hidden="true"></i>Diesel</li>
+              <li><i class="bi bi-signpost-split" aria-hidden="true"></i>600 km included</li>
+            </ul>
             <div class="car-price text-primary fw-bold fs-5 mb-3">₱3,000 <span class="text-secondary small fw-normal">/
                 24hrs</span></div>
             <button class="btn btn-primary w-100 rounded-3 py-2 fw-bold mt-auto"
