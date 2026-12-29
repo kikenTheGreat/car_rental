@@ -23,6 +23,22 @@
             position: relative;
         }
 
+        html {
+            /* Section links stop below the fixed navbar instead of under it */
+            scroll-padding-top: 74px;
+        }
+
+        /* clip instead of hidden, so only the page itself can scroll */
+        body {
+            overflow-x: clip;
+        }
+
+        .overflow-hidden,
+        .service-tile,
+        .car-hero-section {
+            overflow: clip !important;
+        }
+
         /* Hide scrollbars universally */
         * {
             scrollbar-width: none !important; /* Firefox */
@@ -186,7 +202,8 @@
 
         /* Prevent any element from pushing width */
         .container, .container-fluid {
-            overflow-x: hidden;
+            /* clip, not hidden: hidden makes these boxes scroll vertically and cuts off headings */
+            overflow-x: clip;
         }
 
         /* Custom Scroll Progress Bar (Keep minimal CSS) */
@@ -511,17 +528,15 @@
         });
 
         function initScrollSpy() {
-            const sections = document.querySelectorAll('div[id]');
+            // Only the page sections, not every element with an id (FAQ items, menu, etc.)
+            const sections = document.querySelectorAll('.theme-light[id], .theme-dark[id]');
             const navLinks = document.querySelectorAll('.navbar-custom .nav-link');
 
             function updateActive() {
                 let current = '';
-                const scrollPos = window.scrollY || document.documentElement.scrollTop;
 
                 sections.forEach(section => {
-                    const sectionTop = section.offsetTop;
-                    const sectionHeight = section.offsetHeight;
-                    if (scrollPos >= (sectionTop - 200)) {
+                    if (section.getBoundingClientRect().top <= 200) {
                         current = section.getAttribute('id');
                     }
                 });
