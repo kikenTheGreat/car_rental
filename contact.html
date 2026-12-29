@@ -10,14 +10,85 @@
     font-size: clamp(1.8rem, 3.5vw, 2.6rem);
   }
 
-  .contact-card {
-    border-radius: 20px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  /* One panel: details left, map right */
+  .contact-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
   }
 
-  .contact-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 36px rgba(18, 19, 21, 0.14) !important;
+  .contact-details {
+    padding: 0.75rem 2.25rem;
+  }
+
+  .contact-block {
+    padding: 1.5rem 0;
+  }
+
+  .contact-block + .contact-block {
+    border-top: 1px solid var(--card-border);
+  }
+
+  .contact-block h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 0.2rem;
+  }
+
+  .contact-block p {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    margin: 0 0 0.6rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.3rem 0;
+    color: var(--heading);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-link i {
+    color: var(--accent);
+  }
+
+  .contact-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .contact-map {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 20rem;
+    border: 0;
+    background: #ececef;
+  }
+
+  @media (max-width: 991.98px) {
+    .contact-panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .contact-details {
+      padding: 0.25rem 1.25rem;
+    }
   }
 
   .contact-animate {
@@ -49,118 +120,40 @@
         <p class="fw-semibold text-uppercase text-primary mb-2" style="font-size: 0.75rem; letter-spacing: 2px;">Get In
           Touch</p>
         <h2 class="fw-bold text-dark mb-3">Contact Us</h2>
-        <p class="text-secondary lead mb-5 mx-auto" style="max-width: 520px;">
-          We'd love to hear from you. Reach us at our office or get in touch with the business owners directly.
+        <p class="text-secondary mb-4 mx-auto" style="max-width: 520px;">
+          We'd love to hear from you. Reach us at our office or get in touch with our team directly.
         </p>
       </div>
     </div>
 
-    <!-- Cards Row -->
-    <div class="row g-4 mb-5">
+    <div class="contact-panel contact-animate">
+      <div class="contact-details">
+        <div class="contact-block">
+          <h3>RentCar Office</h3>
+          <p>Serrano Subd, 30 Pagasa, Valenzuela, Metro Manila, Philippines</p>
+          <a class="contact-link" target="_blank" rel="noopener"
+            href="https://www.google.com/maps/search/?api=1&amp;query=30+Pagasa+Serrano+Subd+Valenzuela+Metro+Manila"><i
+              class="bi bi-geo-alt" aria-hidden="true"></i>Get directions</a>
+        </div>
 
-      <!-- Address Card -->
-      <div class="col-12 col-md-4 contact-animate" style="animation-delay: 0.05s;">
-        <div class="contact-card bg-white p-4 p-lg-5 shadow-sm h-100">
-          <div class="d-flex align-items-center justify-content-center rounded-3 text-white fs-4 mb-4 flex-shrink-0"
-            style="width: 52px; height: 52px; background: var(--red);">
-            <i class="bi bi-geo-alt-fill"></i>
-          </div>
-          <p class="fw-bold text-uppercase text-primary mb-2" style="font-size: 0.75rem; letter-spacing: 1.5px;">
-            Business Address</p>
-          <p class="text-secondary mb-0" style="font-size: 0.95rem; line-height: 1.8;">
-            <strong class="d-block text-dark mb-1">RentCar Office</strong>
-            Serrano Subd, 30 Pagasa<br>
-            Valenzuela, Metro Manila<br>
-            Philippines
-          </p>
+        <div class="contact-block">
+          <h3>Maureen R. Caguiat</h3>
+          <p>Owner</p>
+          <a class="contact-link" href="tel:+639179607070"><i class="bi bi-telephone" aria-hidden="true"></i>+63 917 960 7070</a>
+          <a class="contact-link" href="mailto:maucaguiat22@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i>maucaguiat22@gmail.com</a>
+        </div>
+
+        <div class="contact-block">
+          <h3>Vladimir C. Legaspi</h3>
+          <p>Customer Service Representative</p>
+          <a class="contact-link" href="tel:+639457363603"><i class="bi bi-telephone" aria-hidden="true"></i>+63 945 736 3603</a>
+          <a class="contact-link" href="mailto:vladlegaspi@yahoo.com"><i class="bi bi-envelope" aria-hidden="true"></i>vladlegaspi@yahoo.com</a>
         </div>
       </div>
 
-      <!-- Contact Persons Card -->
-      <div class="col-12 col-md-4 contact-animate" style="animation-delay: 0.15s;">
-        <div class="contact-card bg-white p-4 p-lg-5 shadow-sm h-100">
-          <div class="d-flex align-items-center justify-content-center rounded-3 text-white fs-4 mb-4 flex-shrink-0"
-            style="width: 52px; height: 52px; background: var(--red);">
-            <i class="bi bi-telephone-fill"></i>
-          </div>
-          <p class="fw-bold text-uppercase text-primary mb-2" style="font-size: 0.75rem; letter-spacing: 1.5px;">
-            Business Owners</p>
-
-          <div class="d-flex align-items-center gap-3 py-3 border-bottom border-light">
-            <div class="rounded-circle d-flex align-items-center justify-content-center text-primary fs-5 flex-shrink-0"
-              style="width: 42px; height: 42px; background: #fdecee;">
-              <i class="bi bi-person-fill"></i>
-            </div>
-            <div>
-              <p class="fw-bold text-dark mb-0">Maureen R. Caguiat</p>
-              <a href="tel:+639179607070" class="text-primary fw-medium small text-decoration-none">+63 917 960 7070</a>
-            </div>
-          </div>
-
-          <div class="d-flex align-items-center gap-3 pt-3 border-light">
-            <div class="rounded-circle d-flex align-items-center justify-content-center text-primary fs-5 flex-shrink-0"
-              style="width: 42px; height: 42px; background: #fdecee;">
-              <i class="bi bi-person-fill"></i>
-            </div>
-            <div>
-              <p class="fw-bold text-dark mb-0">Vladimir C. Legaspi</p>
-              <a href="tel:+639457363603" class="text-primary fw-medium small text-decoration-none">+63 945 736 3603</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Email Card -->
-      <div class="col-12 col-md-4 contact-animate" style="animation-delay: 0.25s;">
-        <div class="contact-card bg-white p-4 p-lg-5 shadow-sm h-100">
-          <div class="d-flex align-items-center justify-content-center rounded-3 text-white fs-4 mb-4 flex-shrink-0"
-            style="width: 52px; height: 52px; background: var(--red);">
-            <i class="bi bi-envelope-fill"></i>
-          </div>
-          <p class="fw-bold text-uppercase text-primary mb-2" style="font-size: 0.75rem; letter-spacing: 1.5px;">Email
-            Addresses</p>
-
-          <div class="d-flex align-items-center gap-2 py-2 border-bottom border-light">
-            <div class="rounded-circle flex-shrink-0" style="width: 8px; height: 8px; background: var(--red);"></div>
-            <a href="mailto:maucaguiat22@gmail.com"
-              class="text-primary fw-medium small text-decoration-none text-break">
-              maucaguiat22@gmail.com
-            </a>
-          </div>
-
-          <div class="d-flex align-items-center gap-2 pt-2 border-light">
-            <div class="rounded-circle flex-shrink-0" style="width: 8px; height: 8px; background: var(--red);"></div>
-            <a href="mailto:vladlegaspi@yahoo.com" class="text-primary fw-medium small text-decoration-none text-break">
-              vladlegaspi@yahoo.com
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Map Row -->
-    <div class="row">
-      <div class="col-12">
-        <div class="position-relative shadow-sm overflow-hidden h-100"
-          style="border-radius: 20px; min-height: 380px; background: #ececef;">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.3!2d120.9674!3d14.6928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b5282b39c5e7%3A0x1f7d1c3a9be3a1f0!2sPagasa%2C%20Valenzuela%2C%20Metro%20Manila!5e0!3m2!1sen!2sph!4v1713430000000!5m2!1sen!2sph"
-            title="RentCar Office Location" loading="lazy" class="w-100 h-100 border-0" style="min-height: 380px;"
-            referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
-          </iframe>
-          <div class="position-absolute d-flex align-items-center gap-2 shadow p-3"
-            style="top: 20px; left: 20px; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); border-radius: 12px; z-index: 2;">
-            <div class="d-flex align-items-center justify-content-center text-white"
-              style="width: 36px; height: 36px; background: var(--red); border-radius: 10px;">
-              <i class="bi bi-pin-map-fill"></i>
-            </div>
-            <div class="small">
-              <strong class="d-block text-dark">RentCar Office</strong>
-              <span class="text-secondary">Pagasa, Valenzuela</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <iframe class="contact-map" title="RentCar Office Location" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.3!2d120.9674!3d14.6928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b5282b39c5e7%3A0x1f7d1c3a9be3a1f0!2sPagasa%2C%20Valenzuela%2C%20Metro%20Manila!5e0!3m2!1sen!2sph!4v1713430000000!5m2!1sen!2sph"></iframe>
     </div>
 
   </div>
