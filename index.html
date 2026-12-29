@@ -11,6 +11,7 @@
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="/theme.css" rel="stylesheet" />
     <!-- Bootstrap Icons (shared) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
     <!-- Google Fonts (shared) -->
@@ -52,63 +53,9 @@
             display: none !important; /* Chrome, Safari, Opera */
         }
 
-        /* ── THEME ──
-           Each page section below is marked theme-light or theme-dark.
-           Change a colour here and it updates everywhere. */
-        :root {
-            --red: #d90429;
-            --red-dark: #b00321;
-        }
-
-        .theme-dark {
-            --bg: #121315;
-            --heading: #ffffff;
-            --text: #c9cbd0;
-            --accent: #ff5a67;
-            --card-bg: #1c1d20;
-            --card-border: rgba(255, 255, 255, 0.08);
-            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            --chip-bg: rgba(255, 255, 255, 0.1);
-            --road: #1d1f22;
-            --road-line: rgba(255, 90, 103, 0.5);
-            --bs-border-color: rgba(255, 255, 255, 0.14);
-            background-color: var(--bg);
-            color: var(--text);
-        }
-
-        .theme-light {
-            --bg: #ffffff;
-            --heading: #16171a;
-            --text: #53565e;
-            --accent: #d90429;
-            --card-bg: #ffffff;
-            --card-border: #e4e4e8;
-            --card-shadow: 0 6px 24px rgba(18, 19, 21, 0.07);
-            --chip-bg: #f3f3f5;
-            --road: #f1f1f4;
-            --road-line: rgba(217, 4, 41, 0.35);
-            --bs-border-color: #e4e4e8;
-            background-color: var(--bg);
-            color: var(--text);
-        }
-
         body {
             background-color: #121315;
             min-height: 100vh;
-        }
-
-        .btn-primary {
-            --bs-btn-bg: var(--red);
-            --bs-btn-border-color: var(--red);
-            --bs-btn-hover-bg: var(--red-dark);
-            --bs-btn-hover-border-color: var(--red-dark);
-            --bs-btn-active-bg: var(--red-dark);
-            --bs-btn-active-border-color: var(--red-dark);
-            --bs-btn-focus-shadow-rgb: 217, 4, 41;
-        }
-
-        .text-bg-primary {
-            background-color: rgba(217, 4, 41, var(--bs-bg-opacity, 1)) !important;
         }
 
         /* ── ROAD BACKGROUND ──

@@ -1,7 +1,8 @@
-const CACHE_NAME = 'car-rental-cache-v2';
+const CACHE_NAME = 'car-rental-cache-v3';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
+  '/theme.css',
   '/car-detail.html',
   '/hero.html',
   '/home.html',
