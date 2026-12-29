@@ -23,8 +23,15 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center center;
+      object-position: 80% center; /* the car sits on the right of the photo */
       z-index: 0;
+    }
+
+    /* Tall screens use the cropped photo, already centred on the car */
+    @media (max-aspect-ratio: 3/4) {
+      .hero-bg-img {
+        object-position: center;
+      }
     }
 
     /* Left-heavy gradient so text is readable, right side stays clear for the car */
@@ -48,14 +55,19 @@
 
     .hero-headline {
       font-family: 'Sora', sans-serif;
-      font-size: clamp(2.2rem, 5vw, 3rem);
+      font-size: clamp(2.2rem, 5vw, 3.75rem);
       letter-spacing: -0.03em;
-      line-height: 1.15;
+      line-height: 1.1;
       text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
     }
 
     .hero-sub {
-      max-width: 420px;
+      max-width: 27rem;
+      color: #ecedf0 !important; /* over the homepage's paragraph colour */
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      text-wrap: pretty;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
     }
 
     .btn-choose {
@@ -67,6 +79,14 @@
     .btn-choose:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Two full lines, about as wide as the headline */
+    @media (min-width: 992px) {
+      .hero-sub {
+        max-width: none;
+        font-size: clamp(1rem, 1.4vw, 1.125rem);
+      }
     }
 
     @media (max-width: 991px) {
@@ -107,12 +127,12 @@
           <!-- LEFT: text content (~half width) -->
           <div class="col-12 col-lg-6 col-xl-5 py-5">
             <h1 class="hero-headline fw-bold text-white mb-3">
-              Unlock the freedom to
-              <span class="d-block">experience travel your way.</span>
+              Rent a car and
+              <span class="d-block">travel your way.</span>
             </h1>
-            <p class="hero-sub text-white-50 fw-light mb-4" style="font-size:0.95rem;line-height:1.7;">
-              We usually have standardized processes and insurance options. While peer-to-peer
-              rentals offer unique vehicles and sometimes lower rates.
+            <p class="hero-sub mb-4">
+              <span class="d-lg-block">Sedans, SUVs, vans and pickups from ₱2,000 a day.</span>
+              <span class="d-lg-block">Family-owned in Valenzuela, Metro Manila since 2010.</span>
             </p>
             <a href="#deal" class="btn btn-light btn-choose rounded-pill px-4 py-2 fw-bold">
               Choose a Car
