@@ -10,10 +10,12 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <meta name="description"
     content="View car details, photos, features, ratings, and book your rental trip instantly." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="/theme.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <link
     href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap"
     rel="stylesheet" />
@@ -46,6 +48,7 @@
       position: fixed;
       inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      background-size: 200px 200px; /* small repeating tile: cheap to draw */
       opacity: 0.02;
       pointer-events: none;
       z-index: 9999;
@@ -704,7 +707,7 @@
     <!-- GALLERY -->
     <div class="gallery-grid fu mb-4">
       <div class="gal-main" onclick="openModal(0)" style="cursor:pointer;">
-        <img id="img-main" src="" alt="Car main photo" />
+        <img id="img-main" fetchpriority="high" src="" alt="Car main photo" />
       </div>
       <div class="gal-thumb" onclick="if(!event.target.closest('.wishlist-btn')){openModal(1);}"
         style="cursor:pointer;">
@@ -747,7 +750,7 @@
 
         <!-- Hosted by -->
         <div class="d-flex align-items-center gap-2 mb-1" style="font-size:1rem;">
-          <img src="/assets/logo.webp" alt="RentCar Team" class="rounded-circle flex-shrink-0"
+          <img src="/assets/logo-nav.webp" alt="RentCar Team" class="rounded-circle flex-shrink-0"
             style="width:38px;height:38px;object-fit:cover;background:transparent;">
           <div>
             <div class="fw-semibold text-white" style="font-size:.95rem;">Hosted by</div>
@@ -1063,7 +1066,7 @@
   <div class="container-xl px-3 px-md-4 py-5">
     <h2 class="detail-heading">Ratings and reviews</h2>
     <div class="review-summary">
-      <img id="review-photo" class="review-photo" src="" alt="" width="240" height="180" />
+      <img id="review-photo" loading="lazy" class="review-photo" src="" alt="" width="240" height="180" />
       <div>
         <div class="review-score">5.0</div>
         <div class="d-flex gap-1 my-2">
@@ -1181,7 +1184,7 @@
 
     <!-- BROWSE MORE BANNER -->
     <div class="d-flex align-items-center gap-3 border border-secondary rounded-3 p-3 mt-4 panel" id="browse-banner">
-      <img id="browse-img" src="" alt="Browse more" class="rounded-2 flex-shrink-0"
+      <img id="browse-img" loading="lazy" src="" alt="Browse more" class="rounded-2 flex-shrink-0"
         style="width:80px;height:54px;object-fit:cover;" />
       <div class="flex-grow-1">
         <strong class="d-block mb-1 text-white" style="font-size:1rem;" id="browse-title">Browse more vehicles</strong>
@@ -1197,12 +1200,44 @@
 
   <div id="footer-container" class="theme-dark"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     /* ===== PHOTO MODAL ===== */
+    // Swiper is only needed for the photo viewer, so it loads when the visitor
+    // points at the gallery or opens it, not with the page.
     let swiper;
-    function openModal(index = 0) {
+    let swiperLoading;
+    function loadSwiper() {
+      swiperLoading ??= Promise.all([
+        new Promise((resolve, reject) => {
+          const css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
+          css.onload = resolve;
+          css.onerror = reject;
+          // Before the page's own styles, so those still win
+          document.head.insertBefore(css, document.head.querySelector('style'));
+        }),
+        new Promise((resolve, reject) => {
+          const js = document.createElement('script');
+          js.src = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
+          js.onload = resolve;
+          js.onerror = reject;
+          document.head.appendChild(js);
+        }),
+      ]).catch(err => {
+        swiperLoading = undefined; // let the next click try again
+        throw err;
+      });
+      return swiperLoading;
+    }
+    document.querySelector('.gallery-grid').addEventListener('pointerenter', () => {
+      loadSwiper().catch(() => { });
+    }, { once: true });
+
+    async function openModal(index = 0) {
+      try { await loadSwiper(); }
+      catch { alert('The photos could not be loaded. Please check your connection and try again.'); return; }
       document.getElementById('photo-modal').classList.add('active');
       if (!swiper) {
         swiper = new Swiper('.mySwiper', {
@@ -1232,6 +1267,9 @@
       'isuzu-mux': { name: 'Isuzu Mux', category: 'SUV', classLabel: 'Deluxe class', year: '2023', price: 3000, oldPrice: 3600, seats: 7, fuel: 'Diesel', consumption: '10 L/100km', transmission: 'Automatic', distKm: 600, roadPhoto: '/assets/9.webp', images: ['/assets/s1.webp', '/assets/s3.webp', '/assets/s2.webp'] },
       'isuzu-crosswind': { name: 'Isuzu Crosswind', category: 'MPV', classLabel: 'Family class', year: '2020', price: 3000, oldPrice: 3400, seats: 9, fuel: 'Diesel', consumption: '9 L/100km', transmission: 'Manual', distKm: 500, roadPhoto: '/assets/10.webp', images: ['/assets/l1.webp', '/assets/l3.webp', '/assets/l2.webp'] },
     };
+
+    // Small version of a car's first photo, for cards: /assets/c1.webp -> /assets/c1-thumb.webp
+    const thumb = car => car.images[0].replace('.webp', '-thumb.webp');
 
     /* ===== INIT ===== */
     (function init() {
@@ -1289,7 +1327,7 @@
       document.getElementById('similar-scroll').innerHTML = keys.map(k => {
         const c = carDB[k];
         return `<div class="similar-card panel rounded-3 overflow-hidden" onclick="window.location='car-detail.html?car=${k}'">
-          <img loading="lazy" src="${c.images[0]}" alt="${c.name}" />
+          <img loading="lazy" src="${thumb(c)}" alt="${c.name}" />
           <div class="p-2 pb-3">
             <div class="fw-bold mb-1 text-white" style="font-size:.95rem;">${c.name}</div>
             <div class="text-secondary mb-1" style="font-size:.875rem;">${c.year} · ${c.category}</div>
@@ -1299,7 +1337,7 @@
       }).join('');
 
       const other = carDB[keys[0]];
-      document.getElementById('browse-img').src = other.images[0];
+      document.getElementById('browse-img').src = thumb(other);
       document.getElementById('browse-title').textContent = 'Browse more ' + car.category + ' vehicles';
 
       // Reviews
